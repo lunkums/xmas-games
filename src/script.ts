@@ -1,50 +1,41 @@
 import words from "./words.json"
 
-let theAnswer = "happy"
+let theWord = "happy"
 
-let guessElement: HTMLElement | null = null
 let guessRows: HTMLCollectionOf<Element>
 let keyboardButtons: HTMLCollectionOf<Element>
 
 let guessesMade = 0
 
-function init() {
-	guessElement = document.getElementById("guess")
+function wordle() {
 	guessRows = document.getElementsByClassName("guess-row")
 	keyboardButtons = document.getElementsByClassName("keyboard-button")
 
+	function canMakeGuesses(): boolean {
+		return guessesMade < guessRows.length
+	}
+
 	for (let keyboardButton of keyboardButtons) {
-		function getGuess(): string {
-			return guessElement?.innerText ?? ""
-		}
-
-		function setGuess(guess: string) {
-			if (guess.length > 5) {
-				console.warn("The guess may not exceed 5 letters")
-				return
-			}
-
-			if (guessElement?.innerText === undefined) {
-				console.error("Guess element should have innerText")
-				return
-			}
-
-			guessElement.innerText = guess
-		}
-
 		switch (keyboardButton.textContent) {
 			case "ENTER":
 				keyboardButton.addEventListener("click", (_) => {
-					function getMaxGuesses(): number {
-						return guessRows.length
-					}
-
-					if (guessesMade >= getMaxGuesses()) {
+					if (!canMakeGuesses()) {
 						console.warn("Can't make any more guesses")
 						return
 					}
 
-					let guessLower = getGuess().toLowerCase()
+					let guessRow = guessRows[guessesMade]
+
+					if (!(guessRow instanceof HTMLDivElement)) {
+						console.error("Unexpected element type", guessRow)
+						return
+					}
+
+					let guessLower = ""
+					for (let child of guessRow.children) {
+						guessLower += child.textContent.toLowerCase()
+					}
+					guessLower = guessLower.substring(0, 5)
 
 					if (guessLower.length < 5) {
 						alert("Not enough letters")
@@ -56,15 +47,8 @@ function init() {
 						return
 					}
 
-					let guessRow = guessRows[guessesMade]
-
-					if (!(guessRow instanceof HTMLDivElement)) {
-						console.error("Unexpected element type", guessRow)
-						return
-					}
-
 					let i = 0
-					let letters = theAnswer
+					let letters = theWord
 
 					for (let child of guessRow.children) {
 						// Set the letter
@@ -74,7 +58,7 @@ function init() {
 
 						// Set the clue for the letter
 						let className = "absent"
-						if (theAnswer[i] === letter) {
+						if (theWord[i] === letter) {
 							className = "correct"
 						} else if (letters.indexOf(letter) >= 0) {
 							className = "present"
@@ -110,11 +94,10 @@ function init() {
 					}
 
 					guessesMade += 1
-					setGuess("")
 
 					// Check for a winning guess
-					if (guessLower === theAnswer) {
-						guessesMade = getMaxGuesses()
+					if (guessLower === theWord) {
+						guessesMade = guessRows.length
 						setTimeout(() => {
 							alert("Great")
 						}, 0)
@@ -124,33 +107,56 @@ function init() {
 				break
 			case "BACK":
 				keyboardButton.addEventListener("click", (_) => {
-					if (getGuess().length <= 0) {
+					if (!canMakeGuesses()) {
+						console.warn("Can't make any more guesses")
+						return
+					}
+
+					// Determine the last non-empty letter column of the current guess row
+					let i = -1
+					let guessRow = guessRows[guessesMade]
+					for (let child of guessRow.children) {
+						if (child.textContent.length <= 0) {
+							break
+						}
+						++i
+					}
+
+					if (i < 0) {
 						console.warn("Can't remove any more letters from the guess")
 						return
 					}
 
-					setGuess(getGuess().substring(0, getGuess().length - 1))
+					guessRow.children[i].textContent = ""
 				})
 				break
 			default:
+				// Player wants to add a letter to the guess
 				keyboardButton.addEventListener("click", (ev) => {
+					if (!canMakeGuesses()) {
+						console.warn("Can't make any more guesses")
+						return
+					}
+
 					let target = ev.target
 
-					if (!(target instanceof HTMLButtonElement)) {
-						console.warn("Event target should be a button:", target)
+					if (!(target instanceof Element)) {
+						console.warn("Event target should be an element:", target)
 						return
 					}
 
-					if (getGuess.length >= 5) {
-						console.warn("Can't add any more letters to the guess")
-						return
+					for (let child of guessRows[guessesMade].children) {
+						if (child.textContent.length <= 0) {
+							child.textContent = target.textContent.substring(0, 1)
+							return
+						}
 					}
 
-					setGuess(getGuess() + target.textContent.substring(0, 1).toUpperCase())
+					console.warn("Can't add any more letters to the guess")
 				})
 				break
 		}
 	}
 }
 
-init()
+wordle()
