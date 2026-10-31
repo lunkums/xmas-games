@@ -1,0 +1,53 @@
+/*
+  Remove default styling
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+}
+
+/*
+  Custom styling
+ */
+
+/* Debug border */
+/* * {
+	border: solid red;
+} */
+
+.guess-letter {
+	border: solid 1px black;
+}
+
+.guess-row {
+	display: inline-flex;
+	flex-flow: row nowrap;
+	width: 100%;
+}
+
+.keyboard-button {
+	border: none;
+	background-color: #d3d6da;
+}
+
+.absent {
+	color: white;
+	background-color: #787c7e;
+}
+
+.present {
+	color: white;
+	background-color: #c9b458;
+}
+
+.correct {
+	color: white;
+	background-color: #6aaa64;
+}
