@@ -1,0 +1,277 @@
+import words from "./words.json"
+
+const THE_WORD = "happy"
+
+let guessRows = document.getElementsByClassName("guess-row")
+let keyboardButtons = document.getElementsByClassName("keyboard-button")
+let guessesMade = 0
+let abortController = new AbortController()
+let winMessage = ""
+
+function start() {
+	abortController = new AbortController()
+
+	function isGameOver(): boolean {
+		return guessesMade >= guessRows.length
+	}
+
+	function handleLetterPressed(letter: string) {
+		if (isGameOver()) {
+			console.warn("Can't make any more guesses")
+			return
+		}
+
+		// Fill the first empty column with the letter
+		for (let child of guessRows[guessesMade].children) {
+			if (child.textContent.length <= 0) {
+				child.textContent = letter
+				return
+			}
+		}
+
+		console.warn("Can't add any more letters to the guess")
+	}
+
+	function handleBackspacePressed() {
+		if (isGameOver()) {
+			console.warn("Can't make any more guesses")
+			return
+		}
+
+		// Determine the last non-empty letter column of the current guess row
+		let i = -1
+		let guessRow = guessRows[guessesMade]
+		for (let child of guessRow.children) {
+			if (child.textContent.length <= 0) {
+				break
+			}
+			++i
+		}
+
+		if (i < 0) {
+			console.warn("Can't remove any more letters from the guess")
+			return
+		}
+
+		guessRow.children[i].textContent = ""
+	}
+
+	function handleEnterPressed() {
+		if (isGameOver()) {
+			console.warn("Can't make any more guesses")
+			return
+		}
+
+		let guessRow = guessRows[guessesMade]
+
+		if (!(guessRow instanceof HTMLDivElement)) {
+			console.error("Unexpected element type", guessRow)
+			return
+		}
+
+		let guessLower = ""
+		for (let child of guessRow.children) {
+			guessLower += child.textContent.toLowerCase()
+		}
+		guessLower = guessLower.substring(0, 5)
+
+		if (guessLower.length < 5) {
+			alert("Not enough letters")
+			return
+		}
+
+		if (!words.includes(guessLower)) {
+			alert("Not in word list")
+			return
+		}
+
+		let i = 0
+		let letters = THE_WORD
+
+		for (let child of guessRow.children) {
+			// Set the letter
+			let letter = guessLower[i]
+
+			child.textContent = letter.toUpperCase()
+
+			// Set the clue for the letter
+			let className = "absent"
+			if (THE_WORD[i] === letter) {
+				className = "correct"
+			} else if (letters.includes(letter)) {
+				className = "present"
+				letters = letters.replace(letter, "")
+			}
+
+			child.className = className
+
+			// Update the keyboard to reflect clues
+			for (let keyboardButton of keyboardButtons) {
+				if (keyboardButton.textContent.toLowerCase() !== letter) {
+					continue
+				}
+
+				if (
+					keyboardButton.classList.contains("correct") ||
+					keyboardButton.classList.contains("absent")
+				) {
+					continue
+				}
+
+				if (className === "correct") {
+					keyboardButton.classList.remove("present")
+				}
+
+				keyboardButton.classList.add(className)
+			}
+
+			i += 1
+			if (i >= 5) {
+				break
+			}
+		}
+
+		guessesMade += 1
+
+		// Check for and announce a correct guess
+		if (guessLower === THE_WORD) {
+			const WIN_MESSAGES = [
+				"Genius",
+				"Magnificent",
+				"Impressive",
+				"Splendid",
+				"Great",
+				"Phew",
+			]
+			let messageIdx =
+				Math.min(Math.max(1, guessesMade), WIN_MESSAGES.length) - 1
+
+			winMessage = WIN_MESSAGES[messageIdx]
+
+			setTimeout(() => {
+				alert(winMessage)
+			}, 0)
+
+			guessesMade = guessRows.length
+		}
+		// Reveal the word if the player runs out of guesses
+		else if (isGameOver()) {
+			setTimeout(() => {
+				alert(THE_WORD.toUpperCase())
+			}, 0)
+		}
+	}
+
+	// Add event handler for physical keyboard buttons
+	document.addEventListener(
+		"keydown",
+		(ev) => {
+			// Process commands and shortcuts as normal
+			if (ev.ctrlKey || ev.altKey || ev.metaKey) {
+				return
+			}
+
+			ev.preventDefault()
+
+			let keyUpper = ev.key.toUpperCase()
+
+			switch (keyUpper) {
+				case "BACKSPACE":
+					handleBackspacePressed()
+					break
+				case "ENTER":
+					handleEnterPressed()
+					break
+				case "A":
+				case "B":
+				case "C":
+				case "D":
+				case "E":
+				case "F":
+				case "G":
+				case "H":
+				case "I":
+				case "J":
+				case "K":
+				case "L":
+				case "M":
+				case "N":
+				case "O":
+				case "P":
+				case "Q":
+				case "R":
+				case "S":
+				case "T":
+				case "U":
+				case "V":
+				case "W":
+				case "X":
+				case "Y":
+				case "Z":
+					handleLetterPressed(keyUpper)
+					break
+				default:
+					console.debug("Ignoring key press:", ev.key)
+					break
+			}
+		},
+		{ signal: abortController.signal },
+	)
+
+	// Add event handler for on-screen keyboard buttons
+	for (let keyboardButton of keyboardButtons) {
+		switch (keyboardButton.textContent) {
+			case "ENTER":
+				keyboardButton.addEventListener(
+					"click",
+					(ev) => {
+						// Must prevent default otherwise "Enter" will be registered twice
+						// when dismissing an alert
+						ev.preventDefault()
+
+						handleEnterPressed()
+					},
+					{ signal: abortController.signal },
+				)
+				break
+			case "BACK":
+				keyboardButton.addEventListener(
+					"click",
+					(ev) => {
+						// Prevent default for consistency with "ENTER" button
+						ev.preventDefault()
+
+						handleBackspacePressed()
+					},
+					{ signal: abortController.signal },
+				)
+				break
+			default:
+				// Player wants to add a letter to the guess
+				keyboardButton.addEventListener(
+					"click",
+					(ev) => {
+						// Prevent default for consistency with "ENTER" button
+						ev.preventDefault()
+
+						let target = ev.target
+
+						if (!(target instanceof Element)) {
+							console.warn("Event target should be an element:", target)
+							return
+						}
+
+						handleLetterPressed(target.textContent.substring(0, 1))
+					},
+					{ signal: abortController.signal },
+				)
+				break
+		}
+	}
+}
+
+function pause() {
+	abortController.abort()
+}
+
+export default { start, pause }
