@@ -8,11 +8,11 @@
 	</head>
 	<body>
 		<header>
-			<button type="button" id="prev-game-button">&lt;</button>
+			<button type="button" id="prev-game-button" disabled>&lt;</button>
 			<button type="button" id="next-game-button">&gt;</button>
 		</header>
-		<div>
-			<p id="guess"></p>
+		<div id="wordle">
+			<h1>Wordle</h1>
 			<div class="guess-row">
 				<p class="guess-letter"></p>
 				<p class="guess-letter"></p>
@@ -80,7 +80,13 @@
 					<button type="button" class="keyboard-button">L</button>
 				</div>
 				<div class="keyboard-row">
-					<button type="button" class="keyboard-button">ENTER</button>
+					<button
+						type="button"
+						class="keyboard-button"
+						id="keyboard-enter-button"
+					>
+						ENTER
+					</button>
 					<button type="button" class="keyboard-button">Z</button>
 					<button type="button" class="keyboard-button">X</button>
 					<button type="button" class="keyboard-button">C</button>
@@ -91,6 +97,15 @@
 					<button type="button" class="keyboard-button">BACK</button>
 				</div>
 			</div>
+		</div>
+		<div id="connections" hidden>
+			<h1>Connections</h1>
+		</div>
+		<div id="daily-orbs" hidden>
+			<h1>Daily Orbs</h1>
+		</div>
+		<div id="seldom" hidden>
+			<h1>Seldom</h1>
 		</div>
 		<script type="module" src="/src/script.ts"></script>
 	</body>

@@ -1,18 +1,145 @@
 import wordle from "./wordle"
 
+enum GameMode {
+	None = 0,
+
+	Wordle,
+	Connections,
+	DailyOrbs,
+	Seldom,
+
+	First = Wordle,
+	Last = Seldom,
+}
+
+let wordleDiv = document.getElementById("wordle")
+let connectionsDiv = document.getElementById("connections")
+let dailyOrbsDiv = document.getElementById("daily-orbs")
+let seldomDiv = document.getElementById("seldom")
+
 let prevGameButton = document.getElementById("prev-game-button")
 let nextGameButton = document.getElementById("next-game-button")
+let gameMode = GameMode.None
 
 function start() {
-	prevGameButton?.addEventListener("click", (_) => {
-		console.log("Switching to previous game")
-	})
-	nextGameButton?.addEventListener("click", (_) => {
-		console.log("Switching to next game")
+	function setElementHidden(element: HTMLElement | null, hidden: boolean) {
+		if (element === null) {
+			return
+		}
+
+		element.hidden = hidden
+	}
+
+	function setElementDisabled(element: HTMLElement | null, disabled: boolean) {
+		if (!(element instanceof HTMLButtonElement)) {
+			console.warn("Can't enable/disable element:", element)
+			return
+		}
+
+		element.disabled = disabled
+	}
+
+	function setGameMode(nextGameMode: GameMode) {
+		if (nextGameMode > GameMode.Last) {
+			console.warn("Already at the last game")
+			return
+		}
+
+		if (nextGameMode < GameMode.First) {
+			console.warn("Already at the first game")
+			return
+		}
+
+		if (nextGameMode === gameMode) {
+			console.warn("Already on game mode:", GameMode[nextGameMode])
+			return
+		}
+
+		// Exit previous game mode
+		switch (gameMode) {
+			case GameMode.None:
+				console.debug(
+					"Nothing to do for exiting game mode:",
+					GameMode[gameMode],
+				)
+				break
+			case GameMode.Wordle:
+				wordle.pause()
+				setElementHidden(wordleDiv, true)
+				setElementDisabled(prevGameButton, false)
+				break
+			case GameMode.Connections:
+				setElementHidden(connectionsDiv, true)
+				break
+			case GameMode.DailyOrbs:
+				setElementHidden(dailyOrbsDiv, true)
+				break
+			case GameMode.Seldom:
+				setElementHidden(seldomDiv, true)
+				setElementDisabled(nextGameButton, false)
+				break
+		}
+
+		gameMode = nextGameMode
+
+		// Enter next game mode
+		switch (gameMode) {
+			case GameMode.None:
+				console.error(
+					`Can't enter game mode: ${GameMode[gameMode]}, ` +
+						"entering first game mode instead",
+				)
+			case GameMode.Wordle:
+				wordle.start()
+				setElementHidden(wordleDiv, false)
+				setElementDisabled(prevGameButton, true)
+				break
+			case GameMode.Connections:
+				setElementHidden(connectionsDiv, false)
+				break
+			case GameMode.DailyOrbs:
+				setElementHidden(dailyOrbsDiv, false)
+				break
+			case GameMode.Seldom:
+				setElementHidden(seldomDiv, false)
+				setElementDisabled(nextGameButton, true)
+				break
+		}
+	}
+
+	if (prevGameButton instanceof Element) {
+		prevGameButton.addEventListener("click", (ev) => {
+			ev.preventDefault()
+
+			setGameMode(gameMode - 1)
+		})
+	} else {
+		console.error('"Switch to previous game" button was not registered')
+	}
+
+	if (nextGameButton instanceof Element) {
+		nextGameButton.addEventListener("click", (ev) => {
+			ev.preventDefault()
+
+			setGameMode(gameMode + 1)
+		})
+	} else {
+		console.error('"Switch to next game" button was not registered')
+	}
+
+	document.addEventListener("keydown", (ev) => {
+		if (ev.key === "ArrowLeft") {
+			setGameMode(gameMode - 1)
+		}
+		if (ev.key === "ArrowRight") {
+			setGameMode(gameMode + 1)
+		}
 	})
 
-	// The default game is Wordle
-	wordle.start()
+	setGameMode(GameMode.Wordle)
+
+	// Debug set mode
+	//setGameMode(GameMode.Seldom)
 }
 
 start()

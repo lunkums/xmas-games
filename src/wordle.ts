@@ -1,6 +1,7 @@
 import words from "./words.json"
 
 const THE_WORD = "happy"
+const WORD_SET = new Set(words)
 
 let guessRows = document.getElementsByClassName("guess-row")
 let keyboardButtons = document.getElementsByClassName("keyboard-button")
@@ -80,7 +81,7 @@ function start() {
 			return
 		}
 
-		if (!words.includes(guessLower)) {
+		if (!WORD_SET.has(guessLower)) {
 			alert("Not in word list")
 			return
 		}
@@ -142,7 +143,7 @@ function start() {
 				"Splendid",
 				"Great",
 				"Phew",
-			]
+			] as const
 			let messageIdx =
 				Math.min(Math.max(1, guessesMade), WIN_MESSAGES.length) - 1
 
@@ -220,7 +221,7 @@ function start() {
 
 	// Add event handler for on-screen keyboard buttons
 	for (let keyboardButton of keyboardButtons) {
-		switch (keyboardButton.textContent) {
+		switch (keyboardButton.textContent.trim()) {
 			case "ENTER":
 				keyboardButton.addEventListener(
 					"click",
