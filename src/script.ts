@@ -55,17 +55,22 @@ function start() {
 			return
 		}
 
+		// For switch-case readability
+		const fallthrough = undefined
+
 		// Exit previous game mode
 		switch (gameMode) {
 			case GameMode.None:
 				console.debug(
-					"Nothing to do for exiting game mode:",
+					"Nothing to do when exiting game mode:",
 					GameMode[gameMode],
 				)
 				break
 			case GameMode.Wordle:
 				wordle.pause()
 				setElementHidden(wordleDiv, true)
+				fallthrough
+			case GameMode.First:
 				setElementDisabled(prevGameButton, false)
 				break
 			case GameMode.Connections:
@@ -76,6 +81,8 @@ function start() {
 				break
 			case GameMode.Seldom:
 				setElementHidden(seldomDiv, true)
+				fallthrough
+			case GameMode.Last:
 				setElementDisabled(nextGameButton, false)
 				break
 		}
@@ -92,6 +99,8 @@ function start() {
 			case GameMode.Wordle:
 				wordle.start()
 				setElementHidden(wordleDiv, false)
+				fallthrough
+			case GameMode.First:
 				setElementDisabled(prevGameButton, true)
 				break
 			case GameMode.Connections:
@@ -102,6 +111,8 @@ function start() {
 				break
 			case GameMode.Seldom:
 				setElementHidden(seldomDiv, false)
+				fallthrough
+			case GameMode.Last:
 				setElementDisabled(nextGameButton, true)
 				break
 		}
