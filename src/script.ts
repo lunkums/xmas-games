@@ -96,6 +96,7 @@ function start() {
 					`Can't enter game mode: ${GameMode[gameMode]}, ` +
 						"entering first game mode instead",
 				)
+				fallthrough
 			case GameMode.Wordle:
 				wordle.start()
 				setElementHidden(wordleDiv, false)
