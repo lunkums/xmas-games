@@ -22,6 +22,10 @@
 	border: solid red;
 } */
 
+/*
+ Wordle
+ */
+
 .guess-letter {
 	border: solid 1px black;
 }
@@ -50,4 +54,49 @@
 .correct {
 	color: white;
 	background-color: #6aaa64;
+}
+
+/*
+ Seldom
+ */
+
+#gauge {
+	background-color: #f0ebe4;
+	border: solid #d4ccc0;
+	border-radius: 1em;
+	width: 5rem;
+	height: 20rem;
+}
+
+#prompt {
+	border: solid #e8e2d9;
+	border-radius: 1em;
+	padding: 1em;
+	margin-bottom: 1em;
+}
+
+.inactive-guess {
+	background-color: #f5f1eb;
+	border: dotted #d4ccc0;
+	border-radius: 1em;
+	padding: 1em;
+	margin-bottom: 1em;
+}
+
+.active-guess {
+	border: solid #e8e2d9;
+	border-radius: 1em;
+	padding: 1em;
+	margin-bottom: 1em;
+}
+
+#guess-input {
+	border: solid #d4ccc0;
+	border-radius: 1em;
+	padding: 1em;
+}
+
+#go-button {
+	border-radius: 1em;
+	padding: 1em;
 }

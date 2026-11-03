@@ -106,6 +106,42 @@
 		</div>
 		<div id="seldom" hidden>
 			<h1>Seldom</h1>
+			<p>
+				Obvious
+				<br />
+				100
+			</p>
+			<div id="gauge"></div>
+			<p>
+				0
+				<br />
+				Seldom
+			</p>
+			<div id="prompt">
+				<h2>
+					Name a song that has appeared on a mixtape from Oli or Luke (excluding
+					songs they've personally written or covered)
+				</h2>
+				<p>
+					Imagine compiling every song from every mixtape sent between Oli and
+					Luke and sorting them by number of plays on Spotify. Find the song
+					with the fewest number of plays. More obscure is better.
+				</p>
+			</div>
+			<div class="inactive-guess">1. ...</div>
+			<div class="inactive-guess">2. ...</div>
+			<div class="inactive-guess">3. ...</div>
+			<div class="inactive-guess">4. ...</div>
+			<div class="inactive-guess">5. ...</div>
+			<input
+				id="guess-input"
+				placeholder="Guess 1 of 5..."
+				autocomplete="off"
+				autocapitalize="off"
+				type="text"
+				value
+			/>
+			<button id="go-button" type="submit" disabled>Go</button>
 		</div>
 		<script type="module" src="/src/script.ts"></script>
 	</body>
