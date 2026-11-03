@@ -135,6 +135,18 @@ function start() {
 	}
 
 	document.addEventListener("keydown", (ev) => {
+		let target = ev.target
+
+		// Prevent arrow keys from switching the game mode while an editable text field
+		// is focused (allowing users to navigate the text field with arrow keys
+		// without accidentally switching the game mode)
+		if (
+			target instanceof HTMLElement &&
+			(target.isContentEditable || target.matches("input, textarea, select"))
+		) {
+			return
+		}
+
 		if (ev.key === "ArrowLeft") {
 			setGameMode(gameMode - 1)
 		}
