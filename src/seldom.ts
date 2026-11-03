@@ -8,9 +8,13 @@ function start() {
 	abortController = new AbortController()
 
 	if (guessInput instanceof HTMLInputElement) {
-		guessInput.addEventListener("input", (_) => {
-			dom.setElementDisabled(goButton, guessInput.value.trim() === "")
-		})
+		guessInput.addEventListener(
+			"input",
+			(_) => {
+				dom.setElementDisabled(goButton, guessInput.value.trim() === "")
+			},
+			{ signal: abortController.signal },
+		)
 	} else {
 		console.error('"Go" button was not registered')
 	}
