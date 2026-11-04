@@ -34,7 +34,7 @@ const SONGS = [
 	{ title: "In The Mouth A Desert", plays: 8605833 },
 	{ title: "Letting Go", plays: 8297887 },
 	{ title: "Mutilated Lips", plays: 12387243 },
-	{ title: "I Won't Be There", plays: 90 },
+	{ title: "I Won't Be There", plays: 80 },
 	// Happy Birthday (skit)
 	//{ title: "Happy Birthday, Oli!", plays: 3 },
 	// Brain Stew (skit)
@@ -45,7 +45,7 @@ const SONGS = [
 		plays: 135187,
 	},
 	{ title: "Stone Or Lavender", plays: 2794225 },
-	{ title: "Earth it Shakes", plays: 48 },
+	{ title: "Earth it Shakes", plays: 90 },
 	// Outro (skit)
 
 	/// No Dawg, This Is Chicago!
