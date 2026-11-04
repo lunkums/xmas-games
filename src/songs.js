@@ -34,7 +34,7 @@ const SONGS = [
 	{ title: "In The Mouth A Desert", plays: 8605833 },
 	{ title: "Letting Go", plays: 8297887 },
 	{ title: "Mutilated Lips", plays: 12387243 },
-	{ title: "I Won't Be There", plays: 80 },
+	{ title: "I Won't Be There", plays: 139 },
 	// Happy Birthday (skit)
 	//{ title: "Happy Birthday, Oli!", plays: 3 },
 	// Brain Stew (skit)
@@ -45,7 +45,7 @@ const SONGS = [
 		plays: 135187,
 	},
 	{ title: "Stone Or Lavender", plays: 2794225 },
-	{ title: "Earth it Shakes", plays: 90 },
+	{ title: "Earth it Shakes", plays: 66 },
 	// Outro (skit)
 
 	/// No Dawg, This Is Chicago!
@@ -137,7 +137,7 @@ const SONGS = [
 	{ title: "Dedicated To the One I Love", plays: 106517708 },
 	{ title: "Nothing Even Matters (feat. D'Angelo)", plays: 120841220 },
 	{ title: "I've Got To See You Again", plays: 41765961 },
-	{ title: "Bold as a River", plays: 100 },
+	{ title: "Bold as a River", plays: 492 },
 	//{ title: "Bless The Telephone", plays: 0 },
 ]
 
