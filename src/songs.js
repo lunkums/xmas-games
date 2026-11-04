@@ -1,5 +1,24 @@
 const SONGS = [
-	/// TODO: Add songs from Oli's first mixtape
+	/// SONGS FOR LUKE (MIXTAPE 4 LUKE VERSION #1)
+	{ title: "Spit on a Stranger", plays: 25100021 },
+	{ title: "You Make Me Weak At the Knees", plays: 3101144 },
+	{ title: "Basically", plays: 12604621 },
+	{ title: "Idle I'm", plays: 695803 },
+	{ title: "Unlit Hallway", plays: 889225 },
+	{ title: "Stealing Time", plays: 1686310 },
+	{ title: "Playground Love", plays: 176406218 },
+	{ title: "Secret Tongues", plays: 852903 },
+	{ title: "Cannock Chase", plays: 114267813 },
+	{ title: "Dream A Little Dream Of Me", plays: 401316391 },
+	{ title: "Waters of March", plays: 2815027 },
+	{ title: "Higher Power", plays: 4031 },
+	{ title: "Heavy Head", plays: 66883 },
+	{ title: "Birds", plays: 7646303 },
+	{ title: "Everybody's Stalking", plays: 2122687 },
+	{ title: "Rabbit in Your Headlights", plays: 23882075 },
+	{ title: "I Mean It", plays: 198822 },
+	{ title: "Bruise Cruise", plays: 5708334 },
+	{ title: "I Want You (She's So Heavy)", plays: 109755683 },
 
 	/// 65.4 - The Isness
 
@@ -11,7 +30,7 @@ const SONGS = [
 	{ title: "Foolish and Fast", plays: 539356 },
 	{ title: "Then I'd Be Satisfied with My Life", plays: 386595 },
 	// Interlude (skit)
-	{ title: "I Want You (She's So Heavy)", plays: 109755683 },
+	//{ title: "I Want You (She's So Heavy)", plays: 109755683 }, (repeat)
 	{ title: "In The Mouth A Desert", plays: 8605833 },
 	{ title: "Letting Go", plays: 8297887 },
 	{ title: "Mutilated Lips", plays: 12387243 },
