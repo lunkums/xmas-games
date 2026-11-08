@@ -139,6 +139,6 @@ const LIST = [
 	{ title: "I've Got To See You Again", plays: 41765961 },
 	{ title: "Bold as a River", plays: 492 },
 	//{ title: "Bless The Telephone", plays: 0 },
-]
+] as const
 
 export { LIST }
