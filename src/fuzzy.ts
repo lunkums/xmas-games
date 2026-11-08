@@ -14,19 +14,15 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 */
 
-function splitUnicode(str: string) {
-	return str.normalize("NFKD").split("")
-}
-
 let whitespaceRegex = /^\s+$/
 let nonWordRegex = /^[`~!@#$%^&*()\-=_+{}[\]\|\\;':",./<>?]+$/
 
 enum SortKind {
+	BestMatch = 0,
 	InsertOrder,
-	BestMatch,
 }
 
-export interface MatchData {
+interface MatchData {
 	item: string
 	original: string
 	key: string
@@ -41,9 +37,9 @@ export interface MatchData {
 const defaultOptions = {
 	keySelector: (s: any) => s,
 	threshold: 0.6,
-	caseSensitive: false,
-	ignoreSymbols: true,
-	normalizeWhitespace: true,
+	preserveCase: false,
+	preserveSymbols: false,
+	preserveWhitespace: false,
 	returnMatchData: false,
 	useDamerau: true,
 	useSellers: true,
@@ -110,10 +106,6 @@ interface ScoreMethods {
 
 function noop() {}
 
-function arrayWrap(item: unknown) {
-	return item instanceof Array ? item : [item]
-}
-
 // return normalized string, with map included
 function normalize(
 	str: string,
@@ -123,7 +115,7 @@ function normalize(
 	normal: string[]
 	map: number[]
 } {
-	const lower = options.caseSensitive ? str : str.toLocaleLowerCase()
+	const lower = options.preserveCase ? str : str.toLocaleLowerCase()
 
 	// track transformations
 	const normal = []
@@ -131,18 +123,18 @@ function normalize(
 	let lastWasWhitespace = true
 	let length = 0
 
-	let graphemeList = splitUnicode(lower)
+	let graphemeList = lower.normalize("NFKD").split("")
 
 	for (const grapheme of graphemeList) {
 		whitespaceRegex.lastIndex = 0
 		nonWordRegex.lastIndex = 0
-		if (options.normalizeWhitespace && whitespaceRegex.test(grapheme)) {
+		if (!options.preserveWhitespace && whitespaceRegex.test(grapheme)) {
 			if (!lastWasWhitespace) {
 				normal.push(" ")
 				map.push(length)
 				lastWasWhitespace = true
 			}
-		} else if (!(options.ignoreSymbols && nonWordRegex.test(grapheme))) {
+		} else if (!options.preserveSymbols || !nonWordRegex.test(grapheme)) {
 			normal.push(grapheme)
 			map.push(length)
 			lastWasWhitespace = false
@@ -370,6 +362,10 @@ function createSearchTrie(
 	items: string[],
 	options: Options,
 ) {
+	function arrayWrap(item: unknown) {
+		return item instanceof Array ? item : [item]
+	}
+
 	for (const item of items) {
 		const candidates = arrayWrap(options.keySelector(item)).map(
 			(key, keyIndex) => ({
@@ -439,12 +435,12 @@ function compareItemsInsertOrder(a: { index: number }, b: { index: number }) {
 
 function getCompareFunc(sortBy: SortKind) {
 	switch (sortBy) {
+		default:
+			console.error(`unknown sortBy method ${sortBy}, using default instead`)
 		case SortKind.BestMatch:
 			return compareItemsBestScore
 		case SortKind.InsertOrder:
 			return compareItemsInsertOrder
-		default:
-			throw new Error(`unknown sortBy method ${sortBy}`)
 	}
 }
 
@@ -710,7 +706,7 @@ class Searcher {
 	trie: Trie
 	count: number
 
-	constructor(candidates: string[], options?: Options) {
+	constructor(candidates: string[], options?: Partial<Options>) {
 		this.options = Object.assign({}, defaultOptions, options)
 		this.trie = { children: {}, candidates: [], depth: 0 }
 		createSearchTrie(this.trie, 0, candidates, this.options)
@@ -728,4 +724,4 @@ class Searcher {
 	}
 }
 
-export default { SortKind, fuzzy, search, Searcher }
+export { SortKind, fuzzy, search, Searcher, MatchData }

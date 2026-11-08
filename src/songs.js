@@ -141,4 +141,4 @@ const LIST = [
 	//{ title: "Bless The Telephone", plays: 0 },
 ]
 
-export default { LIST }
+export { LIST }

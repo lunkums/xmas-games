@@ -1,5 +1,5 @@
-import fuzzy from "./fuzzy"
-import songs from "./songs"
+import * as fuzzy from "./fuzzy"
+import * as songs from "./songs"
 
 const SONG_LIST = songs.LIST.map((s) => s.title)
 
@@ -73,4 +73,4 @@ function pause() {
 	abortController.abort()
 }
 
-export default { start, pause }
+export { start, pause }

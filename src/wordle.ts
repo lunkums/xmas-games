@@ -275,4 +275,4 @@ function pause() {
 	abortController.abort()
 }
 
-export default { start, pause }
+export { start, pause }

@@ -1,6 +1,5 @@
-import dom from "./dom"
-import seldom from "./seldom"
-import wordle from "./wordle"
+import * as seldom from "./seldom"
+import * as wordle from "./wordle"
 
 enum GameMode {
 	None = 0,
@@ -30,6 +29,15 @@ function start() {
 		}
 
 		element.hidden = hidden
+	}
+
+	function setElementDisabled(element: HTMLElement | null, disabled: boolean) {
+		if (!(element instanceof HTMLButtonElement)) {
+			console.warn("Can't enable/disable element:", element)
+			return
+		}
+
+		element.disabled = disabled
 	}
 
 	function setGameMode(nextGameMode: GameMode) {
@@ -64,7 +72,7 @@ function start() {
 				setElementHidden(wordleDiv, true)
 				fallthrough
 			case GameMode.First:
-				dom.setElementDisabled(prevGameButton, false)
+				setElementDisabled(prevGameButton, false)
 				break
 			case GameMode.Connections:
 				setElementHidden(connectionsDiv, true)
@@ -77,7 +85,7 @@ function start() {
 				setElementHidden(seldomDiv, true)
 				fallthrough
 			case GameMode.Last:
-				dom.setElementDisabled(nextGameButton, false)
+				setElementDisabled(nextGameButton, false)
 				break
 		}
 
@@ -96,7 +104,7 @@ function start() {
 				setElementHidden(wordleDiv, false)
 				fallthrough
 			case GameMode.First:
-				dom.setElementDisabled(prevGameButton, true)
+				setElementDisabled(prevGameButton, true)
 				break
 			case GameMode.Connections:
 				setElementHidden(connectionsDiv, false)
@@ -109,7 +117,7 @@ function start() {
 				setElementHidden(seldomDiv, false)
 				fallthrough
 			case GameMode.Last:
-				dom.setElementDisabled(nextGameButton, true)
+				setElementDisabled(nextGameButton, true)
 				break
 		}
 	}
