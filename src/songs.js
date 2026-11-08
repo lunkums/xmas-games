@@ -1,4 +1,4 @@
-const SONGS = [
+const LIST = [
 	/// SONGS FOR LUKE (MIXTAPE 4 LUKE VERSION #1)
 	{ title: "Spit on a Stranger", plays: 25100021 },
 	{ title: "You Make Me Weak At the Knees", plays: 3101144 },
@@ -141,4 +141,4 @@ const SONGS = [
 	//{ title: "Bless The Telephone", plays: 0 },
 ]
 
-export default SONGS
+export default { LIST }

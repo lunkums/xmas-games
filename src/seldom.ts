@@ -1,4 +1,7 @@
-import dom from "./dom"
+import fuzzy from "./fuzzy"
+import songs from "./songs"
+
+const SONG_LIST = songs.LIST.map((s) => s.title)
 
 let guessInput = document.getElementById("guess-input")
 let goButton = document.getElementById("go-button")
@@ -26,17 +29,44 @@ function getScore(t: number): number {
 function start() {
 	abortController = new AbortController()
 
-	if (guessInput instanceof HTMLInputElement) {
-		guessInput.addEventListener(
-			"input",
-			(_) => {
-				dom.setElementDisabled(goButton, guessInput.value.trim() === "")
-			},
-			{ signal: abortController.signal },
-		)
-	} else {
-		console.error('"Go" button was not registered')
+	if (
+		!(guessInput instanceof HTMLInputElement) ||
+		!(goButton instanceof HTMLButtonElement)
+	) {
+		console.error('"Go" button and "Guess" input weren\'t registered')
+		return
 	}
+
+	guessInput.addEventListener(
+		"input",
+		(_) => {
+			goButton.disabled = guessInput.value.trim() === ""
+		},
+		{ signal: abortController.signal },
+	)
+
+	guessInput.addEventListener(
+		"keydown",
+		(ev) => {
+			if (ev.key === "Enter") {
+				ev.preventDefault()
+				goButton.click()
+			}
+		},
+		{ signal: abortController.signal },
+	)
+
+	goButton.addEventListener(
+		"click",
+		() => {
+			let result = fuzzy.search(guessInput.value, SONG_LIST, {
+				threshold: 0.8,
+				useSellers: false,
+			})
+			console.log(result)
+		},
+		{ signal: abortController.signal },
+	)
 }
 
 function pause() {
