@@ -6,6 +6,12 @@ const SONG_LIST = songs.LIST.map((s) => s.title)
 let guessInput = document.getElementById("guess-input")
 let goButton = document.getElementById("go-button")
 let abortController = new AbortController()
+let guessRows = document.getElementsByClassName("seldom-guess")
+let errorText = document.getElementById("error-text")
+
+let errorTextTimeout: NodeJS.Timeout | undefined = undefined
+
+let guessesMade = 0
 
 // `t` should fall within (0, 1].
 // In practice, the input will be an array index (i) plus 1 divided by the array length
@@ -31,11 +37,44 @@ function start() {
 
 	if (
 		!(guessInput instanceof HTMLInputElement) ||
-		!(goButton instanceof HTMLButtonElement)
+		!(goButton instanceof HTMLButtonElement) ||
+		!(errorText instanceof HTMLParagraphElement)
 	) {
-		console.error('"Go" button and "Guess" input weren\'t registered')
+		console.error(
+			"Event listeners couldn't be registered due to missing HTML elements",
+		)
 		return
 	}
+
+	function clearErrorText() {
+		if (!(errorText instanceof HTMLParagraphElement)) {
+			console.warn("Error text isn't an HTML element of the expected type")
+			return
+		}
+
+		errorText.textContent = ""
+	}
+
+	function setTimedErrorText(error: string) {
+		if (!(errorText instanceof HTMLParagraphElement)) {
+			console.warn("Error text isn't an HTML element of the expected type")
+			return
+		}
+
+		clearTimeout(errorTextTimeout)
+
+		errorText.textContent = error
+
+		errorTextTimeout = setTimeout(() => {
+			clearErrorText()
+		}, 5000)
+	}
+
+	function isGameOver(): boolean {
+		return guessesMade >= guessRows.length
+	}
+
+	clearErrorText()
 
 	guessInput.addEventListener(
 		"input",
@@ -59,11 +98,48 @@ function start() {
 	goButton.addEventListener(
 		"click",
 		() => {
-			let result = fuzzy.search(guessInput.value, SONG_LIST, {
-				threshold: 0.8,
-				useSellers: false,
-			})
-			console.log(result)
+			if (isGameOver()) {
+				console.warn("Can't make any more guesses")
+				return
+			}
+
+			let results = fuzzy.search(guessInput.value, SONG_LIST)
+
+			guessInput.value = ""
+			clearErrorText()
+
+			if (results.length === 0) {
+				setTimedErrorText("Not on the board - try another")
+				return
+			}
+
+			if (results.length !== 1) {
+				console.warn("A guess must have exactly one matching result")
+				return
+			}
+
+			let match = results[0]
+
+			for (let guessRow of guessRows) {
+				if (
+					match ===
+					guessRow.textContent.slice(guessRow.textContent.indexOf(" ") + 1)
+				) {
+					setTimedErrorText(`Already guessed "${match}"`)
+					return
+				}
+			}
+
+			guessRows[guessesMade].textContent = `${guessesMade + 1}. ${match}`
+			++guessesMade
+
+			if (isGameOver()) {
+				guessInput.placeholder = "Game over..."
+				guessInput.disabled = true
+				goButton.disabled = true
+			} else {
+				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}`
+			}
 		},
 		{ signal: abortController.signal },
 	)
@@ -71,6 +147,7 @@ function start() {
 
 function pause() {
 	abortController.abort()
+	clearTimeout(errorTextTimeout)
 }
 
 export { start, pause }

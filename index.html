@@ -128,11 +128,13 @@
 					with the fewest number of plays. More obscure is better.
 				</p>
 			</div>
-			<div class="inactive-guess">1. ...</div>
-			<div class="inactive-guess">2. ...</div>
-			<div class="inactive-guess">3. ...</div>
-			<div class="inactive-guess">4. ...</div>
-			<div class="inactive-guess">5. ...</div>
+			<div>
+				<p class="seldom-guess inactive-guess">1. ...</p>
+				<p class="seldom-guess inactive-guess">2. ...</p>
+				<p class="seldom-guess inactive-guess">3. ...</p>
+				<p class="seldom-guess inactive-guess">4. ...</p>
+				<p class="seldom-guess inactive-guess">5. ...</p>
+			</div>
 			<form>
 				<input
 					id="guess-input"
@@ -144,6 +146,7 @@
 				/>
 				<button id="go-button" type="button" disabled>Go</button>
 			</form>
+			<p id="error-text">Foo</p>
 		</div>
 		<script type="module" src="/src/script.ts"></script>
 	</body>

@@ -6,13 +6,17 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
-		"preview": "vite preview"
+		"preview": "vite preview",
+		"test": "tsx --test",
+		"test:debug": "tsx --inspect-brk --test"
 	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
-	"type": "commonjs",
+	"type": "module",
 	"devDependencies": {
+		"@types/node": "^26.6.6",
+		"tsx": "^4.23.15",
 		"typescript": "^7.0.2",
 		"vite": "^8.3.5"
 	}

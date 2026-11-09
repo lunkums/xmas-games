@@ -100,3 +100,7 @@
 	border-radius: 1em;
 	padding: 1em;
 }
+
+#error-text {
+	color: lab(48.4493% 77.4328 61.5452);
+}

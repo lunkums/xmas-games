@@ -36,13 +36,13 @@ interface MatchData {
 // the default options, which will be used for any unset option
 const defaultOptions = {
 	keySelector: (s: any) => s,
-	threshold: 0.6,
+	threshold: 0.77,
 	preserveCase: false,
 	preserveSymbols: false,
 	preserveWhitespace: false,
 	returnMatchData: false,
 	useDamerau: true,
-	useSellers: true,
+	useSellers: false,
 	sortBy: SortKind.BestMatch,
 }
 
@@ -602,7 +602,7 @@ function searchRecurse(
 
 // the core match finder: returns a sorted, filtered list of matches
 // this does not normalize input, requiring users to normalize themselves
-function searchCore(term: string[], trie: Trie, options: Options) {
+function searchCore(term: string[], trie: Trie, options: Options): string[] {
 	const initMethod = options.useSellers ? initSellersRows : initLevRows
 	const scoreMethods: ScoreMethods = {
 		score: options.useDamerau ? damerauLevenshtein : levenshtein,
@@ -638,16 +638,16 @@ function searchCore(term: string[], trie: Trie, options: Options) {
 
 	const sorted = results.sort(scoreMethods.compareItems)
 
-	if (options.returnMatchData) {
-		const denormalize = options.useSellers ? denormalizeMatchPosition : noop
-		return sorted.map((candidate) => ({
-			item: candidate.item,
-			original: candidate.normalized.original,
-			key: candidate.normalized.normal.join(""),
-			score: candidate.score,
-			match: denormalize(candidate.match, candidate.normalized.map),
-		}))
-	}
+	// if (options.returnMatchData) {
+	// 	const denormalize = options.useSellers ? denormalizeMatchPosition : noop
+	// 	return sorted.map((candidate) => ({
+	// 		item: candidate.item,
+	// 		original: candidate.normalized.original,
+	// 		key: candidate.normalized.normal.join(""),
+	// 		score: candidate.score,
+	// 		match: denormalize(candidate.match, candidate.normalized.map),
+	// 	}))
+	// }
 
 	return sorted.map((candidate) => candidate.item)
 }
@@ -692,7 +692,7 @@ function search(
 	term: string,
 	candidates: string[],
 	options?: Partial<Options>,
-) {
+): string[] {
 	const fullOptions = { ...defaultOptions, ...options }
 	const trie: Trie = { children: {}, candidates: [], depth: 0 }
 	createSearchTrie(trie, 0, candidates, fullOptions)
@@ -724,4 +724,4 @@ class Searcher {
 	}
 }
 
-export { SortKind, fuzzy, search, Searcher, MatchData }
+export { SortKind, fuzzy, search, Searcher, MatchData, Options }
