@@ -151,7 +151,7 @@ function start() {
 
 			setTimeout(() => {
 				alert(winMessage)
-			}, 0)
+			}, 100)
 
 			guessesMade = guessRows.length
 		}
@@ -159,7 +159,7 @@ function start() {
 		else if (isGameOver()) {
 			setTimeout(() => {
 				alert(THE_WORD.toUpperCase())
-			}, 0)
+			}, 100)
 		}
 	}
 

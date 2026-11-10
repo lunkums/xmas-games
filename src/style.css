@@ -66,6 +66,16 @@
 	border-radius: 1em;
 	width: 5rem;
 	height: 20rem;
+	overflow: hidden; /* Hide overflow of gague lines */
+	position: relative;
+}
+
+.indicator {
+	background-color: rgb(232, 169, 18);
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 1%;
 }
 
 #prompt {
@@ -103,4 +113,9 @@
 
 #error-text {
 	color: lab(48.4493% 77.4328 61.5452);
+}
+
+.seldom-guess {
+	display: flex;
+	justify-content: space-between;
 }

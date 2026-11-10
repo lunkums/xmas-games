@@ -1,17 +1,21 @@
 import * as fuzzy from "./fuzzy"
 import * as songs from "./songs"
 
-const SONG_LIST = songs.LIST.map((s) => s.title)
+const SONG_LIST: string[] = songs.LIST.toSorted((a, b) => {
+	return b.plays - a.plays
+}).map((s) => s.title)
 
 let guessInput = document.getElementById("guess-input")
 let goButton = document.getElementById("go-button")
 let abortController = new AbortController()
 let guessRows = document.getElementsByClassName("seldom-guess")
 let errorText = document.getElementById("error-text")
+let indicators = document.getElementsByClassName("indicator")
 
 let errorTextTimeout: NodeJS.Timeout | undefined = undefined
 
 let guessesMade = 0
+let totalScore = 0
 
 // `t` should fall within (0, 1].
 // In practice, the input will be an array index (i) plus 1 divided by the array length
@@ -130,13 +134,72 @@ function start() {
 				}
 			}
 
-			guessRows[guessesMade].textContent = `${guessesMade + 1}. ${match}`
+			let guessRow = guessRows[guessesMade]
+			guessRow.classList.remove("inactive-guess")
+			guessRow.classList.add("active-guess")
+
+			let idx = SONG_LIST.indexOf(match)
+			let score = idx >= 0 ? getScore((idx + 1) / SONG_LIST.length) : 100
+
+			if (guessesMade < indicators.length) {
+				let indicator = indicators[guessesMade] as HTMLElement
+				indicator.style.bottom = `${Math.min(99, score)}%`
+				indicator.hidden = false
+			}
+
+			function getDescriptorFromScore(score: number) {
+				if (score < 1) {
+					return "SELDOM!"
+				}
+				if (score <= 5) {
+					return "Ultra rare"
+				}
+				if (score <= 15) {
+					return "Very rare"
+				}
+				if (score <= 30) {
+					return "Rare"
+				}
+				if (score <= 50) {
+					return "Uncommon"
+				}
+				if (score <= 75) {
+					return "Common"
+				}
+				return "Obvious"
+			}
+
+			let scoreDescriptor = getDescriptorFromScore(score)
+
+			if (score < 1) {
+				window.alert("SELDOM!")
+			}
+
+			let leftSpan = guessRow.querySelector(".left")
+			if (leftSpan) {
+				leftSpan.textContent = `${guessesMade + 1}. ${match}`
+			}
+			let rightSpan = guessRow.querySelector(".right")
+			if (rightSpan) {
+				rightSpan.textContent = `${score} ${scoreDescriptor}`
+			}
+
 			++guessesMade
+			totalScore += score
 
 			if (isGameOver()) {
 				guessInput.placeholder = "Game over..."
 				guessInput.disabled = true
 				goButton.disabled = true
+
+				setTimeout(() => {
+					window.alert(
+						"Name a song that has appeared on a mixtape from " +
+							"Oli or Luke (excluding songs they've " +
+							"personally written or covered)\n\n" +
+							totalScore,
+					)
+				}, 500)
 			} else {
 				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}`
 			}

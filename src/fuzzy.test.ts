@@ -12,7 +12,7 @@ test.describe(fuzzy.search.name, () => {
 		assert.strictEqual(results[0], "I'm Making Believe")
 	})
 
-	test.it(`should match "maknig beleve" to "I'm Making Believe"`, () => {
+	test.it(`shouldn't match "big girls" to "big ears"`, () => {
 		let results = fuzzy.search("maknig beleve", SONGS)
 		assert.strictEqual(results.length, 1, "expected exactly one result")
 		assert.strictEqual(results[0], "I'm Making Believe")
