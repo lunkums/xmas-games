@@ -34,7 +34,7 @@ interface MatchData {
 }
 
 // the default options, which will be used for any unset option
-const defaultOptions = {
+const DEFAULT_OPTIONS = {
 	keySelector: (s: any) => s,
 	threshold: 0.77,
 	preserveCase: false,
@@ -44,9 +44,9 @@ const defaultOptions = {
 	useDamerau: true,
 	useSellers: false,
 	sortBy: SortKind.BestMatch,
-}
+} as const
 
-type Options = typeof defaultOptions
+type Options = typeof DEFAULT_OPTIONS
 
 interface Candidate {
 	index: number
@@ -654,7 +654,7 @@ function searchCore(term: string[], trie: Trie, options: Options): string[] {
 
 // wrapper for exporting sellers while allowing options to be passed in
 function fuzzy(term: string, candidate: string, options: Options) {
-	options = { ...defaultOptions, ...options }
+	options = { ...DEFAULT_OPTIONS, ...options }
 	const initMethod = options.useSellers ? initSellersRows : initLevRows
 	const scoreMethod = options.useDamerau ? damerauLevenshtein : levenshtein
 	const getScore = options.useSellers ? getSellersScore : getLevScore
@@ -693,7 +693,7 @@ function search(
 	candidates: string[],
 	options?: Partial<Options>,
 ): string[] {
-	const fullOptions = { ...defaultOptions, ...options }
+	const fullOptions = { ...DEFAULT_OPTIONS, ...options }
 	const trie: Trie = { children: {}, candidates: [], depth: 0 }
 	createSearchTrie(trie, 0, candidates, fullOptions)
 	return searchCore(normalize(term, fullOptions).normal, trie, fullOptions)
@@ -707,7 +707,7 @@ class Searcher {
 	count: number
 
 	constructor(candidates: string[], options?: Partial<Options>) {
-		this.options = Object.assign({}, defaultOptions, options)
+		this.options = Object.assign({}, DEFAULT_OPTIONS, options)
 		this.trie = { children: {}, candidates: [], depth: 0 }
 		createSearchTrie(this.trie, 0, candidates, this.options)
 		this.count = candidates.length
