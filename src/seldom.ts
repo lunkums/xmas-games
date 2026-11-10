@@ -12,7 +12,8 @@ let guessRows = document.getElementsByClassName("seldom-guess")
 let errorText = document.getElementById("error-text")
 let indicators = document.getElementsByClassName("indicator")
 
-let errorTextTimeout: NodeJS.Timeout | undefined = undefined
+let errorTextTimeout = 0
+let gameOverTimeout = 0
 
 let guessesMade = 0
 let totalScore = 0
@@ -65,11 +66,11 @@ function start() {
 			return
 		}
 
-		clearTimeout(errorTextTimeout)
+		window.clearTimeout(errorTextTimeout)
 
 		errorText.textContent = error
 
-		errorTextTimeout = setTimeout(() => {
+		errorTextTimeout = window.setTimeout(() => {
 			clearErrorText()
 		}, 5000)
 	}
@@ -192,14 +193,14 @@ function start() {
 				guessInput.disabled = true
 				goButton.disabled = true
 
-				setTimeout(() => {
+				gameOverTimeout = window.setTimeout(() => {
 					window.alert(
 						"Name a song that has appeared on a mixtape from " +
 							"Oli or Luke (excluding songs they've " +
 							"personally written or covered)\n\n" +
 							totalScore,
 					)
-				}, 500)
+				}, 100)
 			} else {
 				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}`
 			}
@@ -210,7 +211,8 @@ function start() {
 
 function pause() {
 	abortController.abort()
-	clearTimeout(errorTextTimeout)
+	window.clearTimeout(errorTextTimeout)
+	window.clearTimeout(gameOverTimeout)
 }
 
 export { start, pause }

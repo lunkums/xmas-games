@@ -9,6 +9,8 @@ let guessesMade = 0
 let abortController = new AbortController()
 let winMessage = ""
 
+let gameOverTimeout = 0
+
 function start() {
 	abortController = new AbortController()
 
@@ -77,12 +79,12 @@ function start() {
 		guessLower = guessLower.substring(0, 5)
 
 		if (guessLower.length < 5) {
-			alert("Not enough letters")
+			window.alert("Not enough letters")
 			return
 		}
 
 		if (!WORD_SET.has(guessLower)) {
-			alert("Not in word list")
+			window.alert("Not in word list")
 			return
 		}
 
@@ -149,16 +151,16 @@ function start() {
 
 			winMessage = WIN_MESSAGES[messageIdx]
 
-			setTimeout(() => {
-				alert(winMessage)
+			gameOverTimeout = window.setTimeout(() => {
+				window.alert(winMessage)
 			}, 100)
 
 			guessesMade = guessRows.length
 		}
 		// Reveal the word if the player runs out of guesses
 		else if (isGameOver()) {
-			setTimeout(() => {
-				alert(THE_WORD.toUpperCase())
+			gameOverTimeout = window.setTimeout(() => {
+				window.alert(THE_WORD.toUpperCase())
 			}, 100)
 		}
 	}
@@ -273,6 +275,7 @@ function start() {
 
 function pause() {
 	abortController.abort()
+	window.clearTimeout(gameOverTimeout)
 }
 
 export { start, pause }
