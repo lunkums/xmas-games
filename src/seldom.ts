@@ -164,7 +164,7 @@ function start() {
 			guessRow.classList.remove("inactive-guess")
 			guessRow.classList.add("active-guess")
 
-			let score = getScore((matchingSongIdx + 1) / songs.LIST.length)
+			let score = getScore((matchingSongIdx + 1) / sortedSongs.length)
 
 			if (guessesMade < indicators.length) {
 				let indicator = indicators[guessesMade] as HTMLElement

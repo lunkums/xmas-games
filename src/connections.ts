@@ -1,12 +1,3 @@
-let tiles = document.getElementsByClassName("tile")
-let submitButton = document.getElementById("submit-button")
-let deselectAllButton = document.getElementById("deselect-all-button")
-let shuffleButton = document.getElementById("shuffle-button")
-let mistakes = document.getElementsByClassName("mistake")
-
-let mistakesMade = 0
-let guesses: string[] = []
-
 const CATEGORIES = [
 	{
 		class: "yellow",
@@ -29,6 +20,15 @@ const CATEGORIES = [
 		items: ["BRA", "CAN", "GUY", "PAN"],
 	},
 ] as const
+
+let tiles = document.getElementsByClassName("tile")
+let submitButton = document.getElementById("submit-button")
+let deselectAllButton = document.getElementById("deselect-all-button")
+let shuffleButton = document.getElementById("shuffle-button")
+let mistakes = document.getElementsByClassName("mistake")
+
+let mistakesMade = 0
+let guesses: string[] = []
 
 let abortController = new AbortController()
 

@@ -23,6 +23,8 @@ let prevGameButton = document.getElementById("prev-game-button")
 let nextGameButton = document.getElementById("next-game-button")
 let gameMode = GameMode.None
 
+start()
+
 function start() {
 	function setElementHidden(element: HTMLElement | null, hidden: boolean) {
 		if (element === null) {
@@ -171,5 +173,3 @@ function start() {
 	// Debug set mode
 	setGameMode(GameMode.Connections)
 }
-
-start()
