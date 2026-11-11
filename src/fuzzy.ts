@@ -653,39 +653,39 @@ function searchCore(term: string[], trie: Trie, options: Options): string[] {
 }
 
 // wrapper for exporting sellers while allowing options to be passed in
-function fuzzy(term: string, candidate: string, options: Options) {
-	options = { ...DEFAULT_OPTIONS, ...options }
-	const initMethod = options.useSellers ? initSellersRows : initLevRows
-	const scoreMethod = options.useDamerau ? damerauLevenshtein : levenshtein
-	const getScore = options.useSellers ? getSellersScore : getLevScore
-	const normalizedTerm = normalize(term, options).normal
-	const normalized = normalize(candidate, options)
+// function fuzzy(term: string, candidate: string, options: Options) {
+// 	options = { ...DEFAULT_OPTIONS, ...options }
+// 	const initMethod = options.useSellers ? initSellersRows : initLevRows
+// 	const scoreMethod = options.useDamerau ? damerauLevenshtein : levenshtein
+// 	const getScore = options.useSellers ? getSellersScore : getLevScore
+// 	const normalizedTerm = normalize(term, options).normal
+// 	const normalized = normalize(candidate, options)
 
-	const rows = initMethod(
-		normalizedTerm.length + 1,
-		normalized.normal.length + 1,
-	)
-	for (let j = 0; j < normalized.normal.length; j++) {
-		scoreMethod(normalizedTerm, normalized.normal, rows, j)
-	}
+// 	const rows = initMethod(
+// 		normalizedTerm.length + 1,
+// 		normalized.normal.length + 1,
+// 	)
+// 	for (let j = 0; j < normalized.normal.length; j++) {
+// 		scoreMethod(normalizedTerm, normalized.normal, rows, j)
+// 	}
 
-	const scoreResult = getScore(rows, normalized.normal.length + 1)
+// 	const scoreResult = getScore(rows, normalized.normal.length + 1)
 
-	return options.returnMatchData
-		? {
-				item: candidate,
-				original: normalized.original,
-				key: normalized.normal.join(""),
-				score: scoreResult.score,
-				match: options.useSellers
-					? denormalizeMatchPosition(
-							walkBack(rows, scoreResult.scoreIndex),
-							normalized.map,
-						)
-					: noop(),
-			}
-		: scoreResult.score
-}
+// 	return options.returnMatchData
+// 		? {
+// 				item: candidate,
+// 				original: normalized.original,
+// 				key: normalized.normal.join(""),
+// 				score: scoreResult.score,
+// 				match: options.useSellers
+// 					? denormalizeMatchPosition(
+// 							walkBack(rows, scoreResult.scoreIndex),
+// 							normalized.map,
+// 						)
+// 					: noop(),
+// 			}
+// 		: scoreResult.score
+// }
 
 // simple one-off search. Useful if you don't expect to use the same candidate list again
 function search(
@@ -701,27 +701,27 @@ function search(
 
 // class that improves performance of searching the same set multiple times
 // normalizes the strings and caches the result for future calls
-class Searcher {
-	options: Options
-	trie: Trie
-	count: number
+// class Searcher {
+// 	options: Options
+// 	trie: Trie
+// 	count: number
 
-	constructor(candidates: string[], options?: Partial<Options>) {
-		this.options = Object.assign({}, DEFAULT_OPTIONS, options)
-		this.trie = { children: {}, candidates: [], depth: 0 }
-		createSearchTrie(this.trie, 0, candidates, this.options)
-		this.count = candidates.length
-	}
+// 	constructor(candidates: string[], options?: Partial<Options>) {
+// 		this.options = Object.assign({}, DEFAULT_OPTIONS, options)
+// 		this.trie = { children: {}, candidates: [], depth: 0 }
+// 		createSearchTrie(this.trie, 0, candidates, this.options)
+// 		this.count = candidates.length
+// 	}
 
-	add(...candidates: string[]) {
-		createSearchTrie(this.trie, this.count, candidates, this.options)
-		this.count += candidates.length
-	}
+// 	add(...candidates: string[]) {
+// 		createSearchTrie(this.trie, this.count, candidates, this.options)
+// 		this.count += candidates.length
+// 	}
 
-	search(term: string, options?: Options) {
-		options = Object.assign({}, this.options, options)
-		return searchCore(normalize(term, this.options).normal, this.trie, options)
-	}
-}
+// 	search(term: string, options?: Options) {
+// 		options = Object.assign({}, this.options, options)
+// 		return searchCore(normalize(term, this.options).normal, this.trie, options)
+// 	}
+// }
 
-export { SortKind, fuzzy, search, Searcher, MatchData, Options }
+export { SortKind, search, MatchData, Options }
