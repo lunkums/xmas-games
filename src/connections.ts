@@ -147,21 +147,22 @@ function start() {
 				return
 			}
 
-			let guess = selectedTiles
-				.map((tile) => tile.textContent)
-				.sort()
-				.join()
+			let guess = selectedTiles.map((tile) => tile.textContent).sort()
+			let guessStr = guess.join()
 
-			if (guesses.includes(guess)) {
+			if (guesses.includes(guessStr)) {
 				window.alert("Already made this guess...")
 				return
 			}
-
-			guesses.push(guess)
+			guesses.push(guessStr)
 
 			let matchingCatIdx = -1
+			let isOneAway = false
 			for (let [i, cat] of key.CATEGORIES.entries()) {
-				if (cat.items.join() === guess) {
+				if (cat.items.filter((item) => guess.includes(item)).length === 3) {
+					isOneAway = true
+				}
+				if (cat.items.join() === guessStr) {
 					matchingCatIdx = i
 					break
 				}
@@ -187,6 +188,8 @@ function start() {
 
 			if (isGameOver()) {
 				window.alert("Game over, you lose!")
+			} else if (isOneAway) {
+				window.alert("Close! You're one away...")
 			} else {
 				window.alert("Wrong guess...")
 			}
