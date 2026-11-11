@@ -12,7 +12,7 @@ const CATEGORIES = [
 	{
 		class: "blue",
 		title: "MICHAEL ___",
-		items: ["CENTER", "JACKSON", "SCOPE", "WAVE"],
+		items: ["CENTER", "JACKSON", "PLASTIC", "WAVE"],
 	},
 	{
 		class: "purple",
