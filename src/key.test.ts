@@ -1,0 +1,23 @@
+import * as assert from "node:assert"
+import * as fs from "node:fs"
+import * as test from "node:test"
+import * as key from "./key"
+
+test.describe("key.CATEGORIES", () => {
+	test.it(
+		"should store all its categorical items in alphabetical order",
+		() => {
+			for (let cat of key.CATEGORIES) {
+				let sorted = cat.items.toSorted()
+				assert.deepStrictEqual(cat.items, sorted)
+			}
+		},
+	)
+
+	test.it("should match the clues on the frontend (HTML)", () => {
+		let file = fs.readFileSync("index.html").toString()
+		for (let item of key.CATEGORIES.flatMap((c) => c.items)) {
+			assert.ok(file.includes(item))
+		}
+	})
+})

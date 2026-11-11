@@ -1,9 +1,9 @@
-import * as fuzzy from "./fuzzy"
-import * as test from "node:test"
 import * as assert from "node:assert"
-import * as songs from "./songs"
+import * as test from "node:test"
+import * as fuzzy from "./fuzzy"
+import * as songs from "./key"
 
-const SONGS = songs.LIST.map((s) => s.title)
+const SONGS = songs.SONGS.map((s) => s.title)
 
 test.describe(fuzzy.search.name, () => {
 	test.it(`should match "making believe" to "I'm Making Believe"`, () => {

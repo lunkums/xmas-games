@@ -278,4 +278,4 @@ function pause() {
 	window.clearTimeout(gameOverTimeout)
 }
 
-export { start, pause }
+export { pause, start }

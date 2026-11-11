@@ -724,4 +724,4 @@ function search(
 // 	}
 // }
 
-export { SortKind, search, MatchData, Options }
+export { MatchData, Options, search, SortKind }

@@ -1,6 +1,6 @@
+import * as conn from "./connections"
 import * as seldom from "./seldom"
 import * as wordle from "./wordle"
-import * as conn from "./connections"
 
 enum GameMode {
 	None = 0,

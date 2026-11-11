@@ -1,25 +1,4 @@
-const CATEGORIES = [
-	{
-		class: "yellow",
-		title: "OLI'S FRAGRANT INTERESTS",
-		items: ["INCENSE", "LAVENDER", "LUSH", "TEA"],
-	},
-	{
-		class: "green",
-		title: "STOPS BETWEEN CBUS AND CHICAGO",
-		items: ["BUC-EE'S", "LAFAYETTE", "LUKE", "SUBWAY"],
-	},
-	{
-		class: "blue",
-		title: "MICHAEL ___",
-		items: ["CENTER", "JACKSON", "PLASTIC", "WAVE"],
-	},
-	{
-		class: "purple",
-		title: "FIRST HALF OF SIX-LETTER COUNTRIES",
-		items: ["BRA", "CAN", "GUY", "PAN"],
-	},
-] as const
+import * as key from "./key"
 
 let tiles = document.getElementsByClassName("tile")
 let submitButton = document.getElementById("submit-button")
@@ -181,7 +160,7 @@ function start() {
 			guesses.push(guess)
 
 			let matchingCatIdx = -1
-			for (let [i, cat] of CATEGORIES.entries()) {
+			for (let [i, cat] of key.CATEGORIES.entries()) {
 				if (cat.items.join() === guess) {
 					matchingCatIdx = i
 					break
@@ -192,7 +171,7 @@ function start() {
 				for (let tile of selectedTiles) {
 					tile.classList.remove("selected")
 					tile.classList.add("matched")
-					tile.classList.add(CATEGORIES[matchingCatIdx].class)
+					tile.classList.add(key.CATEGORIES[matchingCatIdx].class)
 					tile.disabled = true
 				}
 
@@ -287,4 +266,4 @@ function pause() {
 	abortController.abort()
 }
 
-export { start, pause }
+export { pause, start }

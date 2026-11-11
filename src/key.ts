@@ -1,4 +1,31 @@
-const LIST: { title: string; alias?: string[]; plays: number }[] = [
+/**
+ * Stores answers for the various puzzles
+ */
+
+const CATEGORIES = [
+	{
+		class: "yellow",
+		title: "OLI'S FRAGRANT INTERESTS",
+		items: ["INCENSE", "LAVENDER", "LUSH", "TEA"],
+	},
+	{
+		class: "green",
+		title: "STOPS BETWEEN CBUS AND CHICAGO",
+		items: ["BUC-EE'S", "LAFAYETTE", "LUKE", "SUBWAY"],
+	},
+	{
+		class: "blue",
+		title: "MICHAEL ___",
+		items: ["CENTER", "JACKSON", "PLASTIC", "WAVE"],
+	},
+	{
+		class: "purple",
+		title: "FIRST HALF OF SIX-LETTER COUNTRIES",
+		items: ["BRA", "CAN", "GUY", "PAN"],
+	},
+] as const
+
+const SONGS: { title: string; alias?: string[]; plays: number }[] = [
 	/// SONGS FOR LUKE (MIXTAPE 4 LUKE VERSION #1)
 
 	{ title: "Spit on a Stranger", plays: 25100021 },
@@ -183,4 +210,4 @@ const LIST: { title: string; alias?: string[]; plays: number }[] = [
 	//{ title: "Bless The Telephone", plays: 0 },
 ] as const
 
-export { LIST }
+export { CATEGORIES, SONGS }

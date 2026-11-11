@@ -1,7 +1,7 @@
 import * as fuzzy from "./fuzzy"
-import * as songs from "./songs"
+import * as key from "./key"
 
-let sortedSongs = songs.LIST.toSorted((a, b) => b.plays - a.plays)
+let sortedSongs = key.SONGS.toSorted((a, b) => b.plays - a.plays)
 
 let songTitles = sortedSongs.flatMap((song) => [
 	song.title,
@@ -239,4 +239,4 @@ function pause() {
 	window.clearTimeout(gameOverTimeout)
 }
 
-export { start, pause }
+export { pause, start }
