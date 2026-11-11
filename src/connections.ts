@@ -7,6 +7,7 @@ let shuffleButton = document.getElementById("shuffle-button")
 let mistakes = document.getElementsByClassName("mistake")
 
 let mistakesMade = 0
+let categoriesGuessed = 0
 let guesses: string[] = []
 
 let abortController = new AbortController()
@@ -55,6 +56,26 @@ function start() {
 		) as HTMLButtonElement[]
 	}
 
+	interface TileDatum {
+		classList: string
+		disabled: boolean
+		textContent: string
+	}
+
+	function tileToDatum(tile: HTMLButtonElement) {
+		return {
+			classList: tile.classList.value,
+			disabled: tile.disabled,
+			textContent: tile.textContent,
+		}
+	}
+
+	function copyTileDatum(tile: HTMLButtonElement, datum: TileDatum) {
+		tile.classList.value = datum.classList
+		tile.disabled = datum.disabled
+		tile.textContent = datum.textContent
+	}
+
 	if (!(shuffleButton instanceof HTMLButtonElement)) {
 		console.error(
 			"Expected shuffle button to be an HTML button element, but was:",
@@ -64,13 +85,9 @@ function start() {
 		shuffleButton.addEventListener(
 			"click",
 			() => {
-				let tileData = [...tiles].map((tile) => {
-					return {
-						classList: tile.classList.value,
-						disabled: tile.disabled,
-						textContent: tile.textContent,
-					}
-				})
+				let tileData: TileDatum[] = [...tiles]
+					.map(tileToDatum)
+					.slice(categoriesGuessed * 4)
 
 				// Source - https://stackoverflow.com/a/12646864
 				// Posted by Laurens Holst, modified by community. See post 'Timeline' for change history
@@ -89,11 +106,7 @@ function start() {
 				shuffle(tileData)
 
 				tileData.forEach((datum, i) => {
-					let tile = tiles[i]
-
-					tile.classList.value = datum.classList
-					tile.disabled = datum.disabled
-					tile.textContent = datum.textContent
+					copyTileDatum(tiles[i + categoriesGuessed * 4], datum)
 				})
 			},
 			{ signal: abortController.signal },
@@ -108,7 +121,7 @@ function start() {
 		return
 	}
 
-	function reactivateRemainingTiles() {
+	function reenableRemainingTIles() {
 		if (submitButton instanceof HTMLButtonElement) {
 			submitButton.disabled = true
 		}
@@ -169,16 +182,36 @@ function start() {
 			}
 
 			if (matchingCatIdx >= 0) {
+				let offsetIdx = categoriesGuessed * 4
 				for (let tile of selectedTiles) {
+					// Convert the tile into a matched tile
 					tile.classList.remove("selected")
 					tile.classList.add("matched")
 					tile.classList.add(key.CATEGORIES[matchingCatIdx].class)
 					tile.disabled = true
+
+					// Swap the matched tile with the corresponding tile in the last
+					// free row, unless there's only one remaining row
+					if (offsetIdx >= 12) {
+						continue
+					}
+
+					let otherTile = tileToDatum(tiles[offsetIdx])
+					copyTileDatum(tiles[offsetIdx], tileToDatum(tile))
+					copyTileDatum(tile, otherTile)
+
+					++offsetIdx
 				}
 
-				reactivateRemainingTiles()
+				++categoriesGuessed
 
-				window.alert("Good guess!")
+				reenableRemainingTIles()
+
+				if (categoriesGuessed === 4) {
+					window.alert("You win!")
+				} else {
+					window.alert("Good guess!")
+				}
 
 				return
 			}
@@ -187,7 +220,7 @@ function start() {
 			++mistakesMade
 
 			if (isGameOver()) {
-				window.alert("Game over, you lose!")
+				window.alert("You lose!")
 			} else if (isOneAway) {
 				window.alert("Close! You're one away...")
 			} else {
@@ -236,7 +269,7 @@ function start() {
 						}
 					}
 				} else {
-					reactivateRemainingTiles()
+					reenableRemainingTIles()
 				}
 			},
 			{ signal: abortController.signal },
