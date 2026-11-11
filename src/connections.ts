@@ -169,6 +169,7 @@ function start() {
 			}
 			guesses.push(guessStr)
 
+			// Check for a match or a close match
 			let matchingCatIdx = -1
 			let isOneAway = false
 			for (let [i, cat] of key.CATEGORIES.entries()) {
