@@ -1,4 +1,4 @@
-const LIST = [
+const LIST: { title: string; alias?: string[]; plays: number }[] = [
 	/// SONGS FOR LUKE (MIXTAPE 4 LUKE VERSION #1)
 
 	{ title: "Spit on a Stranger", plays: 25100021 },
@@ -19,7 +19,11 @@ const LIST = [
 	{ title: "Rabbit in Your Headlights", plays: 23882075 },
 	{ title: "I Mean It", plays: 198822 },
 	{ title: "Bruise Cruise", plays: 5708334 },
-	{ title: "I Want You (She's So Heavy)", plays: 109755683 },
+	{
+		title: "I Want You (She's So Heavy)",
+		alias: ["I Want You", "She's So Heavy"],
+		plays: 109755683,
+	},
 
 	/// 65.4 - The Isness
 
@@ -39,10 +43,15 @@ const LIST = [
 	// Happy Birthday (skit)
 	//{ title: "Happy Birthday, Oli!", plays: 3 },
 	// Brain Stew (skit)
-	{ title: "25 or 6 to 4", alias: "Brain Stew", plays: 167377081 },
+	{
+		title: "25 or 6 to 4",
+		alias: ["Brain Stew", "Twenty-Five or Six to Four"],
+		plays: 167377081,
+	},
 	{ title: "Cigarettes and Coffee", plays: 94723567 },
 	{
 		title: "It Smells Like Bootyhole On Mars...Bring Me Back To Earth!",
+		alias: ["It Smells Like Bootyhole On Mars"],
 		plays: 135187,
 	},
 	{ title: "Stone Or Lavender", plays: 2794225 },
@@ -54,7 +63,11 @@ const LIST = [
 	// In the Beginning... (skit)
 	//{ title: "Chicago!", plays: 2 },
 	{ title: "What A Wonderful World", plays: 856052006 },
-	{ title: "I Can't Help Myself (Sugar Pie, Honey Bunch)", plays: 701054392 },
+	{
+		title: "I Can't Help Myself (Sugar Pie, Honey Bunch)",
+		alias: ["I Can't Help Myself", "Sugar Pie, Honey Bunch"],
+		plays: 701054392,
+	},
 	{ title: "Video Killed the Radio Star", plays: 517594610 },
 	{ title: "Ripped Pants", plays: 36061368 },
 	{ title: "Chop Suey!", plays: 2169041051 },
@@ -63,14 +76,26 @@ const LIST = [
 	{ title: "Bethlehem-Hel Express", plays: 10067 },
 	// Never Gonna Walk Again (skit)
 	{ title: "The Distance", plays: 325334044 },
-	{ title: "Dev Lemons Eminem Impression", plays: 610935 },
+	{
+		title: "Dev Lemons Eminem Impression",
+		alias: ["Dev Lemons", "Eminem Impression"],
+		plays: 610935,
+	},
 	{ title: "Didn't I", plays: 143807622 },
-	{ title: "Carmen", plays: 36597057 },
+	{ title: "Carmen", alias: ["Opera Song"], plays: 36597057 },
 	{ title: "The Weight", plays: 445681802 },
-	{ title: "Oh Jerusalem (Live)", plays: 5714149 },
-	{ title: "12:51", plays: 159747815 },
+	{
+		title: "Oh Jerusalem (Live)",
+		alias: ["Oh Jerusalem"],
+		plays: 5714149,
+	},
+	{ title: "12:51", alias: ["Twelve Fifty One"], plays: 159747815 },
 	{ title: "Getting Up And Leaving", plays: 2492449 },
-	{ title: "Big Girls Don't Cry (Personal)", plays: 833374063 },
+	{
+		title: "Big Girls Don't Cry (Personal)",
+		alias: ["Big Girls Don't Cry", "Personal"],
+		plays: 833374063,
+	},
 	{ title: "Winter", plays: 9226024 },
 	{ title: "I'm Making Believe", plays: 8802333 },
 	// She-cago! (skit)
@@ -92,7 +117,11 @@ const LIST = [
 	{ title: "Wind in Our Sail", plays: 9799667 },
 	{ title: "Under Control", plays: 57918647 },
 	{ title: "Bad Boys", plays: 25169 },
-	{ title: "Midnight Dipper - Soulwax Remix", plays: 3336887 },
+	{
+		title: "Midnight Dipper - Soulwax Remix",
+		alias: ["Midnight Dipper", "Soulwax Remix"],
+		plays: 3336887,
+	},
 	{ title: "Big Time Nothing", plays: 8018247 },
 	{ title: "Neon Roses", plays: 26655368 },
 	{ title: "Condemned To Be Freaky", plays: 6144530 },
@@ -100,7 +129,11 @@ const LIST = [
 
 	/// One Year With You
 
-	{ title: "Shadows feat. Jordan Rakei (Lehto Remix)", plays: 304 },
+	{
+		title: "Shadows feat. Jordan Rakei (Lehto Remix)",
+		alias: ["Shadows"],
+		plays: 304,
+	},
 	{ title: "sour diesel", plays: 1213534 },
 	{ title: "Spunion", plays: 120277 },
 	{ title: "soup", plays: 411277 },
@@ -122,13 +155,17 @@ const LIST = [
 
 	/// MY FAVORITE STORY IS YOU
 
-	{ title: "Undone - The Sweater Song", plays: 311936247 },
-	{ title: "Big Ears", alias: "Track 9", plays: 50 },
+	{
+		title: "Undone - The Sweater Song",
+		alias: ["Undone", "The Sweater Song"],
+		plays: 311936247,
+	},
+	{ title: "Big Ears", alias: ["Track 9"], plays: 50 },
 	//{ title: "I Wield The Hammer", plays: 0 },
 	{ title: "Pets", plays: 42443283 },
 	{ title: "The First Taste", plays: 36923461 },
 	{ title: "Louise", plays: 43214 },
-	{ title: "99.9F", plays: 2718484 },
+	{ title: "99.9F", alias: ["Ninety Nine Point Nine Degrees"], plays: 2718484 },
 	{ title: "Ancient Walls of Flowers", plays: 15355624 },
 	{ title: "Hot Knife", plays: 14839245 },
 	{ title: "Girl of My Dreams", plays: 4442714 },
@@ -136,7 +173,11 @@ const LIST = [
 	{ title: "Supernova", plays: 10264986 },
 	{ title: "My Dearest Darling", plays: 18817673 },
 	{ title: "Dedicated To the One I Love", plays: 106517708 },
-	{ title: "Nothing Even Matters (feat. D'Angelo)", plays: 120841220 },
+	{
+		title: "Nothing Even Matters (feat. D'Angelo)",
+		alias: ["Nothing Even Matters"],
+		plays: 120841220,
+	},
 	{ title: "I've Got To See You Again", plays: 41765961 },
 	{ title: "Bold as a River", plays: 492 },
 	//{ title: "Bless The Telephone", plays: 0 },

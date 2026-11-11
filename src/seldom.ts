@@ -1,9 +1,21 @@
 import * as fuzzy from "./fuzzy"
 import * as songs from "./songs"
 
-const SONG_LIST: string[] = songs.LIST.toSorted((a, b) => {
-	return b.plays - a.plays
-}).map((s) => s.title)
+let sortedSongs = songs.LIST.toSorted((a, b) => b.plays - a.plays)
+
+let songTitles = sortedSongs.flatMap((song) => [
+	song.title,
+	...(song.alias ?? []),
+])
+
+let songIndexes: Record<string, number> = Object.fromEntries(
+	sortedSongs
+		.toSorted((a, b) => b.plays - a.plays)
+		.flatMap((song, index) => [
+			[song.title, index],
+			...(song.alias ?? []).map((title) => [title, index]),
+		]),
+)
 
 let guessInput = document.getElementById("guess-input")
 let goButton = document.getElementById("go-button")
@@ -108,29 +120,42 @@ function start() {
 				return
 			}
 
-			let results = fuzzy.search(guessInput.value, SONG_LIST)
+			let searchResults = fuzzy.search(guessInput.value, songTitles)
 
 			guessInput.value = ""
 			clearErrorText()
 
-			if (results.length === 0) {
+			if (searchResults.length === 0) {
 				setTimedErrorText("Not on the board - try another")
 				return
 			}
 
-			if (results.length !== 1) {
-				console.warn("A guess must have exactly one matching result")
+			if (searchResults.length !== 1) {
+				setTimedErrorText(
+					"Close, but not close enough - try being more specific",
+				)
 				return
 			}
 
-			let match = results[0]
+			let searchResult = searchResults[0]
 
-			for (let guessRow of guessRows) {
+			if (!(searchResult in songIndexes)) {
+				console.error("Search result doesn't have a matching song")
+				setTimedErrorText("Not on the board - try another")
+				return
+			}
+
+			let matchingSongIdx = songIndexes[searchResult]
+			let fullSongTitle = sortedSongs[matchingSongIdx].title
+
+			let leftSpans = document.querySelectorAll(".left")
+
+			for (let leftSpan of leftSpans) {
 				if (
-					match ===
-					guessRow.textContent.slice(guessRow.textContent.indexOf(" ") + 1)
+					fullSongTitle ===
+					leftSpan.textContent.slice(leftSpan.textContent.indexOf(" ") + 1)
 				) {
-					setTimedErrorText(`Already guessed "${match}"`)
+					setTimedErrorText(`Already guessed "${fullSongTitle}"`)
 					return
 				}
 			}
@@ -139,8 +164,7 @@ function start() {
 			guessRow.classList.remove("inactive-guess")
 			guessRow.classList.add("active-guess")
 
-			let idx = SONG_LIST.indexOf(match)
-			let score = idx >= 0 ? getScore((idx + 1) / SONG_LIST.length) : 100
+			let score = getScore((matchingSongIdx + 1) / songs.LIST.length)
 
 			if (guessesMade < indicators.length) {
 				let indicator = indicators[guessesMade] as HTMLElement
@@ -178,7 +202,7 @@ function start() {
 
 			let leftSpan = guessRow.querySelector(".left")
 			if (leftSpan) {
-				leftSpan.textContent = `${guessesMade + 1}. ${match}`
+				leftSpan.textContent = `${guessesMade + 1}. ${fullSongTitle}`
 			}
 			let rightSpan = guessRow.querySelector(".right")
 			if (rightSpan) {

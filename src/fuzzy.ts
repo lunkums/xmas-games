@@ -36,7 +36,7 @@ interface MatchData {
 // the default options, which will be used for any unset option
 const DEFAULT_OPTIONS = {
 	keySelector: (s: any) => s,
-	threshold: 0.77,
+	threshold: 0.675,
 	preserveCase: false,
 	preserveSymbols: false,
 	preserveWhitespace: false,
