@@ -13,6 +13,10 @@
 	padding: 0;
 }
 
+button:enabled {
+	cursor: pointer;
+}
+
 /*
   Custom styling
  */
@@ -54,6 +58,86 @@
 .correct {
 	color: white;
 	background-color: #6aaa64;
+}
+
+/*
+ Connections
+ */
+
+.margin-bottom {
+	margin-bottom: 1em;
+}
+
+.grid-row {
+	display: flex;
+	gap: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.tile {
+	font-weight: bold;
+	background-color: #efefe6;
+	border: none;
+	width: 8em;
+	height: 4em;
+	border-radius: 0.5em;
+}
+
+.deselected {
+	background-color: #efefe6;
+	color: black;
+}
+
+.selected {
+	background-color: #5a594e;
+	color: #f8f8f8;
+	cursor: pointer;
+}
+
+.mistake {
+	background-color: #5a594e;
+	border-radius: 50%;
+	display: inline-block;
+	height: 1em;
+	width: 1em;
+	vertical-align: middle;
+}
+
+.mistake[hidden] {
+	display: none;
+}
+
+.conn-button {
+	border-radius: 2em;
+	padding: 1em;
+}
+
+#submit-button:enabled {
+	background-color: #121212;
+	color: #f8f8f8;
+	border: none;
+}
+
+#submit-button:disabled {
+	background-color: #fff;
+	color: #8b8b8b;
+	border: 1px solid #979797;
+}
+
+.yellow {
+	background-color: rgb(249, 223, 109);
+}
+
+.green {
+	background-color: rgb(160, 195, 90);
+}
+
+.blue {
+	background-color: rgb(176, 196, 239);
+}
+
+.purple {
+	background-color: rgb(186, 129, 197);
 }
 
 /*

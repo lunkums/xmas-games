@@ -1,5 +1,6 @@
 import * as seldom from "./seldom"
 import * as wordle from "./wordle"
+import * as conn from "./connections"
 
 enum GameMode {
 	None = 0,
@@ -75,6 +76,7 @@ function start() {
 				setElementDisabled(prevGameButton, false)
 				break
 			case GameMode.Connections:
+				conn.pause()
 				setElementHidden(connectionsDiv, true)
 				break
 			case GameMode.DailyOrbs:
@@ -107,6 +109,7 @@ function start() {
 				setElementDisabled(prevGameButton, true)
 				break
 			case GameMode.Connections:
+				conn.start()
 				setElementHidden(connectionsDiv, false)
 				break
 			case GameMode.DailyOrbs:
@@ -166,7 +169,7 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	setGameMode(GameMode.Seldom)
+	setGameMode(GameMode.Connections)
 }
 
 start()
