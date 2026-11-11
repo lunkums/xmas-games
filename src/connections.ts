@@ -62,7 +62,7 @@ function start() {
 		textContent: string
 	}
 
-	function tileToDatum(tile: HTMLButtonElement) {
+	function tileToDatum(tile: HTMLButtonElement): TileDatum {
 		return {
 			classList: tile.classList.value,
 			disabled: tile.disabled,
