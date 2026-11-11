@@ -10,7 +10,6 @@ let songTitles = sortedSongs.flatMap((song) => [
 
 let songIndexes: Record<string, number> = Object.fromEntries(
 	sortedSongs
-		.toSorted((a, b) => b.plays - a.plays)
 		.flatMap((song, index) => [
 			[song.title, index],
 			...(song.alias ?? []).map((title) => [title, index]),
