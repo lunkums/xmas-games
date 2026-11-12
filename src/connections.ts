@@ -85,9 +85,7 @@ function start() {
 		shuffleButton.addEventListener(
 			"click",
 			() => {
-				let tileData: TileDatum[] = [...tiles]
-					.map(tileToDatum)
-					.slice(categoriesGuessed * 4)
+				let tileData = [...tiles].map(tileToDatum).slice(categoriesGuessed * 4)
 
 				// Source - https://stackoverflow.com/a/12646864
 				// Posted by Laurens Holst, modified by community. See post 'Timeline' for change history

@@ -1,4 +1,5 @@
 import * as conn from "./connections"
+import * as orbs from "./daily-orbs"
 import * as seldom from "./seldom"
 import * as wordle from "./wordle"
 
@@ -82,6 +83,7 @@ function start() {
 				setElementHidden(connectionsDiv, true)
 				break
 			case GameMode.DailyOrbs:
+				orbs.pause()
 				setElementHidden(dailyOrbsDiv, true)
 				break
 			case GameMode.Seldom:
@@ -115,6 +117,7 @@ function start() {
 				setElementHidden(connectionsDiv, false)
 				break
 			case GameMode.DailyOrbs:
+				orbs.start()
 				setElementHidden(dailyOrbsDiv, false)
 				break
 			case GameMode.Seldom:
@@ -171,5 +174,5 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	setGameMode(GameMode.Connections)
+	setGameMode(GameMode.DailyOrbs)
 }

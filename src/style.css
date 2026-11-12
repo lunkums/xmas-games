@@ -141,6 +141,24 @@ button:enabled {
 }
 
 /*
+ Daily Orbs
+ */
+
+#orbs {
+	height: 1em;
+	display: flex;
+	gap: 0.25em;
+}
+
+.orb {
+	border: 1px dashed black;
+	border-radius: 50%;
+	height: 100%;
+	width: 1em;
+	vertical-align: middle;
+}
+
+/*
  Seldom
  */
 
