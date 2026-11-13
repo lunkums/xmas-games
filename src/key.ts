@@ -20,8 +20,8 @@ const CATEGORIES = [
 	},
 	{
 		class: "purple",
-		title: "FIRST HALF OF SIX-LETTER COUNTRIES",
-		items: ["BRA", "CAN", "GUY", "PAN"],
+		title: "START WITH NAMES OF OLI'S FRIENDS",
+		items: ["BASELESS", "BLUE LINE", "DANCING", "K-POP"],
 	},
 ] as const
 
