@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
+		"export": "npm run build && cd dist && zip -r export.zip . && cd ..",
 		"preview": "vite preview",
 		"test": "tsx --test",
 		"test:debug": "tsx --inspect-brk --test"
