@@ -9,7 +9,8 @@
 		"export": "npm run build && cd dist && zip -r export.zip . && cd ..",
 		"preview": "vite preview",
 		"test": "tsx --test",
-		"test:debug": "tsx --inspect-brk --test"
+		"test:debug": "tsx --inspect-brk --test",
+		"inline-check": "tsx scripts/find-inline-candidates.ts --skip=fuzzy.ts"
 	},
 	"keywords": [],
 	"author": "",
