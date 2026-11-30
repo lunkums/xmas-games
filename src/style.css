@@ -74,7 +74,7 @@ button:enabled {
 	margin-bottom: 0.5em;
 }
 
-.tile {
+.conn.tile {
 	font-weight: bold;
 	background-color: #efefe6;
 	border: none;
@@ -148,6 +148,7 @@ button:enabled {
 	height: 1em;
 	display: flex;
 	gap: 0.25em;
+	margin-bottom: 1em;
 }
 
 .orb {
@@ -156,6 +157,11 @@ button:enabled {
 	height: 100%;
 	width: 1em;
 	vertical-align: middle;
+}
+
+.orbs.tile {
+	cursor: pointer;
+	margin-bottom: 1em;
 }
 
 /*
