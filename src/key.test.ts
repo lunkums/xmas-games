@@ -21,3 +21,12 @@ test.describe("key.CATEGORIES", () => {
 		}
 	})
 })
+
+test.describe("key.NAME_GAME", () => {
+	test.it("should match the clues on the frontend (HTML)", () => {
+		let file = fs.readFileSync("index.html").toString()
+		for (let clue in key.NAME_GAME) {
+			assert.ok(file.includes(clue))
+		}
+	})
+})
