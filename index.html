@@ -139,7 +139,7 @@
 			<button class="conn-button" id="submit-button" disabled>Submit</button>
 		</div>
 		<div id="daily-orbs" hidden>
-			<h1>Daily Orbs</h1>
+			<h1 class="home-button">Daily Orbs</h1>
 			<div id="orbs">
 				<span class="orb"></span>
 				<span class="orb"></span>
@@ -148,30 +148,35 @@
 				<span class="orb"></span>
 				<span class="orb"></span>
 			</div>
-			<div class="orbs tile">
+			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-1">
 				<hr />
 				<h2>La Technique</h2>
 				<p>Match each art term to a picture demonstrating the technique.</p>
-			</div>
-			<div class="orbs tile">
+			</button>
+			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-2">
 				<hr />
 				<h2>Name Game</h2>
 				<p>
 					Guess the name of one of Oli's friends, or the word that rhymes with
 					it.
 				</p>
-			</div>
-			<div class="orbs tile">
+			</button>
+			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-3">
 				<hr />
 				<h2>Grab Your Friends</h2>
 				<p>Match each Adventure Time quote to the character who said it.</p>
-			</div>
-			<div class="orbs tile">
+			</button>
+			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-4">
 				<hr />
-				<h2>Sporting Colors</h2>
-				<p>Match colors and patterns to their roles in sport.</p>
+				<h2>Biohacking</h2>
+				<p>A term commonly used in biology, programming, or both?</p>
+			</button>
+			<div id="puzzle-1" class="orbs puzzle disabled">
+				<hr />
+				<h2>La Technique</h2>
+				<p>TODO</p>
 			</div>
-			<div class="orbs tile">
+			<div id="puzzle-2" class="orbs puzzle disabled">
 				<hr />
 				<h2>Name Game</h2>
 				<p>
@@ -215,7 +220,7 @@
 				<p>Caprese ↔ Drive Away</p>
 				<input /><button>←</button>
 			</div>
-			<div class="orbs tile">
+			<div id="puzzle-3" class="orbs puzzle disabled">
 				<hr />
 				<h2>Grab Your Friends</h2>
 				<p>Match each Adventure Time quote to the character who said it.</p>
@@ -262,6 +267,42 @@
 					<button>Marceline</button>
 				</div>
 			</div>
+			<div id="puzzle-4" class="orbs puzzle disabled">
+				<hr />
+				<h2>Biohacking</h2>
+				<p>A term commonly used in biology, programming, or both?</p>
+				<div>
+					<p>Class</p>
+					<button>🧬 Biology</button>
+					<button>🧑‍💻 Programming</button>
+					<button>🧬🧑‍💻 Both</button>
+				</div>
+				<div>
+					<p>Trait</p>
+					<button>🧬 Biology</button>
+					<button>🧑‍💻 Programming</button>
+					<button>🧬🧑‍💻 Both</button>
+				</div>
+				<div>
+					<p>Sequence</p>
+					<button>🧬 Biology</button>
+					<button>🧑‍💻 Programming</button>
+					<button>🧬🧑‍💻 Both</button>
+				</div>
+				<div>
+					<p>Mutation</p>
+					<button>🧬 Biology</button>
+					<button>🧑‍💻 Programming</button>
+					<button>🧬🧑‍💻 Both</button>
+				</div>
+				<div>
+					<p>Polymorphism</p>
+					<button>🧬 Biology</button>
+					<button>🧑‍💻 Programming</button>
+					<button>🧬🧑‍💻 Both</button>
+				</div>
+			</div>
+			<button class="home-button">Home</button>
 		</div>
 		<div id="seldom" hidden>
 			<h1>Seldom</h1>

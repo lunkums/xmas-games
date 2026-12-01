@@ -144,6 +144,10 @@ button:enabled {
  Daily Orbs
  */
 
+button.orbs {
+	all: unset;
+}
+
 #orbs {
 	height: 1em;
 	display: flex;
@@ -159,9 +163,23 @@ button:enabled {
 	vertical-align: middle;
 }
 
-.orbs.tile {
+.orbs.puzzle-header {
 	cursor: pointer;
 	margin-bottom: 1em;
+	width: 100%;
+}
+
+.orbs.puzzle {
+	margin-bottom: 1em;
+}
+
+.orbs.disabled {
+	pointer-events: none;
+	display: none;
+}
+
+.home-button {
+	cursor: pointer;
 }
 
 /*
