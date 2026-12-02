@@ -26,6 +26,35 @@ button:enabled {
 	border: solid red;
 } */
 
+#site-header {
+	background-color: white;
+	top: 0;
+	position: sticky;
+	border-bottom: 1px solid #5a594e;
+
+	display: flex;
+	align-items: center;
+	--h: 3rem;
+	height: var(--h);
+	z-index: 100;
+}
+
+h1.header {
+	flex: 1;
+	text-align: center;
+	line-height: var(--h);
+}
+
+button.header {
+	height: 100%;
+	font-size: 1em;
+	padding: 0.5em;
+}
+
+main {
+	margin-top: 0.5em;
+}
+
 /*
  Wordle
  */
@@ -193,6 +222,7 @@ button.orbs {
 	height: 20rem;
 	overflow: hidden; /* Hide overflow of gague lines */
 	position: relative;
+	z-index: 10;
 }
 
 .indicator {

@@ -7,433 +7,454 @@
 		<link rel="stylesheet" href="src/style.css" />
 	</head>
 	<body>
-		<header>
-			<button type="button" id="prev-game-button" disabled>&lt;</button>
-			<button type="button" id="next-game-button">&gt;</button>
+		<header id="site-header">
+			<button class="header" type="button" id="prev-game-button" disabled>
+				&lt; Prev
+			</button>
+			<h1 class="header" id="current-game-heading">Wordle</h1>
+			<button class="header" type="button" id="next-game-button">
+				Next &gt;
+			</button>
 		</header>
-		<div id="wordle">
-			<h1>Wordle</h1>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div class="guess-row">
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-				<p class="guess-letter"></p>
-			</div>
-			<div id="keyboard">
-				<div class="keyboard-row">
-					<button type="button" class="keyboard-button">Q</button>
-					<button type="button" class="keyboard-button">W</button>
-					<button type="button" class="keyboard-button">E</button>
-					<button type="button" class="keyboard-button">R</button>
-					<button type="button" class="keyboard-button">T</button>
-					<button type="button" class="keyboard-button">Y</button>
-					<button type="button" class="keyboard-button">U</button>
-					<button type="button" class="keyboard-button">I</button>
-					<button type="button" class="keyboard-button">O</button>
-					<button type="button" class="keyboard-button">P</button>
+		<main>
+			<div id="wordle">
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-				<div class="keyboard-row">
-					<button type="button" class="keyboard-button">A</button>
-					<button type="button" class="keyboard-button">S</button>
-					<button type="button" class="keyboard-button">D</button>
-					<button type="button" class="keyboard-button">F</button>
-					<button type="button" class="keyboard-button">G</button>
-					<button type="button" class="keyboard-button">H</button>
-					<button type="button" class="keyboard-button">J</button>
-					<button type="button" class="keyboard-button">K</button>
-					<button type="button" class="keyboard-button">L</button>
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-				<div class="keyboard-row">
-					<button
-						type="button"
-						class="keyboard-button"
-						id="keyboard-enter-button"
-					>
-						ENTER
-					</button>
-					<button type="button" class="keyboard-button">Z</button>
-					<button type="button" class="keyboard-button">X</button>
-					<button type="button" class="keyboard-button">C</button>
-					<button type="button" class="keyboard-button">V</button>
-					<button type="button" class="keyboard-button">B</button>
-					<button type="button" class="keyboard-button">N</button>
-					<button type="button" class="keyboard-button">M</button>
-					<button type="button" class="keyboard-button">BACK</button>
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-			</div>
-		</div>
-		<div id="connections" hidden>
-			<h1>Connections</h1>
-			<h2 class="margin-bottom">Create four groups of four!</h2>
-			<div class="margin-bottom">
-				<div class="grid-row">
-					<button class="conn tile deselected">LAVENDER</button>
-					<button class="conn tile deselected">JACKSON</button>
-					<button class="conn tile deselected">K-POP</button>
-					<button class="conn tile deselected">LAFAYETTE</button>
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-				<div class="grid-row">
-					<button class="conn tile deselected">WAVE</button>
-					<button class="conn tile deselected">BLUE LINE</button>
-					<button class="conn tile deselected">LUSH</button>
-					<button class="conn tile deselected">CENTER</button>
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-				<div class="grid-row">
-					<button class="conn tile deselected">BUC-EE'S</button>
-					<button class="conn tile deselected">INCENSE</button>
-					<button class="conn tile deselected">PLASTIC</button>
-					<button class="conn tile deselected">LUKE</button>
+				<div class="guess-row">
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
+					<p class="guess-letter"></p>
 				</div>
-				<div class="grid-row">
-					<button class="conn tile deselected">BASELESS</button>
-					<button class="conn tile deselected">TEA</button>
-					<button class="conn tile deselected">SUBWAY</button>
-					<button class="conn tile deselected">DANCING</button>
+				<div id="keyboard">
+					<div class="keyboard-row">
+						<button type="button" class="keyboard-button">Q</button>
+						<button type="button" class="keyboard-button">W</button>
+						<button type="button" class="keyboard-button">E</button>
+						<button type="button" class="keyboard-button">R</button>
+						<button type="button" class="keyboard-button">T</button>
+						<button type="button" class="keyboard-button">Y</button>
+						<button type="button" class="keyboard-button">U</button>
+						<button type="button" class="keyboard-button">I</button>
+						<button type="button" class="keyboard-button">O</button>
+						<button type="button" class="keyboard-button">P</button>
+					</div>
+					<div class="keyboard-row">
+						<button type="button" class="keyboard-button">A</button>
+						<button type="button" class="keyboard-button">S</button>
+						<button type="button" class="keyboard-button">D</button>
+						<button type="button" class="keyboard-button">F</button>
+						<button type="button" class="keyboard-button">G</button>
+						<button type="button" class="keyboard-button">H</button>
+						<button type="button" class="keyboard-button">J</button>
+						<button type="button" class="keyboard-button">K</button>
+						<button type="button" class="keyboard-button">L</button>
+					</div>
+					<div class="keyboard-row">
+						<button
+							type="button"
+							class="keyboard-button"
+							id="keyboard-enter-button"
+						>
+							ENTER
+						</button>
+						<button type="button" class="keyboard-button">Z</button>
+						<button type="button" class="keyboard-button">X</button>
+						<button type="button" class="keyboard-button">C</button>
+						<button type="button" class="keyboard-button">V</button>
+						<button type="button" class="keyboard-button">B</button>
+						<button type="button" class="keyboard-button">N</button>
+						<button type="button" class="keyboard-button">M</button>
+						<button type="button" class="keyboard-button">BACK</button>
+					</div>
 				</div>
 			</div>
-			<p class="margin-bottom">
-				Mistakes remaining:
-				<span class="mistake"></span>
-				<span class="mistake"></span>
-				<span class="mistake"></span>
-				<span class="mistake"></span>
-			</p>
-			<button class="conn-button" id="shuffle-button">Shuffle</button>
-			<button class="conn-button" id="deselect-all-button">Deselect All</button>
-			<button class="conn-button" id="submit-button" disabled>Submit</button>
-		</div>
-		<div id="daily-orbs" hidden>
-			<h1 class="home-button">Daily Orbs</h1>
-			<div id="orbs">
-				<span class="orb"></span>
-				<span class="orb"></span>
-				<span class="orb"></span>
-				<span class="orb"></span>
-				<span class="orb"></span>
-				<span class="orb"></span>
+			<div id="connections" hidden>
+				<h2 class="margin-bottom">Create four groups of four!</h2>
+				<div class="margin-bottom">
+					<div class="grid-row">
+						<button class="conn tile deselected">LAVENDER</button>
+						<button class="conn tile deselected">JACKSON</button>
+						<button class="conn tile deselected">K-POP</button>
+						<button class="conn tile deselected">LAFAYETTE</button>
+					</div>
+					<div class="grid-row">
+						<button class="conn tile deselected">WAVE</button>
+						<button class="conn tile deselected">BLUE LINE</button>
+						<button class="conn tile deselected">LUSH</button>
+						<button class="conn tile deselected">CENTER</button>
+					</div>
+					<div class="grid-row">
+						<button class="conn tile deselected">BUC-EE'S</button>
+						<button class="conn tile deselected">INCENSE</button>
+						<button class="conn tile deselected">PLASTIC</button>
+						<button class="conn tile deselected">LUKE</button>
+					</div>
+					<div class="grid-row">
+						<button class="conn tile deselected">BASELESS</button>
+						<button class="conn tile deselected">TEA</button>
+						<button class="conn tile deselected">SUBWAY</button>
+						<button class="conn tile deselected">DANCING</button>
+					</div>
+				</div>
+				<p class="margin-bottom">
+					Mistakes remaining:
+					<span class="mistake"></span>
+					<span class="mistake"></span>
+					<span class="mistake"></span>
+					<span class="mistake"></span>
+				</p>
+				<button class="conn-button" id="shuffle-button">Shuffle</button>
+				<button class="conn-button" id="deselect-all-button">
+					Deselect All
+				</button>
+				<button class="conn-button" id="submit-button" disabled>Submit</button>
 			</div>
-			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-1">
-				<hr />
-				<h2>La Technique</h2>
-				<p>Match each art term to a picture demonstrating the technique.</p>
-			</button>
-			<button
-				type="button"
-				id="TESTING"
-				class="orbs puzzle-header"
-				aria-controls="puzzle-2"
-			>
-				<hr />
-				<h2>Name Game</h2>
+			<div id="daily-orbs" hidden>
+				<div id="orbs">
+					<span class="orb"></span>
+					<span class="orb"></span>
+					<span class="orb"></span>
+					<span class="orb"></span>
+					<span class="orb"></span>
+					<span class="orb"></span>
+				</div>
+				<button
+					type="button"
+					class="orbs puzzle-header"
+					aria-controls="puzzle-1"
+				>
+					<hr />
+					<h2>La Technique</h2>
+					<p>Match each art term to a picture demonstrating the technique.</p>
+				</button>
+				<button
+					type="button"
+					id="TESTING"
+					class="orbs puzzle-header"
+					aria-controls="puzzle-2"
+				>
+					<hr />
+					<h2>Name Game</h2>
+					<p>
+						Guess the name of one of Oli's friends, or the word that rhymes with
+						it.
+					</p>
+				</button>
+				<button
+					type="button"
+					class="orbs puzzle-header"
+					aria-controls="puzzle-3"
+				>
+					<hr />
+					<h2>Grab Your Friends</h2>
+					<p>Match each Adventure Time quote to the character who said it.</p>
+				</button>
+				<button
+					type="button"
+					class="orbs puzzle-header"
+					aria-controls="puzzle-4"
+				>
+					<hr />
+					<h2>Biohacking</h2>
+					<p>A term commonly used in biology, programming, or both?</p>
+				</button>
+				<div id="puzzle-1" class="orbs puzzle disabled">
+					<hr />
+					<h2>La Technique</h2>
+					<p>TODO</p>
+				</div>
+				<div id="puzzle-2" class="orbs puzzle disabled">
+					<hr />
+					<h2>Name Game</h2>
+					<p>
+						Guess the name of one of Oli's friends, or the word that rhymes with
+						it.
+					</p>
+					<p>
+						The first clue is a shared experience between Oli and a friend of
+						their's. The second clue is for a word that rhymes with the name of
+						the friend.
+					</p>
+					<p>Enter either the name or the word to solve the puzzle.</p>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Hanby ↔ Great Honor
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Theatre ↔ British TV
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Marshmallows ↔ Alien
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Oberlin ↔ Butt
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Roommates ↔ Desire to Harm
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Collective ↔ Very Good
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Tattoo ↔ Country Estate
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Duet ↔ Tropical Fruit
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Dancing ↔ Extravagant Exaggeration
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+
+					<form autocomplete="off" class="orbs">
+						<label>
+							Caprese ↔ Drive Away
+							<br />
+							<input name="guess" required />
+						</label>
+						<button type="submit" name="intent" disabled>←</button>
+					</form>
+				</div>
+				<div id="puzzle-3" class="orbs puzzle disabled">
+					<hr />
+					<h2>Grab Your Friends</h2>
+					<p>Match each Adventure Time quote to the character who said it.</p>
+					<div>
+						<button>What do you think about the stars in the sky</button>
+						<button>
+							Man, I just want to go the movies, but everybody hates me.
+						</button>
+						<button>
+							I said, I always kind of wanted to be a foot myself. OR I keep
+							finding baby shoes! [flamethrows another iceberg] What the heck,
+							man, and they're all lefties!
+						</button>
+						<button>
+							Well, light travels from the sun, then bounces off of our planet,
+							and back into our eyes so we can perceive color.
+						</button>
+						<button>That's jealousy, hon.</button>
+						<button>Did you turn it into some kind of lute?</button>
+						<button>
+							Look here hon, choose this one to protect your buns!
+						</button>
+						<button>
+							And now he'll never love me because now I'm soiled...!
+						</button>
+						<button>
+							Because your gut waves please me so, I will grant you one wish.
+							What do you want most in the world?
+						</button>
+						<button>
+							I'm sorry, Finn. I just... I don't want to date you.
+						</button>
+					</div>
+					<p>
+						<span>Quote</span>
+						<span>Character</span>
+					</p>
+					<div>
+						<button>BMO</button>
+						<button>Finn</button>
+						<button>Jake</button>
+						<button>Lady Rainicorn</button>
+						<button>Princess Bubblegum</button>
+						<button>Hunson Abadeer</button>
+						<button>Choose Goose</button>
+						<button>Boobafina</button>
+						<button>Party God</button>
+						<button>Marceline</button>
+					</div>
+				</div>
+				<div id="puzzle-4" class="orbs puzzle disabled">
+					<hr />
+					<h2>Biohacking</h2>
+					<p>A term commonly used in biology, programming, or both?</p>
+					<div>
+						<p>Class</p>
+						<button>🧬 Biology</button>
+						<button>🧑‍💻 Programming</button>
+						<button>🧬🧑‍💻 Both</button>
+					</div>
+					<div>
+						<p>Trait</p>
+						<button>🧬 Biology</button>
+						<button>🧑‍💻 Programming</button>
+						<button>🧬🧑‍💻 Both</button>
+					</div>
+					<div>
+						<p>Sequence</p>
+						<button>🧬 Biology</button>
+						<button>🧑‍💻 Programming</button>
+						<button>🧬🧑‍💻 Both</button>
+					</div>
+					<div>
+						<p>Mutation</p>
+						<button>🧬 Biology</button>
+						<button>🧑‍💻 Programming</button>
+						<button>🧬🧑‍💻 Both</button>
+					</div>
+					<div>
+						<p>Polymorphism</p>
+						<button>🧬 Biology</button>
+						<button>🧑‍💻 Programming</button>
+						<button>🧬🧑‍💻 Both</button>
+					</div>
+				</div>
+				<button class="home-button">Home</button>
+			</div>
+			<div id="seldom" hidden>
 				<p>
-					Guess the name of one of Oli's friends, or the word that rhymes with
-					it.
+					Obvious
+					<br />
+					100
 				</p>
-			</button>
-			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-3">
-				<hr />
-				<h2>Grab Your Friends</h2>
-				<p>Match each Adventure Time quote to the character who said it.</p>
-			</button>
-			<button type="button" class="orbs puzzle-header" aria-controls="puzzle-4">
-				<hr />
-				<h2>Biohacking</h2>
-				<p>A term commonly used in biology, programming, or both?</p>
-			</button>
-			<div id="puzzle-1" class="orbs puzzle disabled">
-				<hr />
-				<h2>La Technique</h2>
-				<p>TODO</p>
-			</div>
-			<div id="puzzle-2" class="orbs puzzle disabled">
-				<hr />
-				<h2>Name Game</h2>
-				<p>
-					Guess the name of one of Oli's friends, or the word that rhymes with
-					it.
-				</p>
-				<p>
-					The first clue is a shared experience between Oli and a friend of
-					their's. The second clue is for a word that rhymes with the name of
-					the friend.
-				</p>
-				<p>Enter either the name or the word to solve the puzzle.</p>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Hanby ↔ Great Honor
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Theatre ↔ British TV
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Marshmallows ↔ Alien
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Oberlin ↔ Butt
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Roommates ↔ Desire to Harm
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Collective ↔ Very Good
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Tattoo ↔ Country Estate
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Duet ↔ Tropical Fruit
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Dancing ↔ Extravagant Exaggeration
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-
-				<form autocomplete="off" class="orbs">
-					<label>
-						Caprese ↔ Drive Away
-						<br />
-						<input name="guess" required />
-					</label>
-					<button type="submit" name="intent" disabled>←</button>
-				</form>
-			</div>
-			<div id="puzzle-3" class="orbs puzzle disabled">
-				<hr />
-				<h2>Grab Your Friends</h2>
-				<p>Match each Adventure Time quote to the character who said it.</p>
-				<div>
-					<button>What do you think about the stars in the sky</button>
-					<button>
-						Man, I just want to go the movies, but everybody hates me.
-					</button>
-					<button>
-						I said, I always kind of wanted to be a foot myself. OR I keep
-						finding baby shoes! [flamethrows another iceberg] What the heck,
-						man, and they're all lefties!
-					</button>
-					<button>
-						Well, light travels from the sun, then bounces off of our planet,
-						and back into our eyes so we can perceive color.
-					</button>
-					<button>That's jealousy, hon.</button>
-					<button>Did you turn it into some kind of lute?</button>
-					<button>Look here hon, choose this one to protect your buns!</button>
-					<button>
-						And now he'll never love me because now I'm soiled...!
-					</button>
-					<button>
-						Because your gut waves please me so, I will grant you one wish. What
-						do you want most in the world?
-					</button>
-					<button>I'm sorry, Finn. I just... I don't want to date you.</button>
+				<div id="gauge">
+					<div class="indicator" hidden></div>
+					<div class="indicator" hidden></div>
+					<div class="indicator" hidden></div>
+					<div class="indicator" hidden></div>
+					<div class="indicator" hidden></div>
 				</div>
 				<p>
-					<span>Quote</span>
-					<span>Character</span>
+					0
+					<br />
+					Seldom
 				</p>
-				<div>
-					<button>BMO</button>
-					<button>Finn</button>
-					<button>Jake</button>
-					<button>Lady Rainicorn</button>
-					<button>Princess Bubblegum</button>
-					<button>Hunson Abadeer</button>
-					<button>Choose Goose</button>
-					<button>Boobafina</button>
-					<button>Party God</button>
-					<button>Marceline</button>
+				<div id="prompt">
+					<h2>
+						Name a song that has appeared on a mixtape from Oli or Luke
+						(excluding songs they've personally written or covered)
+					</h2>
+					<p>
+						Imagine compiling every song from every mixtape sent between Oli and
+						Luke and sorting them by number of plays on Spotify. Find the song
+						with the fewest number of plays. More obscure is better.
+					</p>
 				</div>
+				<div>
+					<p class="seldom-guess inactive-guess">
+						<span class="left">1. ...</span>
+						<span class="right"></span>
+					</p>
+					<p class="seldom-guess inactive-guess">
+						<span class="left">2. ...</span>
+						<span class="right"></span>
+					</p>
+					<p class="seldom-guess inactive-guess">
+						<span class="left">3. ...</span>
+						<span class="right"></span>
+					</p>
+					<p class="seldom-guess inactive-guess">
+						<span class="left">4. ...</span>
+						<span class="right"></span>
+					</p>
+					<p class="seldom-guess inactive-guess">
+						<span class="left">5. ...</span>
+						<span class="right"></span>
+					</p>
+				</div>
+				<form>
+					<input
+						id="guess-input"
+						placeholder="Guess 1 of 5..."
+						autocomplete="off"
+						autocapitalize="off"
+						type="text"
+						value
+					/>
+					<button id="go-button" type="button" disabled>Go</button>
+				</form>
+				<p id="error-text">Foo</p>
 			</div>
-			<div id="puzzle-4" class="orbs puzzle disabled">
-				<hr />
-				<h2>Biohacking</h2>
-				<p>A term commonly used in biology, programming, or both?</p>
-				<div>
-					<p>Class</p>
-					<button>🧬 Biology</button>
-					<button>🧑‍💻 Programming</button>
-					<button>🧬🧑‍💻 Both</button>
-				</div>
-				<div>
-					<p>Trait</p>
-					<button>🧬 Biology</button>
-					<button>🧑‍💻 Programming</button>
-					<button>🧬🧑‍💻 Both</button>
-				</div>
-				<div>
-					<p>Sequence</p>
-					<button>🧬 Biology</button>
-					<button>🧑‍💻 Programming</button>
-					<button>🧬🧑‍💻 Both</button>
-				</div>
-				<div>
-					<p>Mutation</p>
-					<button>🧬 Biology</button>
-					<button>🧑‍💻 Programming</button>
-					<button>🧬🧑‍💻 Both</button>
-				</div>
-				<div>
-					<p>Polymorphism</p>
-					<button>🧬 Biology</button>
-					<button>🧑‍💻 Programming</button>
-					<button>🧬🧑‍💻 Both</button>
-				</div>
-			</div>
-			<button class="home-button">Home</button>
-		</div>
-		<div id="seldom" hidden>
-			<h1>Seldom</h1>
-			<p>
-				Obvious
-				<br />
-				100
-			</p>
-			<div id="gauge">
-				<div class="indicator" hidden></div>
-				<div class="indicator" hidden></div>
-				<div class="indicator" hidden></div>
-				<div class="indicator" hidden></div>
-				<div class="indicator" hidden></div>
-			</div>
-			<p>
-				0
-				<br />
-				Seldom
-			</p>
-			<div id="prompt">
-				<h2>
-					Name a song that has appeared on a mixtape from Oli or Luke (excluding
-					songs they've personally written or covered)
-				</h2>
-				<p>
-					Imagine compiling every song from every mixtape sent between Oli and
-					Luke and sorting them by number of plays on Spotify. Find the song
-					with the fewest number of plays. More obscure is better.
-				</p>
-			</div>
-			<div>
-				<p class="seldom-guess inactive-guess">
-					<span class="left">1. ...</span>
-					<span class="right"></span>
-				</p>
-				<p class="seldom-guess inactive-guess">
-					<span class="left">2. ...</span>
-					<span class="right"></span>
-				</p>
-				<p class="seldom-guess inactive-guess">
-					<span class="left">3. ...</span>
-					<span class="right"></span>
-				</p>
-				<p class="seldom-guess inactive-guess">
-					<span class="left">4. ...</span>
-					<span class="right"></span>
-				</p>
-				<p class="seldom-guess inactive-guess">
-					<span class="left">5. ...</span>
-					<span class="right"></span>
-				</p>
-			</div>
-			<form>
-				<input
-					id="guess-input"
-					placeholder="Guess 1 of 5..."
-					autocomplete="off"
-					autocapitalize="off"
-					type="text"
-					value
-				/>
-				<button id="go-button" type="button" disabled>Go</button>
-			</form>
-			<p id="error-text">Foo</p>
-		</div>
+		</main>
 		<script type="module" src="/src/script.ts"></script>
 	</body>
 </html>

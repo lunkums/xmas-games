@@ -15,6 +15,18 @@ enum GameMode {
 	Last = Seldom,
 }
 
+const GAME_MODE_NAME = [
+	"Hello ;)",
+	"Wordle",
+	"Connections",
+	"Daily Orbs",
+	"Seldom",
+] as const
+
+let currentGameHeading = document.querySelector<HTMLHeadingElement>(
+	"#current-game-heading",
+)!
+
 let wordleDiv = document.getElementById("wordle")
 let connectionsDiv = document.getElementById("connections")
 let dailyOrbsDiv = document.getElementById("daily-orbs")
@@ -96,6 +108,8 @@ function start() {
 		}
 
 		gameMode = nextGameMode
+
+		currentGameHeading.textContent = GAME_MODE_NAME[gameMode]
 
 		// Enter next game mode
 		switch (gameMode) {
