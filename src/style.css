@@ -57,6 +57,7 @@ h1.header {
 	flex: 1;
 	text-align: center;
 	line-height: var(--h);
+	font-weight: normal;
 }
 
 button.header {
@@ -65,70 +66,104 @@ button.header {
 	padding: 0.5em;
 }
 
+html,
+body {
+	height: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+}
+
+header {
+	width: 100%;
+	max-width: 1024px;
+	align-self: center;
+}
+
 main {
 	margin-top: 0.5em;
+	flex: auto;
+	align-self: center;
+	width: 100%;
+	max-width: 1024px;
 }
 
 /*
  Wordle
  */
 
+#wordle {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+}
+
 #guess-rows {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
+
+	flex: auto;
+
+	max-width: 512px;
+
 	margin: 1em;
 	gap: 0.2em;
 }
 
 .guess-row {
 	display: flex;
-	width: 80%;
-	gap: 0.2em;
 }
 
 .guess-letter {
 	font-family: Arial, Helvetica, sans-serif;
 	font-weight: bold;
 	font-size: 2em;
-	flex: 1;
-	border: solid 1px;
-	aspect-ratio: 1;
-
-	/* center the text */
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	border: solid 1px lightgrey;
 }
 
 #keyboard {
-	margin: 0.5em;
+	flex: auto;
+
+	padding: 1em;
+	width: 100%;
+	max-width: 512px;
+
 	display: flex;
 	flex-direction: column;
-	--gap: 0.25em;
-	--cols: 10;
-	gap: var(--gap);
+	gap: 0.5em;
+
+	justify-content: center;
 }
 
 .keyboard-row {
+	flex: 1 1 1;
+
 	display: flex;
 	justify-content: center;
-	gap: var(--gap);
+	gap: calc(10% / 9);
 }
 
 .keyboard-button {
-	border: none;
+	flex: 1;
+
+	aspect-ratio: 0.75;
+	max-width: 9%;
+
 	background-color: #d3d6da;
+	border: none;
+	border-radius: 0.25em;
 	font-size: 1.25em;
 	font-weight: bold;
-	flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-	aspect-ratio: 2 / 3;
-	border-radius: 0.25em;
 }
 
 .text-smaller {
-	flex: 1 1 0;
-	font-size: 0.8em;
+	font-size: 0.75em;
+	max-width: 100%;
 	aspect-ratio: unset;
 }
 
