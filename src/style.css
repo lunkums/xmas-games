@@ -94,11 +94,16 @@ main {
  Wordle
  */
 
+/* TODO: Make the #wordle and #wordle[hidden] styling apply to all .game-div(s) */
 #wordle {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	height: 100%;
+}
+
+#wordle[hidden] {
+	display: none;
 }
 
 #guess-rows {
