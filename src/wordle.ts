@@ -101,6 +101,7 @@ function start() {
 			let className = "absent"
 			if (THE_WORD[i] === letter) {
 				className = "correct"
+				letters = letters.replace(letter, "")
 			} else if (letters.includes(letter)) {
 				className = "present"
 				letters = letters.replace(letter, "")
