@@ -161,7 +161,7 @@ main {
 .keyboard-button {
 	flex: 1;
 
-	aspect-ratio: 2 / 3;
+	aspect-ratio: 3 / 5;
 	max-width: 9%;
 
 	background-color: #d3d6da;
