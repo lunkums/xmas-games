@@ -18,47 +18,49 @@
 		</header>
 		<main>
 			<div id="wordle">
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-				</div>
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-				</div>
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-				</div>
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-				</div>
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-				</div>
-				<div class="guess-row">
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
-					<p class="guess-letter"></p>
+				<div id="guess-rows">
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
+					<div class="guess-row">
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+						<p class="guess-letter"></p>
+					</div>
 				</div>
 				<div id="keyboard">
 					<div class="keyboard-row">
@@ -87,7 +89,7 @@
 					<div class="keyboard-row">
 						<button
 							type="button"
-							class="keyboard-button"
+							class="keyboard-button text-smaller"
 							id="keyboard-enter-button"
 						>
 							ENTER
@@ -99,7 +101,9 @@
 						<button type="button" class="keyboard-button">B</button>
 						<button type="button" class="keyboard-button">N</button>
 						<button type="button" class="keyboard-button">M</button>
-						<button type="button" class="keyboard-button">BACK</button>
+						<button type="button" class="keyboard-button text-smaller">
+							BACK
+						</button>
 					</div>
 				</div>
 			</div>
@@ -145,7 +149,7 @@
 				<button class="conn-button" id="submit-button" disabled>Submit</button>
 			</div>
 			<div class="orbs margin-bottom" id="daily-orbs" hidden>
-				<div id="orbs">
+				<div class="home-button" id="orbs">
 					<span class="orb"></span>
 					<span class="orb"></span>
 					<span class="orb"></span>

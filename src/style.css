@@ -64,19 +64,63 @@ main {
  Wordle
  */
 
-.guess-letter {
-	border: solid 1px black;
+#guess-rows {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 1em;
+	gap: 0.2em;
 }
 
 .guess-row {
-	display: inline-flex;
-	flex-flow: row nowrap;
-	width: 100%;
+	display: flex;
+	width: 80%;
+	gap: 0.2em;
+}
+
+.guess-letter {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	font-size: 2em;
+	flex: 1;
+	border: solid 1px;
+	aspect-ratio: 1;
+
+	/* center the text */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#keyboard {
+	margin: 0.5em;
+	display: flex;
+	flex-direction: column;
+	--gap: 0.25em;
+	--cols: 10;
+	gap: var(--gap);
+}
+
+.keyboard-row {
+	display: flex;
+	justify-content: center;
+	gap: var(--gap);
 }
 
 .keyboard-button {
 	border: none;
 	background-color: #d3d6da;
+	font-size: 1.25em;
+	font-weight: bold;
+	flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+	aspect-ratio: 2 / 3;
+	border-radius: 0.25em;
+}
+
+.text-smaller {
+	flex: 1 1 0;
+	font-size: 0.8em;
+	aspect-ratio: unset;
 }
 
 .absent {

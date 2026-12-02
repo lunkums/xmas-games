@@ -106,7 +106,7 @@ function start() {
 				letters = letters.replace(letter, "")
 			}
 
-			child.className = className
+			child.classList.add(className)
 
 			// Update the keyboard to reflect clues
 			for (let keyboardButton of keyboardButtons) {
