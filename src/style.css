@@ -13,6 +13,11 @@
 	padding: 0;
 }
 
+* {
+	/* prevent double-tap to zoom on mobile */
+	touch-action: manipulation;
+}
+
 button:enabled {
 	cursor: pointer;
 }
