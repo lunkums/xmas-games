@@ -17,6 +17,11 @@ button:enabled {
 	cursor: pointer;
 }
 
+button,
+input {
+	font-size: 1em;
+}
+
 /*
   Custom styling
  */
