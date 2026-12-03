@@ -44,7 +44,7 @@ input {
 	background-color: white;
 	top: 0;
 	position: sticky;
-	border-bottom: 1px solid #5a594e;
+	border-bottom: 1px solid #dfdfdf;
 
 	display: flex;
 	align-items: center;
@@ -64,6 +64,9 @@ button.header {
 	height: 100%;
 	font-size: 1em;
 	padding: 0.5em;
+
+	background-color: unset;
+	border: unset;
 }
 
 html,
@@ -166,6 +169,7 @@ main {
 	border-radius: 0.25rem;
 	font-size: 1.25em;
 	font-weight: bold;
+	color: black;
 }
 
 .text-smaller {
