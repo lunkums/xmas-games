@@ -17,10 +17,10 @@ enum GameMode {
 
 const GAME_MODE_NAME = [
 	"Hello ;)",
-	"WORDLE",
-	"CONNECTIONS",
-	"DAILY ORBS",
-	"SELDOM",
+	"wordle",
+	"connections",
+	"daily orbs",
+	"seldom",
 ] as const
 
 let currentGameHeading = document.querySelector<HTMLHeadingElement>(
