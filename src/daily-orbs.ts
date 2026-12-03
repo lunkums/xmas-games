@@ -76,7 +76,7 @@ function start() {
 
 		form.addEventListener(
 			"input",
-			function (ev) {
+			function (this, ev) {
 				let input = ev.target as HTMLInputElement
 				let button = this.elements.namedItem("intent") as HTMLButtonElement
 
