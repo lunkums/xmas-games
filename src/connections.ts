@@ -283,6 +283,7 @@ function start() {
 				tile.disabled = false
 			}
 			submitButton.disabled = true
+			deselectAllButton.disabled = true
 		},
 		{ signal: abortController.signal },
 	)
