@@ -3,7 +3,7 @@ import words from "./words.json"
 const THE_WORD = "happy"
 const WORD_SET = new Set(words)
 
-let guessRows = document.getElementsByClassName("guess-row")
+let guessRows = document.getElementsByClassName<HTMLDivElement>("guess-row")
 let keyboardButtons = document.getElementsByClassName("keyboard-button")
 let guessesMade = 0
 let abortController = new AbortController()
@@ -18,6 +18,18 @@ function start() {
 		return guessesMade >= guessRows.length
 	}
 
+	function setGuessRowLetter(
+		element: Element,
+		letter: string,
+		className: string = "",
+	) {
+		element.classList.remove("filled")
+		element.textContent = letter
+		if (className.length > 0) {
+			element.classList.add(className)
+		}
+	}
+
 	function handleLetterPressed(letter: string) {
 		if (isGameOver()) {
 			console.warn("Can't make any more guesses")
@@ -27,7 +39,7 @@ function start() {
 		// Fill the first empty column with the letter
 		for (let child of guessRows[guessesMade].children) {
 			if (child.textContent.length <= 0) {
-				child.textContent = letter
+				setGuessRowLetter(child, letter, "filled")
 				return
 			}
 		}
@@ -56,7 +68,7 @@ function start() {
 			return
 		}
 
-		guessRow.children[i].textContent = ""
+		setGuessRowLetter(guessRow.children[i], "")
 	}
 
 	function handleEnterPressed() {
@@ -95,8 +107,6 @@ function start() {
 			// Set the letter
 			let letter = guessLower[i]
 
-			child.textContent = letter.toUpperCase()
-
 			// Set the clue for the letter
 			let className = "absent"
 			if (THE_WORD[i] === letter) {
@@ -107,7 +117,8 @@ function start() {
 				letters = letters.replace(letter, "")
 			}
 
-			child.classList.add(className)
+			child.textContent = letter.toUpperCase()
+			setGuessRowLetter(child, letter.toUpperCase(), className)
 
 			// Update the keyboard to reflect clues
 			for (let keyboardButton of keyboardButtons) {

@@ -155,11 +155,13 @@ main {
 }
 
 #guess-rows {
+	flex: auto;
 	width: 80%;
 	max-width: 384px;
 
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	gap: 0.2em;
 }
 
@@ -183,10 +185,15 @@ main {
 	font-weight: bold;
 }
 
+.guess-letter.filled {
+	border: 2px solid #878a8c;
+}
+
 #keyboard {
 	padding: 1em;
 	width: 100%;
 	max-width: 512px;
+	flex: auto;
 
 	display: flex;
 	flex-direction: column;
@@ -228,16 +235,19 @@ main {
 .absent {
 	color: white;
 	background-color: #787c7e;
+	border-color: #787c7e;
 }
 
 .present {
 	color: white;
 	background-color: #c9b458;
+	border-color: #c9b458;
 }
 
 .correct {
 	color: white;
 	background-color: #6aaa64;
+	border-color: #6aaa64;
 }
 
 /*
