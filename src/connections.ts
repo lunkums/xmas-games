@@ -209,7 +209,7 @@ function start() {
 				return
 			}
 
-			mistakes[mistakesMade].hidden = true
+			mistakes[mistakes.length - (mistakesMade + 1)].classList.add("hidden")
 			++mistakesMade
 
 			if (isGameOver()) {

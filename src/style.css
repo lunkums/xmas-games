@@ -316,6 +316,14 @@ button.conn {
 	cursor: pointer;
 }
 
+#mistakes {
+	color: rgb(90, 89, 78);
+	font-size: 0.9em;
+
+	display: flex;
+	gap: 0.8em;
+}
+
 .mistake {
 	background-color: #5a594e;
 	border-radius: 50%;
@@ -325,8 +333,13 @@ button.conn {
 	vertical-align: middle;
 }
 
-.mistake[hidden] {
-	display: none;
+.mistake.hidden {
+	background-color: unset;
+}
+
+.conn.buttons {
+	display: flex;
+	gap: 0.7em;
 }
 
 .conn.action-button {
