@@ -197,7 +197,6 @@ function start() {
 
 				++categoriesGuessed
 
-				deselectAllButton.disabled = true
 				reenableRemainingTiles()
 
 				if (categoriesGuessed === 4) {
@@ -211,6 +210,8 @@ function start() {
 
 			mistakes[mistakes.length - (mistakesMade + 1)].classList.add("hidden")
 			++mistakesMade
+
+			submitButton.disabled = true
 
 			if (isGameOver()) {
 				window.alert("You lose!")
