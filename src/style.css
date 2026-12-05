@@ -293,6 +293,7 @@ button.conn {
 	gap: 0.5em;
 	height: 25%;
 	width: 100%;
+	container-type: size;
 }
 
 .conn.tile {
@@ -301,7 +302,7 @@ button.conn {
 	font-weight: bold;
 	border: none;
 	border-radius: 0.5em;
-	font-size: 1.5cqb;
+	font-size: 3.4cqw;
 	overflow: hidden;
 }
 
