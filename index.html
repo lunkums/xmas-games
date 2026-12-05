@@ -11,7 +11,7 @@
 			<button class="header" type="button" id="prev-game-button" disabled>
 				&lt; prev
 			</button>
-			<h1 class="header" id="current-game-heading">Wordle</h1>
+			<h1 class="header" id="current-game-heading">wordle</h1>
 			<button class="header" type="button" id="next-game-button">
 				next &gt;
 			</button>
@@ -108,8 +108,8 @@
 				</div>
 			</div>
 			<div class="game-div" id="connections" hidden>
-				<h2 class="conn margin-bottom">Create four groups of four!</h2>
-				<div class="conn margin-bottom">
+				<p class="conn">Create four groups of four!</p>
+				<div class="conn" id="grid">
 					<div class="grid-row">
 						<button class="conn tile deselected">LAVENDER</button>
 						<button class="conn tile deselected">JACKSON</button>
@@ -118,7 +118,7 @@
 					</div>
 					<div class="grid-row">
 						<button class="conn tile deselected">WAVE</button>
-						<button class="conn tile deselected">BLUE LINE</button>
+						<button class="conn tile deselected">DANCING</button>
 						<button class="conn tile deselected">LUSH</button>
 						<button class="conn tile deselected">CENTER</button>
 					</div>
@@ -129,26 +129,32 @@
 						<button class="conn tile deselected">LUKE</button>
 					</div>
 					<div class="grid-row">
-						<button class="conn tile deselected">BASELESS</button>
+						<button class="conn tile deselected">BLUE LINE</button>
 						<button class="conn tile deselected">TEA</button>
 						<button class="conn tile deselected">SUBWAY</button>
-						<button class="conn tile deselected">DANCING</button>
+						<button class="conn tile deselected">BASELESS</button>
 					</div>
 				</div>
-				<p class="conn margin-bottom">
+				<p class="conn">
 					Mistakes remaining:
 					<span class="mistake"></span>
 					<span class="mistake"></span>
 					<span class="mistake"></span>
 					<span class="mistake"></span>
 				</p>
-				<button class="conn-button" id="shuffle-button">Shuffle</button>
-				<button class="conn-button" id="deselect-all-button">
-					Deselect All
-				</button>
-				<button class="conn-button" id="submit-button" disabled>Submit</button>
+				<div class="conn buttons">
+					<button class="conn action-button" id="shuffle-button">
+						Shuffle
+					</button>
+					<button class="conn action-button" id="deselect-all-button" disabled>
+						Deselect All
+					</button>
+					<button class="conn action-button" id="submit-button" disabled>
+						Submit
+					</button>
+				</div>
 			</div>
-			<div class="game-div orbs margin-bottom" id="daily-orbs" hidden>
+			<div class="game-div orbs" id="daily-orbs" hidden>
 				<div class="home-button" id="orbs">
 					<span class="orb"></span>
 					<span class="orb"></span>

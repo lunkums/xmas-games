@@ -1,8 +1,10 @@
 import * as key from "./key"
 
 let tiles = document.getElementsByClassName("tile")
-let submitButton = document.getElementById("submit-button")
-let deselectAllButton = document.getElementById("deselect-all-button")
+let submitButton = document.querySelector<HTMLButtonElement>("#submit-button")!
+let deselectAllButton = document.querySelector<HTMLButtonElement>(
+	"#deselect-all-button",
+)!
 let shuffleButton = document.getElementById("shuffle-button")
 let mistakes = document.getElementsByClassName("mistake")
 
@@ -111,18 +113,9 @@ function start() {
 		)
 	}
 
-	if (!(submitButton instanceof HTMLButtonElement)) {
-		console.error(
-			"Expected submit button to be an HTML button element, but was:",
-			submitButton,
-		)
-		return
-	}
-
-	function reenableRemainingTIles() {
-		if (submitButton instanceof HTMLButtonElement) {
-			submitButton.disabled = true
-		}
+	function reenableRemainingTiles() {
+		submitButton.disabled = true
+		deselectAllButton.disabled = true
 
 		for (let tile of getRemainingTiles()) {
 			tile.disabled = false
@@ -204,7 +197,8 @@ function start() {
 
 				++categoriesGuessed
 
-				reenableRemainingTIles()
+				deselectAllButton.disabled = true
+				reenableRemainingTiles()
 
 				if (categoriesGuessed === 4) {
 					window.alert("You win!")
@@ -268,19 +262,15 @@ function start() {
 						}
 					}
 				} else {
-					reenableRemainingTIles()
+					reenableRemainingTiles()
 				}
+
+				// Enable or disable the "Deselect All" button if one or more tiles
+				// are selected
+				deselectAllButton.disabled = getSelectedTiles().length < 1
 			},
 			{ signal: abortController.signal },
 		)
-	}
-
-	if (!(deselectAllButton instanceof HTMLButtonElement)) {
-		console.error(
-			"Expected deselect all button to be an HTML button element, but was:",
-			deselectAllButton,
-		)
-		return
 	}
 
 	deselectAllButton.addEventListener(

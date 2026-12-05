@@ -254,22 +254,55 @@ main {
  Connections
  */
 
-.conn.margin-bottom {
-	margin-bottom: 1em;
+#connections {
+	height: 100%;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1em;
+}
+
+#connections[hidden] {
+	display: none;
+}
+
+p.conn {
+	font-family: "Libre Franklin", sans-serif;
+}
+
+button.conn {
+	font-family: "Libre Franklin", sans-serif;
+	box-sizing: border-box;
+}
+
+#grid {
+	padding: 0.5em;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	max-width: 768px;
+	max-height: 512px;
+	width: 100%;
+	height: 100cqi;
 }
 
 .grid-row {
 	display: flex;
 	gap: 0.5em;
-	margin-bottom: 0.5em;
+	height: 25%;
+	width: 100%;
 }
 
 .conn.tile {
+	width: 25%;
+	height: 100%;
 	font-weight: bold;
 	border: none;
-	width: 8em;
-	height: 4em;
 	border-radius: 0.5em;
+	font-size: 1.5cqb;
+	overflow: hidden;
 }
 
 .deselected {
@@ -296,18 +329,21 @@ main {
 	display: none;
 }
 
-.conn-button {
+.conn.action-button {
+	font-weight: 600;
+	font-size: 0.9em;
+	background-color: unset;
 	border-radius: 2em;
+	border: 1px solid rgb(18, 18, 18);
 	padding: 1em;
 }
 
 #submit-button:enabled {
 	background-color: #121212;
 	color: #f8f8f8;
-	border: none;
 }
 
-#submit-button:disabled {
+.action-button:disabled {
 	background-color: #fff;
 	color: #8b8b8b;
 	border: 1px solid #979797;

@@ -3,7 +3,7 @@ import words from "./words.json"
 const THE_WORD = "happy"
 const WORD_SET = new Set(words)
 
-let guessRows = document.getElementsByClassName<HTMLDivElement>("guess-row")
+let guessRows = document.getElementsByClassName("guess-row")
 let keyboardButtons = document.getElementsByClassName("keyboard-button")
 let guessesMade = 0
 let abortController = new AbortController()
