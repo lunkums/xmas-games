@@ -425,12 +425,42 @@ button.orbs {
  Seldom
  */
 
+#seldom {
+	display: flex;
+	max-width: 576px;
+	gap: 1em;
+	margin: 0 auto;
+	padding: 1em;
+}
+
+#seldom[hidden] {
+	display: none;
+}
+
+#gauge-div {
+	flex: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5em;
+
+	text-align: center;
+}
+
+.gauge-label {
+	font-family: "Libre Franklin", sans-serif;
+	font-size: 0.8em;
+	font-weight: 600;
+	color: rgb(115, 108, 101);
+}
+
 #gauge {
+	flex: 1;
 	background-color: #f0ebe4;
 	border: solid #d4ccc0;
 	border-radius: 1em;
-	width: 5rem;
-	height: 20rem;
+	box-shadow: rgba(44, 40, 37, 0.1) 0px 2px 6px 0px inset;
+	width: 100%;
 	overflow: hidden; /* Hide overflow of gague lines */
 	position: relative;
 	z-index: 10;
@@ -444,37 +474,83 @@ button.orbs {
 	height: 1%;
 }
 
+#info-div {
+	flex: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+}
+
 #prompt {
 	border: solid #e8e2d9;
 	border-radius: 1em;
 	padding: 1em;
-	margin-bottom: 1em;
+
+	font-family: "Libre Franklin", sans-serif;
+	text-align: center;
+}
+
+#prompt p {
+	font-size: 0.9em;
+	color: rgb(107, 101, 96);
+}
+
+.seldom-guess {
+	font-family: "Libre Franklin", sans-serif;
 }
 
 .inactive-guess {
 	background-color: #f5f1eb;
 	border: dotted #d4ccc0;
 	border-radius: 1em;
-	padding: 1em;
-	margin-bottom: 1em;
+	padding: 0.8em;
 }
 
 .active-guess {
 	border: solid #e8e2d9;
 	border-radius: 1em;
-	padding: 1em;
-	margin-bottom: 1em;
+	padding: 0.8em;
+}
+
+.left {
+	font-size: 0.9em;
+}
+
+.right {
+	font-size: 0.8em;
+}
+
+#guess-form {
+	display: flex;
+	gap: 0.5em;
 }
 
 #guess-input {
+	all: unset;
+
+	flex: 6;
+
 	border: solid #d4ccc0;
 	border-radius: 1em;
-	padding: 1em;
+	padding: 0.8em;
+
+	font-family: "Libre Franklin", sans-serif;
 }
 
 #go-button {
+	flex: 1;
+
 	border-radius: 1em;
-	padding: 1em;
+	border: none;
+	padding: 0.8em;
+	background-color: rgb(212, 148, 10);
+	color: white;
+	text-transform: uppercase;
+	font-weight: bolder;
+}
+
+#go-button[disabled] {
+	opacity: 0.25;
 }
 
 #error-text {

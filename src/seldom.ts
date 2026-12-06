@@ -9,11 +9,10 @@ let songTitles = sortedSongs.flatMap((song) => [
 ])
 
 let songIndexes: Record<string, number> = Object.fromEntries(
-	sortedSongs
-		.flatMap((song, index) => [
-			[song.title, index],
-			...(song.alias ?? []).map((title) => [title, index]),
-		]),
+	sortedSongs.flatMap((song, index) => [
+		[song.title, index],
+		...(song.alias ?? []).map((title) => [title, index]),
+	]),
 )
 
 let guessInput = document.getElementById("guess-input")
@@ -68,7 +67,8 @@ function start() {
 			return
 		}
 
-		errorText.textContent = ""
+		// A blank error text uses nbsp to preserve height
+		errorText.textContent = "\xa0"
 	}
 
 	function setTimedErrorText(error: string) {
@@ -205,7 +205,8 @@ function start() {
 			}
 			let rightSpan = guessRow.querySelector(".right")
 			if (rightSpan) {
-				rightSpan.textContent = `${score} ${scoreDescriptor}`
+				//rightSpan.textContent = `${score} ${scoreDescriptor}`
+				rightSpan.textContent = `${score}`
 			}
 
 			++guessesMade

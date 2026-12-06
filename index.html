@@ -401,35 +401,30 @@
 				<button class="home-button">Home</button>
 			</div>
 			<div class="game-div" id="seldom" hidden>
-				<p>
-					Obvious
-					<br />
-					100
-				</p>
-				<div id="gauge">
-					<div class="indicator" hidden></div>
-					<div class="indicator" hidden></div>
-					<div class="indicator" hidden></div>
-					<div class="indicator" hidden></div>
-					<div class="indicator" hidden></div>
+				<div id="gauge-div">
+					<p class="gauge-label">Obvious 100</p>
+					<div id="gauge">
+						<div class="indicator" hidden></div>
+						<div class="indicator" hidden></div>
+						<div class="indicator" hidden></div>
+						<div class="indicator" hidden></div>
+						<div class="indicator" hidden></div>
+					</div>
+					<p class="gauge-label">0 Seldom</p>
 				</div>
-				<p>
-					0
-					<br />
-					Seldom
-				</p>
-				<div id="prompt">
-					<h2>
-						Name a song that has appeared on a mixtape from Oli or Luke
-						(excluding songs they've personally written or covered)
-					</h2>
-					<p>
-						Imagine compiling every song from every mixtape sent between Oli and
-						Luke and sorting them by number of plays on Spotify. Find the song
-						with the fewest number of plays. More obscure is better.
-					</p>
-				</div>
-				<div>
+				<div id="info-div">
+					<div id="prompt">
+						<h2>
+							Name a song that has appeared on a mixtape from Oli or Luke
+							(excluding songs they've personally written or covered)
+						</h2>
+						<br />
+						<p>
+							Imagine compiling every song from every mixtape sent between Oli
+							and Luke and sorting them by number of plays on Spotify. Find the
+							song with the fewest number of plays. More obscure is better.
+						</p>
+					</div>
 					<p class="seldom-guess inactive-guess">
 						<span class="left">1. ...</span>
 						<span class="right"></span>
@@ -450,19 +445,19 @@
 						<span class="left">5. ...</span>
 						<span class="right"></span>
 					</p>
+					<form id="guess-form">
+						<input
+							id="guess-input"
+							placeholder="Guess 1 of 5..."
+							autocomplete="off"
+							autocapitalize="off"
+							type="text"
+							value
+						/>
+						<button id="go-button" type="button" disabled>Go</button>
+					</form>
+					<p id="error-text">&nbsp;</p>
 				</div>
-				<form>
-					<input
-						id="guess-input"
-						placeholder="Guess 1 of 5..."
-						autocomplete="off"
-						autocapitalize="off"
-						type="text"
-						value
-					/>
-					<button id="go-button" type="button" disabled>Go</button>
-				</form>
-				<p id="error-text">Foo</p>
 			</div>
 		</main>
 		<script type="module" src="/src/script.ts"></script>
