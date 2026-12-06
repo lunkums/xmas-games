@@ -163,7 +163,8 @@ function start() {
 			guessRow.classList.remove("inactive-guess")
 			guessRow.classList.add("active-guess")
 
-			let score = getScore((matchingSongIdx + 1) / sortedSongs.length)
+			let t = (matchingSongIdx + 1) / sortedSongs.length
+			let score = getScore(t)
 
 			if (guessesMade < indicators.length) {
 				let indicator = indicators[guessesMade] as HTMLElement
@@ -203,10 +204,24 @@ function start() {
 			if (leftSpan) {
 				leftSpan.textContent = `${guessesMade + 1}. ${fullSongTitle}`
 			}
-			let rightSpan = guessRow.querySelector(".right")
+			let rightSpan = guessRow.querySelector<HTMLSpanElement>(".right")
 			if (rightSpan) {
 				//rightSpan.textContent = `${score} ${scoreDescriptor}`
-				rightSpan.textContent = `${score}`
+
+				// from https://en.wikipedia.org/wiki/Linear_interpolation
+				function lerp(a: number, b: number, t: number) {
+					return a * (1 - t) + b * t
+				}
+
+				//color: rgb(212, 204, 192)
+				//color: rgb(232, 169, 18)
+				let color =
+					"#" +
+					Math.round(lerp(212, 232, t)).toString(16) +
+					Math.round(lerp(204, 169, t)).toString(16) +
+					Math.round(lerp(192, 18, t)).toString(16)
+				rightSpan.style.color = color
+				rightSpan.textContent = score.toString()
 			}
 
 			++guessesMade
