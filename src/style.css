@@ -203,8 +203,6 @@ main {
 }
 
 .keyboard-row {
-	flex: 1 1 1;
-
 	display: flex;
 	justify-content: center;
 	gap: calc(10% / 9);
