@@ -227,9 +227,10 @@ main {
 }
 
 .text-smaller {
-	font-size: 0.7em;
+	font-size: 0.75em;
 	max-width: 100%;
 	aspect-ratio: unset;
+	max-height: 100%;
 }
 
 .absent {
