@@ -423,6 +423,7 @@ button.orbs {
 	flex-direction: column;
 	gap: 0.5em;
 	font-family: "Libre Franklin", sans-serif;
+	color: rgb(15, 20, 25);
 }
 
 #puzzle-headers {
@@ -443,6 +444,22 @@ button.orbs {
 
 .home-button {
 	cursor: pointer;
+}
+
+#home-button {
+	padding: 0.5em;
+	background-color: unset;
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.18);
+	border-radius: 0.5em;
+	color: rgb(15, 20, 25);
+}
+
+.orbs.subtle {
+	color: color(srgb 0.0588235 0.0784314 0.0980392 / 0.5);
+}
+
+#puzzle-2 {
+	gap: 1em;
 }
 
 .filled-orb {
