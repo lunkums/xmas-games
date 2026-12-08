@@ -582,6 +582,10 @@ button.orbs {
 	}
 }
 
+.no-emoji {
+	font-variant-emoji: text;
+}
+
 /*
  Seldom
  */
