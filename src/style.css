@@ -594,7 +594,7 @@ button.orbs {
 	background-color: unset;
 
 	position: absolute;
-	top: 29px;
+	bottom: 2px;
 	right: 3px;
 
 	height: 14px;
