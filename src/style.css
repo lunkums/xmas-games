@@ -213,24 +213,25 @@ main {
 .keyboard-button {
 	flex: 1;
 
-	aspect-ratio: 3 / 5;
-	max-width: 9%;
-
 	background-color: #d3d6da;
 	border: none;
 	border-radius: 0.25rem;
 
 	font-family: "Libre Franklin", sans-serif;
-	font-size: 1.25em;
 	font-weight: bold;
 	color: black;
 }
 
-.text-smaller {
+.keyboard-button.regular {
+	aspect-ratio: 3 / 5;
+	max-width: 9%;
+
+	font-size: 1.25em;
+}
+
+.keyboard-button.special {
 	font-size: 0.75em;
 	max-width: 100%;
-	aspect-ratio: unset;
-	max-height: 100%;
 }
 
 .absent {
