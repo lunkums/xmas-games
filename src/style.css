@@ -416,8 +416,8 @@ button.orbs {
 	vertical-align: middle;
 }
 
-.orbs.puzzle-header {
-	cursor: pointer;
+.orbs.puzzle-header,
+.orbs.puzzle {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
@@ -425,11 +425,8 @@ button.orbs {
 	font-family: "Libre Franklin", sans-serif;
 }
 
-.orbs.puzzle {
-	margin-bottom: 1em;
-	width: 100%;
-
-	font-family: "Libre Franklin", sans-serif;
+.orbs.puzzle-header {
+	cursor: pointer;
 }
 
 .orbs.disabled {
@@ -458,6 +455,10 @@ button.orbs {
 
 .gap {
 	gap: 0.3em;
+}
+
+.double-gap {
+	gap: 0.6em;
 }
 
 .hearts-and-orbs {
