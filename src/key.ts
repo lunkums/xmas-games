@@ -211,16 +211,16 @@ const SONGS: { title: string; alias?: string[]; plays: number }[] = [
 ] as const
 
 const NAME_GAME: Record<string, string[]> = {
-	"Hanby ↔ Great Honor": ["Lori", "Lorilei", "Glory"],
-	"Theatre ↔ British TV": ["Nellie", "Genie", "Telly"],
-	"Marshmallows ↔ Alien": ["Lauren", "Tucker", "Foreign"],
-	"Oberlin ↔ Butt": ["Danny", "Dani", "Fanny"],
-	"Roommates ↔ Desire to Harm": ["Alice", "Malice"],
-	"Collective ↔ Very Good": ["Randi", "Randy", "Dandy"],
-	"Tattoo ↔ Country Estate": ["Willa", "Villa"],
-	"Duet ↔ Tropical Fruit": ["Maya", "Papaya"],
-	"Dancing ↔ Extravagant Exaggeration": ["WD", "Hyperbole"],
-	"Caprese ↔ Drive Away": ["Blue", "Shoo"],
+	"Hanby ⟷ Great Honor": ["Lori", "Lorilei", "Glory"],
+	"Theatre ⟷ British TV": ["Nellie", "Genie", "Telly"],
+	"Marshmallows ⟷ Alien": ["Lauren", "Tucker", "Foreign"],
+	"Oberlin ⟷ Butt": ["Danny", "Dani", "Fanny"],
+	"Roommates ⟷ Desire to Harm": ["Alice", "Malice"],
+	"Collective ⟷ Very Good": ["Randi", "Randy", "Dandy"],
+	"Tattoo ⟷ Country Estate": ["Willa", "Villa"],
+	"Duet ⟷ Tropical Fruit": ["Maya", "Papaya"],
+	"Dancing ⟷ Extravagant Exaggeration": ["WD", "Hyperbole"],
+	"Caprese ⟷ Drive Away": ["Blue", "Shoo"],
 } as const
 
 export { CATEGORIES, NAME_GAME, SONGS }

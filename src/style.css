@@ -582,6 +582,47 @@ button.orbs {
 	}
 }
 
+.orbs .form {
+	position: relative;
+	width: 100%;
+}
+
+.orbs .submit-button {
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.18);
+	border-radius: 0.3em;
+	padding: 0.5em;
+	background-color: unset;
+
+	position: absolute;
+	top: 29px;
+	right: 3px;
+
+	height: 14px;
+
+	color: color(srgb 0.0588235 0.0784314 0.0980392);
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.orbs .submit-button[disabled] {
+	opacity: 0.35;
+}
+
+.orbs .input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.5em 1.5em 0.5em 0.5em;
+	margin-top: 0.5em;
+
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border-radius: 0.5em;
+
+	box-shadow: color(srgb 0.0588235 0.0784314 0.0980392 / 0.15) 0px 2px 4px 0px
+		inset;
+}
+
 /*
  Seldom
  */
