@@ -30,6 +30,8 @@ function start() {
 					puzzle.classList.add("disabled")
 				}
 
+				this.classList.remove("disabled")
+
 				for (let e of this.ariaControlsElements ?? []) {
 					e.classList.remove("disabled")
 				}

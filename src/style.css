@@ -402,7 +402,7 @@ button.orbs {
 }
 
 #orbs {
-	height: 1em;
+	height: 1.4em;
 	display: flex;
 	gap: 0.25em;
 	justify-content: center;
@@ -412,7 +412,7 @@ button.orbs {
 	border: 1px dashed black;
 	border-radius: 50%;
 	height: 100%;
-	width: 1em;
+	width: 1.4em;
 	vertical-align: middle;
 }
 
@@ -423,6 +423,13 @@ button.orbs {
 	flex-direction: column;
 	gap: 0.5em;
 	font-family: "Libre Franklin", sans-serif;
+}
+
+#puzzle-headers {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 2em;
 }
 
 .orbs.puzzle-header {
@@ -447,6 +454,14 @@ button.orbs {
 
 .display-flex {
 	display: flex;
+}
+
+#play-area {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	gap: 0.5em;
 }
 
 .space-between {
