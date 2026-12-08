@@ -206,7 +206,7 @@ main {
 	display: flex;
 	justify-content: center;
 	gap: calc(10% / 9);
-	aspect-ratio: 20 / 3;
+	aspect-ratio: 6;
 }
 
 .keyboard-button {
