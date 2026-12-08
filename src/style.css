@@ -363,19 +363,19 @@ button.conn {
 	border: 1px solid #979797;
 }
 
-.yellow {
+.conn.yellow {
 	background-color: rgb(249, 223, 109);
 }
 
-.green {
+.conn.green {
 	background-color: rgb(160, 195, 90);
 }
 
-.blue {
+.conn.blue {
 	background-color: rgb(176, 196, 239);
 }
 
-.purple {
+.conn.purple {
 	background-color: rgb(186, 129, 197);
 }
 
@@ -387,11 +387,25 @@ button.orbs {
 	all: unset;
 }
 
+#daily-orbs {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2em;
+	max-width: 768px;
+	margin: 0 auto;
+	padding: 1em;
+}
+
+#daily-orbs[hidden] {
+	display: none;
+}
+
 #orbs {
 	height: 1em;
 	display: flex;
 	gap: 0.25em;
-	margin-bottom: 1em;
+	justify-content: center;
 }
 
 .orb {
@@ -404,12 +418,18 @@ button.orbs {
 
 .orbs.puzzle-header {
 	cursor: pointer;
-	margin-bottom: 1em;
 	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+	font-family: "Libre Franklin", sans-serif;
 }
 
 .orbs.puzzle {
 	margin-bottom: 1em;
+	width: 100%;
+
+	font-family: "Libre Franklin", sans-serif;
 }
 
 .orbs.disabled {
@@ -419,6 +439,113 @@ button.orbs {
 
 .home-button {
 	cursor: pointer;
+}
+
+.filled-orb {
+	border-radius: 50%;
+	width: 24px;
+	height: 24px;
+	border: 3px solid white;
+}
+
+.display-flex {
+	display: flex;
+}
+
+.space-between {
+	justify-content: space-between;
+}
+
+.gap {
+	gap: 0.3em;
+}
+
+.hearts-and-orbs {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+}
+
+.heart-icon {
+	width: 24px;
+	height: 24px;
+}
+
+.heart-icon g {
+	transform: translate(12px, 12px) scale(0.6364, 0.6667) translate(0, -2.75px);
+}
+
+.heart-icon path {
+	stroke-width: 4.7px;
+	stroke-linejoin: round;
+}
+
+.orange {
+	--category-color: rgb(255, 138, 0);
+
+	hr {
+		border: 2px solid var(--category-color);
+	}
+
+	path {
+		fill: var(--category-color);
+		stroke: var(--category-color);
+	}
+
+	.filled-orb {
+		border-color: var(--category-color);
+	}
+}
+
+.green {
+	--category-color: #4caf50;
+
+	hr {
+		border: 2px solid var(--category-color);
+	}
+
+	path {
+		fill: var(--category-color);
+		stroke: var(--category-color);
+	}
+
+	.filled-orb {
+		border-color: var(--category-color);
+	}
+}
+
+.blue {
+	--category-color: rgb(66, 165, 245);
+
+	hr {
+		border: 2px solid var(--category-color);
+	}
+
+	path {
+		fill: var(--category-color);
+		stroke: var(--category-color);
+	}
+
+	.filled-orb {
+		border-color: var(--category-color);
+	}
+}
+
+.purple {
+	--category-color: rgb(171, 71, 188);
+
+	hr {
+		border: 2px solid var(--category-color);
+	}
+
+	path {
+		fill: var(--category-color);
+		stroke: var(--category-color);
+	}
+
+	.filled-orb {
+		border-color: var(--category-color);
+	}
 }
 
 /*

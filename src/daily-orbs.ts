@@ -10,14 +10,16 @@ let puzzleHeaders = document.querySelectorAll<HTMLButtonElement>(
 )
 let puzzles = document.querySelectorAll<HTMLDivElement>(".orbs.puzzle")
 let homeButtons = document.querySelectorAll<HTMLElement>(".home-button")
+let bottomHomeButton =
+	document.querySelector<HTMLButtonElement>("button.home-button")!
 
 let forms: NodeListOf<HTMLFormElement> = document.querySelectorAll("form.orbs")
 
 function start() {
 	abortController = new AbortController()
 
-	for (let puzzleLabel of puzzleHeaders) {
-		puzzleLabel.addEventListener(
+	for (let puzzleHeader of puzzleHeaders) {
+		puzzleHeader.addEventListener(
 			"click",
 			function (this, _) {
 				for (let header of puzzleHeaders) {
@@ -31,6 +33,9 @@ function start() {
 				for (let e of this.ariaControlsElements ?? []) {
 					e.classList.remove("disabled")
 				}
+
+				bottomHomeButton.disabled = false
+				bottomHomeButton.hidden = false
 			},
 			{ signal: abortController.signal },
 		)
@@ -47,6 +52,9 @@ function start() {
 				for (let puzzle of puzzles) {
 					puzzle.classList.add("disabled")
 				}
+
+				bottomHomeButton.disabled = true
+				bottomHomeButton.hidden = true
 			},
 			{ signal: abortController.signal },
 		)
@@ -87,7 +95,7 @@ function start() {
 	}
 
 	// For testing, automatically toggles a specific puzzle
-	;(document.querySelector("#TESTING") as HTMLElement).click()
+	//;(document.querySelector("#TESTING") as HTMLElement).click()
 }
 
 function pause() {
