@@ -229,19 +229,19 @@ main {
 	max-width: 100%;
 }
 
-.absent {
+.wordle .absent {
 	color: white;
 	background-color: #787c7e;
 	border-color: #787c7e;
 }
 
-.present {
+.wordle .present {
 	color: white;
 	background-color: #c9b458;
 	border-color: #c9b458;
 }
 
-.correct {
+.wordle .correct {
 	color: white;
 	background-color: #6aaa64;
 	border-color: #6aaa64;
@@ -405,12 +405,16 @@ button.orbs {
 	justify-content: center;
 }
 
-.orb {
+.score-orb {
 	border: 1px dashed black;
 	border-radius: 50%;
 	height: 100%;
 	width: 1.4em;
 	vertical-align: middle;
+}
+
+.score-orb.filled {
+	border-style: solid;
 }
 
 .orbs.puzzle-header,
@@ -460,7 +464,7 @@ button.orbs {
 	gap: 1em;
 }
 
-.filled-orb {
+.puzzle-orb {
 	border-radius: 50%;
 	width: 24px;
 	height: 24px;
@@ -523,7 +527,7 @@ button.orbs {
 		stroke: var(--category-color);
 	}
 
-	.filled-orb {
+	.puzzle-orb {
 		border-color: var(--category-color);
 	}
 }
@@ -540,7 +544,7 @@ button.orbs {
 		stroke: var(--category-color);
 	}
 
-	.filled-orb {
+	.puzzle-orb {
 		border-color: var(--category-color);
 	}
 }
@@ -557,7 +561,7 @@ button.orbs {
 		stroke: var(--category-color);
 	}
 
-	.filled-orb {
+	.puzzle-orb {
 		border-color: var(--category-color);
 	}
 }
@@ -574,7 +578,7 @@ button.orbs {
 		stroke: var(--category-color);
 	}
 
-	.filled-orb {
+	.puzzle-orb {
 		border-color: var(--category-color);
 	}
 }
@@ -607,6 +611,10 @@ button.orbs {
 	opacity: 0.35;
 }
 
+.orbs.submit-button.hidden {
+	display: none;
+}
+
 .orbs .input {
 	box-sizing: border-box;
 	width: 100%;
@@ -618,6 +626,28 @@ button.orbs {
 
 	box-shadow: color(srgb 0.0588235 0.0784314 0.0980392 / 0.15) 0px 2px 4px 0px
 		inset;
+}
+
+.orbs.chips {
+	margin-top: 0.2em;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 0.2em;
+}
+
+.chip {
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border-radius: 0.5em;
+	padding: 0.2em;
+}
+
+.chip.correct {
+	color: green;
+}
+
+.chip.incorrect {
+	color: red;
 }
 
 /*

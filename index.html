@@ -159,12 +159,12 @@
 			</div>
 			<div class="game-div orbs" id="daily-orbs" hidden>
 				<div class="home-button" id="orbs">
-					<span class="orb"></span>
-					<span class="orb"></span>
-					<span class="orb"></span>
-					<span class="orb"></span>
-					<span class="orb"></span>
-					<span class="orb"></span>
+					<span class="score-orb"></span>
+					<span class="score-orb"></span>
+					<span class="score-orb"></span>
+					<span class="score-orb"></span>
+					<span class="score-orb"></span>
+					<span class="score-orb"></span>
 				</div>
 				<div id="play-area">
 					<div id="puzzle-headers">
@@ -184,9 +184,9 @@
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
 									</div>
 									<div class="display-flex gap">
 										<svg class="heart-icon" viewBox="0 0 24 24">
@@ -231,9 +231,9 @@
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
 									</div>
 									<div class="display-flex gap">
 										<svg class="heart-icon" viewBox="0 0 24 24">
@@ -277,9 +277,9 @@
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
 									</div>
 									<div class="display-flex gap">
 										<svg class="heart-icon" viewBox="0 0 24 24">
@@ -315,14 +315,17 @@
 							<hr />
 							<div class="display-flex space-between double-gap">
 								<div>
-									<h2>Biohacking</h2>
-									<p>A term commonly used in biology, programming, or both?</p>
+									<h2>Red Flags</h2>
+									<p>
+										Name the 10 countries with the highest percentage of red in
+										their flag.
+									</p>
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
-										<p class="filled-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
+										<p class="puzzle-orb"></p>
 									</div>
 									<div class="display-flex gap">
 										<svg class="heart-icon" viewBox="0 0 24 24">
@@ -364,165 +367,195 @@
 							Enter either the name or the word to solve the puzzle.
 						</p>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Hanby ⟷ Great Honor
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Hanby ⟷ Great Honor
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Theatre ⟷ British TV
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Theatre ⟷ British TV
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Marshmallows ⟷ Alien
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Marshmallows ⟷ Alien
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Oberlin ⟷ Butt
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Oberlin ⟷ Butt
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Roommates ⟷ Desire to Harm
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Roommates ⟷ Desire to Harm
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Collective ⟷ Very Good
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Collective ⟷ Very Good
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Tattoo ⟷ Country Estate
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Tattoo ⟷ Country Estate
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Duet ⟷ Tropical Fruit
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Duet ⟷ Tropical Fruit
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Dancing ⟷ Extravagant Exaggeration
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Dancing ⟷ Extravagant Exaggeration
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 
-						<form autocomplete="off" class="orbs form">
-							<label>
-								Caprese ⟷ Drive Away
-								<br />
-								<input class="orbs input" type="text" name="guess" required />
-							</label>
-							<button
-								class="orbs submit-button"
-								type="submit"
-								name="intent"
-								disabled
-							>
-								↵
-							</button>
-						</form>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									Caprese ⟷ Drive Away
+									<br />
+									<input class="orbs input" type="text" name="guess" required />
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 					</div>
 					<div id="puzzle-3" class="orbs puzzle blue disabled">
 						<div>
@@ -573,36 +606,13 @@
 						</div>
 					</div>
 					<div id="puzzle-4" class="orbs puzzle purple disabled">
-						<div>
-							<p>Class</p>
-							<button>🧬 Biology</button>
-							<button>🧑‍💻 Programming</button>
-							<button>🧬🧑‍💻 Both</button>
-						</div>
-						<div>
-							<p>Trait</p>
-							<button>🧬 Biology</button>
-							<button>🧑‍💻 Programming</button>
-							<button>🧬🧑‍💻 Both</button>
-						</div>
-						<div>
-							<p>Sequence</p>
-							<button>🧬 Biology</button>
-							<button>🧑‍💻 Programming</button>
-							<button>🧬🧑‍💻 Both</button>
-						</div>
-						<div>
-							<p>Mutation</p>
-							<button>🧬 Biology</button>
-							<button>🧑‍💻 Programming</button>
-							<button>🧬🧑‍💻 Both</button>
-						</div>
-						<div>
-							<p>Polymorphism</p>
-							<button>🧬 Biology</button>
-							<button>🧑‍💻 Programming</button>
-							<button>🧬🧑‍💻 Both</button>
-						</div>
+						<p class="orbs subtle">
+							Try to find the top 10. Countries with a flag that is 66% red or
+							more will not cost a life.
+							<br />
+							<br />
+							Includes the 193 UN member states, plus the observer states.
+						</p>
 					</div>
 				</div>
 				<button id="home-button" class="home-button" hidden>home</button>
