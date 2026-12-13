@@ -116,6 +116,13 @@ function start() {
 
 	const GREY_FILL_COLOR = "rgb(176, 176, 176)"
 
+	function greyOutHearts(hearts: Iterable<HTMLElement>) {
+		for (let heart of hearts) {
+			heart.style.fill = heart.style.fill === "none" ? "none" : GREY_FILL_COLOR
+			heart.style.stroke = GREY_FILL_COLOR
+		}
+	}
+
 	/**
 	 * Green puzzle
 	 */
@@ -154,6 +161,13 @@ function start() {
 
 					this.querySelector(".submit-button")!.classList.add("hidden")
 					input.hidden = true
+
+					// Can't lose hearts after all questions have been answered
+					if (
+						document.querySelectorAll(".green input:not([hidden])").length === 0
+					) {
+						greyOutHearts(greenHearts)
+					}
 
 					// The player can't win more orbs after losing all lives
 					if (greenLives > 0) {
@@ -199,10 +213,7 @@ function start() {
 					}
 					// game over
 					else if (greenLives < 1) {
-						for (let heart of greenHearts) {
-							heart.style.fill = "none"
-							heart.style.stroke = GREY_FILL_COLOR
-						}
+						greyOutHearts(greenHearts)
 
 						let points = greenPoints
 						for (let orb of greenOrbs) {
@@ -287,6 +298,13 @@ function start() {
 					".purple .answer.underlined",
 				)
 
+				// All questions answered correctly
+				if (unansweredLines.length === 0) {
+					input.hidden = true
+					this.querySelector(".submit-button")!.classList.add("hidden")
+					greyOutHearts(purpleHearts)
+				}
+
 				input.placeholder = `${unansweredLines.length} countries remaining...`
 
 				// The player can't win more orbs after losing all lives
@@ -356,10 +374,7 @@ function start() {
 			}
 			// game over
 			else if (purpleLives < 1) {
-				for (let heart of purpleHearts) {
-					heart.style.fill = "none"
-					heart.style.stroke = GREY_FILL_COLOR
-				}
+				greyOutHearts(purpleHearts)
 
 				let points = purplePoints
 				for (let orb of purpleOrbs) {
