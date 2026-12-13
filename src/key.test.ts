@@ -30,3 +30,11 @@ test.describe("key.NAME_GAME", () => {
 		}
 	})
 })
+
+test.describe("key.COUNTRY_MAP", () => {
+	test.it("should return a valid index for each entry", () => {
+		for (let [_, value] of Object.entries(key.COUNTRY_MAP)) {
+			assert.ok(value >= 0 && value < key.COUNTRIES.length)
+		}
+	})
+})

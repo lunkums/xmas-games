@@ -650,6 +650,44 @@ button.orbs {
 	color: red;
 }
 
+.orbs td:first-child,
+.orbs th:first-child {
+	width: 1%;
+	white-space: nowrap;
+	text-align: center;
+	padding-right: 1em;
+}
+
+.orbs td:nth-child(2),
+.orbs th:nth-child(2) {
+	text-align: start;
+}
+
+.orbs table {
+	border-collapse: collapse;
+}
+
+.orbs td,
+.orbs th {
+	padding: 0.4em;
+}
+
+.orbs th {
+	font-style: normal;
+	font-weight: normal;
+	color: color(srgb 0.0588235 0.0784314 0.0980392 / 0.5);
+	font-size: 0.9em;
+}
+
+.orbs th,
+.orbs .underlined {
+	border-bottom: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.18);
+}
+
+.orbs .answer {
+	padding-left: 0;
+}
+
 /*
  Seldom
  */

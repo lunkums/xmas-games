@@ -216,7 +216,6 @@
 						</button>
 						<button
 							type="button"
-							id="TESTING"
 							class="orbs puzzle-header green"
 							aria-controls="puzzle-2"
 						>
@@ -310,6 +309,7 @@
 						<button
 							type="button"
 							class="orbs puzzle-header purple"
+							id="TESTING"
 							aria-controls="puzzle-4"
 						>
 							<hr />
@@ -607,12 +607,86 @@
 					</div>
 					<div id="puzzle-4" class="orbs puzzle purple disabled">
 						<p class="orbs subtle">
-							Try to find the top 10. Countries with a flag that is 66% red or
-							more will not cost a life.
+							Try to find the top 10. Countries with a flag that is more than
+							66% red will not cost a life.
 							<br />
 							<br />
 							Includes the 193 UN member states, plus the observer states.
+							Red-ish colors such as orange and pink don't contribute to the
+							total percentage.
 						</p>
+						<br />
+						<table class="orbs">
+							<thead>
+								<tr>
+									<th>Red Coverage</th>
+									<th>Country</th>
+								</tr>
+							</thead>
+							<tr>
+								<td>97.5%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>96.9%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>94.0%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>93.2%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>91.8%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>90.7%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>88.0%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>83.0%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>80.1%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+							<tr>
+								<td>80.0%</td>
+								<td class="orbs answer underlined"></td>
+							</tr>
+						</table>
+						<div>
+							<form autocomplete="off" class="orbs form">
+								<label>
+									<br />
+									<input
+										class="orbs input"
+										type="text"
+										name="guess"
+										placeholder="10 countries remaining..."
+										required
+									/>
+								</label>
+								<button
+									class="orbs submit-button"
+									type="submit"
+									name="intent"
+									disabled
+								>
+									↵
+								</button>
+							</form>
+							<div class="orbs chips"></div>
+						</div>
 					</div>
 				</div>
 				<button id="home-button" class="home-button" hidden>home</button>

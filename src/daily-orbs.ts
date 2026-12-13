@@ -13,17 +13,38 @@ let bottomHomeButton =
 
 let scoreOrbs = document.querySelectorAll<HTMLSpanElement>(".score-orb")
 
-let forms = document.querySelectorAll<HTMLFormElement>("form.orbs")
+let forms = document.querySelectorAll<HTMLFormElement>(".orbs form")
 
+/**
+ * Green puzzle
+ */
+
+let greenForms = document.querySelectorAll<HTMLFormElement>(".orbs .green form")
 let greenHearts = document.querySelectorAll<HTMLElement>(
 	".green .heart-icon path",
 )
 let greenLives = greenHearts.length
 let greenOrbs = document.querySelectorAll<HTMLElement>(".green .puzzle-orb")
 let greenPoints = 0
-let maxGreenPoints = forms.length
+
+/**
+ * Purple puzzle
+ */
+
+let purpleForm = document.querySelector<HTMLFormElement>(".orbs .purple form")!
+let purpleHearts = document.querySelectorAll<HTMLElement>(
+	".purple .heart-icon path",
+)
+let purpleLives = purpleHearts.length
+let purpleOrbs = document.querySelectorAll<HTMLElement>(".purple .puzzle-orb")
+let purplePoints = 0
+let purpleAnswers = document.querySelectorAll<HTMLElement>(".purple .answer")
 
 function start() {
+	/**
+	 * All puzzles
+	 */
+
 	abortController = new AbortController()
 
 	for (let puzzleHeader of puzzleHeaders) {
@@ -72,37 +93,64 @@ function start() {
 
 	for (let form of forms) {
 		form.addEventListener(
+			"input",
+			function (this, ev) {
+				let input = ev.target as HTMLInputElement
+				let button = this.elements.namedItem("intent") as HTMLButtonElement
+
+				button.disabled = input.value.trim().length < 1
+			},
+			{ signal: abortController.signal },
+		)
+	}
+
+	function getBackground(color: string, angleDeg: string): string {
+		return `conic-gradient(${color} 0deg ${angleDeg}deg, white ${angleDeg}deg)`
+	}
+
+	function resolveCategoryColor(category: "green" | "purple"): string {
+		return getComputedStyle(document.querySelector(`.${category}`)!)
+			.getPropertyValue("--category-color")
+			.trim()
+	}
+
+	const GREY_FILL_COLOR = "rgb(176, 176, 176)"
+
+	/**
+	 * Green puzzle
+	 */
+
+	for (let form of greenForms) {
+		form.addEventListener(
 			"submit",
 			function (this, ev) {
 				ev.preventDefault()
 
 				// Requires that each form has a label and an input child
 				let label = this.querySelector("label")!
+				let button = this.querySelector("button")!
 				let input = this.querySelector("input")!
 				let guess = input.value.trim()
 
 				input.value = ""
+				button.disabled = true
 
-				let match = fuzzy.search(guess, key.NAME_GAME[label.textContent.trim()])
+				let puzzle = key.NAME_GAME[label.textContent.trim()]
+				let matches = fuzzy.search(guess, puzzle.acceptedAnswers)
 
 				let chips = this.nextElementSibling!
 
-				const GREEN_FILL_COLOR = "#4caf50"
-				const GREY_FILL_COLOR = "rgb(176, 176, 176)"
+				let categoryColor = resolveCategoryColor("green")
 
 				function getPointsPerOrb(): number {
-					return Math.floor(maxGreenPoints / 3)
-				}
-
-				function getBackground(color: string, angleDeg: string): string {
-					return `conic-gradient(${color} 0deg ${angleDeg}deg, white ${angleDeg}deg)`
+					return Math.floor(greenForms.length / 3)
 				}
 
 				let chip = document.createElement("span")
 				chip.classList.add("chip")
-				if (match.length > 0) {
+				if (matches.length > 0) {
 					chip.classList.add("correct")
-					chip.textContent = match[0]
+					chip.textContent = puzzle.answer
 
 					this.querySelector(".submit-button")!.classList.add("hidden")
 					input.hidden = true
@@ -118,8 +166,8 @@ function start() {
 								}
 
 								orb.classList.add("filled")
-								orb.style.backgroundColor = GREEN_FILL_COLOR
-								orb.style.borderColor = GREEN_FILL_COLOR
+								orb.style.backgroundColor = categoryColor
+								orb.style.borderColor = categoryColor
 
 								break
 							}
@@ -131,7 +179,7 @@ function start() {
 							points -= 3, ++i
 						) {
 							greenOrbs[i].style.background = getBackground(
-								GREEN_FILL_COLOR,
+								categoryColor,
 								String(360 * Math.min(points / 3, 1)),
 							)
 						}
@@ -142,7 +190,7 @@ function start() {
 
 					// The player can't lose all lives after collection all orbs
 					if (greenPoints < getPointsPerOrb() * 3) {
-						--greenLives
+						greenLives = Math.max(0, greenLives - 1)
 					}
 
 					// still kickin'!
@@ -157,18 +205,15 @@ function start() {
 						}
 
 						let points = greenPoints
-						for (let greenOrb of greenOrbs) {
+						for (let orb of greenOrbs) {
 							if (points < getPointsPerOrb()) {
 								// hack to get the degrees
-								let angle = greenOrb.style.background
+								let angle = orb.style.background
 									.split(" ")
 									.slice(-1)[0]
 									.split("deg")[0]
-								greenOrb.style.background = getBackground(
-									GREY_FILL_COLOR,
-									angle,
-								)
-								greenOrb.style.borderColor = GREY_FILL_COLOR
+								orb.style.background = getBackground(GREY_FILL_COLOR, angle)
+								orb.style.borderColor = GREY_FILL_COLOR
 							}
 							points -= 3
 						}
@@ -179,18 +224,161 @@ function start() {
 			},
 			{ signal: abortController.signal },
 		)
-
-		form.addEventListener(
-			"input",
-			function (this, ev) {
-				let input = ev.target as HTMLInputElement
-				let button = this.elements.namedItem("intent") as HTMLButtonElement
-
-				button.disabled = input.value.trim().length < 1
-			},
-			{ signal: abortController.signal },
-		)
 	}
+
+	/**
+	 * Purple puzzle
+	 */
+
+	purpleForm.addEventListener("submit", function (this, ev) {
+		ev.preventDefault()
+
+		// Requires that each form has a label and an input child
+		//let label = this.querySelector("label")!
+		let button = this.querySelector("button")!
+		let input = this.querySelector("input")!
+		let guess = input.value.trim()
+
+		input.value = ""
+		button.disabled = true
+
+		let matches = fuzzy.search(guess, Object.keys(key.COUNTRY_MAP))
+
+		let chips = this.nextElementSibling!
+
+		let categoryColor = resolveCategoryColor("purple")
+		const GREY_FILL_COLOR = "rgb(176, 176, 176)"
+
+		function getPointsPerOrb(): number {
+			return Math.floor(purpleAnswers.length / 3)
+		}
+
+		let chip = document.createElement("span")
+		chip.classList.add("chip")
+
+		let match = matches.at(0)
+		// A defined match means the guess is a valid country
+		if (match) {
+			let idx = key.COUNTRY_MAP[match]
+			let country = key.COUNTRIES[idx]
+
+			let displayText = `${country.emoji} ${country.name}`
+
+			for (let child of chips.children) {
+				if (child.textContent.startsWith(displayText)) {
+					// Ignore repeat guesses
+					return
+				}
+			}
+
+			chip.textContent = displayText + ` (${country.coverage}% red)`
+
+			// If it's in the top 10, it's a winning answer
+			if (idx < 10) {
+				chip.textContent += " ✓"
+				chip.classList.add("correct")
+
+				let answerLine = purpleAnswers[idx]
+
+				answerLine.classList.remove("underlined")
+				answerLine.textContent = country.name
+
+				let unansweredLines = document.querySelectorAll(
+					".purple .answer.underlined",
+				)
+
+				input.placeholder = `${unansweredLines.length} countries remaining...`
+
+				// The player can't win more orbs after losing all lives
+				// Also, check if the answer has already been guessed
+				if (purpleLives > 0) {
+					++purplePoints
+
+					if (purplePoints % getPointsPerOrb() === 0) {
+						for (let orb of scoreOrbs) {
+							if (orb.classList.contains("filled")) {
+								continue
+							}
+
+							orb.classList.add("filled")
+							orb.style.backgroundColor = categoryColor
+							orb.style.borderColor = categoryColor
+
+							break
+						}
+					}
+
+					for (
+						let points = purplePoints, i = 0;
+						points > 0 && i < 3;
+						points -= 3, ++i
+					) {
+						purpleOrbs[i].style.background = getBackground(
+							categoryColor,
+							String(360 * Math.min(points / 3, 1)),
+						)
+					}
+				}
+			}
+			// If it's in the top 20, it's a neutral answer
+			else if (country.coverage > 66) {
+				// noop
+				chip.textContent += " ~"
+			}
+			// Otherwise it's a losing answer
+			else {
+				chip.textContent += " 𐄂"
+				chip.classList.add("incorrect")
+			}
+		}
+		// An undefined match means the guess isn't a valid country
+		else {
+			for (let child of chips.children) {
+				if (child.textContent.toLowerCase().endsWith(guess.toLowerCase())) {
+					// Ignore repeat guesses
+					return
+				}
+			}
+
+			chip.classList.add("incorrect")
+			chip.textContent = `${guess} 𐄂`
+		}
+
+		if (chip.classList.contains("incorrect")) {
+			// The player can't lose all lives after collection all orbs
+			if (purplePoints < getPointsPerOrb() * 3) {
+				purpleLives = Math.max(0, purpleLives - 1)
+			}
+
+			// still kickin'!
+			if (purpleLives > 0 && purplePoints < getPointsPerOrb() * 3) {
+				purpleHearts[purpleLives].style.fill = "none"
+			}
+			// game over
+			else if (purpleLives < 1) {
+				for (let heart of purpleHearts) {
+					heart.style.fill = "none"
+					heart.style.stroke = GREY_FILL_COLOR
+				}
+
+				let points = purplePoints
+				for (let orb of purpleOrbs) {
+					if (points < getPointsPerOrb()) {
+						// hack to get the degrees
+						let angle = orb.style.background
+							.split(" ")
+							.slice(-1)[0]
+							.split("deg")[0]
+						orb.style.background = getBackground(GREY_FILL_COLOR, angle)
+						orb.style.borderColor = GREY_FILL_COLOR
+					}
+					points -= 3
+				}
+			}
+		}
+
+		chips.prepend(chip)
+	})
 
 	// For testing, automatically toggles a specific puzzle
 	document.querySelector<HTMLElement>("#TESTING")!.click()
