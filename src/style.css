@@ -398,19 +398,29 @@ button.orbs {
 	display: none;
 }
 
-#orbs {
+#score-orbs {
 	height: 1.4em;
 	display: flex;
 	gap: 0.25em;
 	justify-content: center;
 }
 
+.score-orb,
+.trophy {
+	height: 100%;
+	width: 1.4em;
+}
+
 .score-orb {
 	border: 1px dashed black;
 	border-radius: 50%;
-	height: 100%;
-	width: 1.4em;
 	vertical-align: middle;
+}
+
+.orbs .trophy {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .score-orb.filled {

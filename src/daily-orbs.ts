@@ -15,6 +15,8 @@ let scoreOrbs = document.querySelectorAll<HTMLSpanElement>(".score-orb")
 
 let forms = document.querySelectorAll<HTMLFormElement>(".orbs form")
 
+let totalOrbs = 0
+
 /**
  * Green puzzle
  */
@@ -104,14 +106,41 @@ function start() {
 		)
 	}
 
-	function getBackground(color: string, angleDeg: string): string {
-		return `conic-gradient(${color} 0deg ${angleDeg}deg, white ${angleDeg}deg)`
-	}
-
 	function resolveCategoryColor(category: "green" | "purple"): string {
 		return getComputedStyle(document.querySelector(`.${category}`)!)
 			.getPropertyValue("--category-color")
 			.trim()
+	}
+
+	function addScoreOrb(category: "green" | "purple") {
+		for (let orb of scoreOrbs) {
+			if (orb.classList.contains("filled")) {
+				continue
+			}
+
+			let categoryColor = resolveCategoryColor(category)
+
+			orb.style.backgroundColor = categoryColor
+			orb.style.borderColor = categoryColor
+			orb.classList.add("filled")
+
+			++totalOrbs
+
+			if (totalOrbs === 6) {
+				let trophy = document.createElement("span")
+				trophy.innerText = "🏆"
+				trophy.classList.add("orbs", "trophy")
+
+				let scoreOrbs = document.querySelector<HTMLDivElement>("#score-orbs")!
+				scoreOrbs.append(trophy)
+			}
+
+			break
+		}
+	}
+
+	function getBackground(color: string, angleDeg: string): string {
+		return `conic-gradient(${color} 0deg ${angleDeg}deg, white ${angleDeg}deg)`
 	}
 
 	const GREY_FILL_COLOR = "rgb(176, 176, 176)"
@@ -147,8 +176,6 @@ function start() {
 
 				let chips = this.nextElementSibling!
 
-				let categoryColor = resolveCategoryColor("green")
-
 				function getPointsPerOrb(): number {
 					return Math.floor(greenForms.length / 3)
 				}
@@ -174,17 +201,7 @@ function start() {
 						++greenPoints
 
 						if (greenPoints % getPointsPerOrb() === 0) {
-							for (let orb of scoreOrbs) {
-								if (orb.classList.contains("filled")) {
-									continue
-								}
-
-								orb.classList.add("filled")
-								orb.style.backgroundColor = categoryColor
-								orb.style.borderColor = categoryColor
-
-								break
-							}
+							addScoreOrb("green")
 						}
 
 						for (
@@ -193,7 +210,7 @@ function start() {
 							points -= 3, ++i
 						) {
 							greenOrbs[i].style.background = getBackground(
-								categoryColor,
+								resolveCategoryColor("green"),
 								String(360 * Math.min(points / 3, 1)),
 							)
 						}
@@ -257,9 +274,6 @@ function start() {
 
 		let chips = this.nextElementSibling!
 
-		let categoryColor = resolveCategoryColor("purple")
-		const GREY_FILL_COLOR = "rgb(176, 176, 176)"
-
 		function getPointsPerOrb(): number {
 			return Math.floor(purpleAnswers.length / 3)
 		}
@@ -313,17 +327,7 @@ function start() {
 					++purplePoints
 
 					if (purplePoints % getPointsPerOrb() === 0) {
-						for (let orb of scoreOrbs) {
-							if (orb.classList.contains("filled")) {
-								continue
-							}
-
-							orb.classList.add("filled")
-							orb.style.backgroundColor = categoryColor
-							orb.style.borderColor = categoryColor
-
-							break
-						}
+						addScoreOrb("purple")
 					}
 
 					for (
@@ -332,7 +336,7 @@ function start() {
 						points -= 3, ++i
 					) {
 						purpleOrbs[i].style.background = getBackground(
-							categoryColor,
+							resolveCategoryColor("purple"),
 							String(360 * Math.min(points / 3, 1)),
 						)
 					}
