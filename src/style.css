@@ -721,7 +721,7 @@ button.orbs {
 }
 
 .orbs .picture-button.wide {
-	aspect-ratio: 2 / 1;
+	aspect-ratio: 1.75;
 }
 
 .orbs .picture-button span {
