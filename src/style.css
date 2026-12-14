@@ -710,7 +710,7 @@ button.orbs {
 }
 
 .orbs .buttons.wide {
-	grid-template-columns: repeat(auto-fit, 178px);
+	grid-template-columns: repeat(auto-fit, 174px);
 }
 
 .orbs .picture-button {
