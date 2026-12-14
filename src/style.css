@@ -698,6 +698,33 @@ button.orbs {
 	padding-left: 0;
 }
 
+.orbs .buttons {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, 128px);
+	justify-content: center;
+	gap: 0.3em;
+}
+
+.orbs .buttons .picture-button {
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border-radius: 0.5em;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+}
+
+.orbs .buttons .picture-button span {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0.2em;
+}
+
+.orbs .buttons .image {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
 /*
  Seldom
  */
