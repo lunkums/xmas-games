@@ -704,13 +704,13 @@ button.orbs {
 
 .orbs .buttons {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, 128px);
+	grid-template-columns: repeat(auto-fit, 116px);
 	justify-content: center;
 	gap: 0.3em;
 }
 
 .orbs .buttons.wide {
-	grid-template-columns: repeat(auto-fit, 256px);
+	grid-template-columns: repeat(auto-fit, 178px);
 }
 
 .orbs .picture-button {
