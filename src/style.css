@@ -647,6 +647,10 @@ button.orbs {
 }
 
 .chip {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
 	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
 	border-radius: 0.5em;
 	padding: 0.2em;
