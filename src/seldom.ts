@@ -122,6 +122,7 @@ function start() {
 			let searchResults = fuzzy.search(guessInput.value, songTitles)
 
 			guessInput.value = ""
+			goButton.disabled = true
 			clearErrorText()
 
 			if (searchResults.length === 0) {
