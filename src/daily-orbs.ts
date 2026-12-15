@@ -284,195 +284,208 @@ function start() {
 	 * Blue puzzle
 	 */
 
-	// Replace children of a container without shifting elements on the page
-	function replaceChildrenSmoothly(container: HTMLElement, html: string) {
-		let template = document.createElement("template")
-		template.innerHTML = html
-		container.replaceChildren(template.content)
-	}
+	blueLeftSpan.addEventListener(
+		"click",
+		function (this) {
+			this.textContent = "Character"
 
-	blueLeftSpan.addEventListener("click", function (this) {
-		this.innerHTML = "Character"
-
-		for (let button of blueTopButtons) {
-			button.hidden = false
-		}
-	})
-
-	for (let button of blueTopButtons) {
-		button.addEventListener("click", function (this) {
 			for (let button of blueTopButtons) {
 				button.hidden = false
 			}
+		},
+		{ signal: abortController.signal },
+	)
 
-			replaceChildrenSmoothly(blueLeftSpan, this.outerHTML)
-			this.hidden = true
-		})
+	for (let button of blueTopButtons) {
+		button.addEventListener(
+			"click",
+			function (this) {
+				for (let button of blueTopButtons) {
+					button.hidden = false
+				}
+
+				blueLeftSpan.replaceChildren(this.cloneNode(true))
+				this.hidden = true
+			},
+			{ signal: abortController.signal },
+		)
 	}
 
-	blueRightSpan.addEventListener("click", function (this) {
-		this.innerHTML = "Episode"
+	blueRightSpan.addEventListener(
+		"click",
+		function (this) {
+			this.textContent = "Episode"
 
-		for (let button of blueBottomButtons) {
-			button.hidden = false
-		}
-	})
-
-	for (let button of blueBottomButtons) {
-		button.addEventListener("click", function (this) {
 			for (let button of blueBottomButtons) {
 				button.hidden = false
 			}
+		},
+		{ signal: abortController.signal },
+	)
 
-			replaceChildrenSmoothly(blueRightSpan, this.outerHTML)
-			this.hidden = true
-		})
+	for (let button of blueBottomButtons) {
+		button.addEventListener(
+			"click",
+			function (this) {
+				for (let button of blueBottomButtons) {
+					button.hidden = false
+				}
+
+				blueRightSpan.replaceChildren(this.cloneNode(true))
+				this.hidden = true
+			},
+			{ signal: abortController.signal },
+		)
 	}
 
 	/**
 	 * Purple puzzle
 	 */
 
-	purpleForm.addEventListener("submit", function (this, ev) {
-		ev.preventDefault()
+	purpleForm.addEventListener(
+		"submit",
+		function (this, ev) {
+			ev.preventDefault()
 
-		// Requires that each form has a label and an input child
-		//let label = this.querySelector("label")!
-		let button = this.querySelector("button")!
-		let input = this.querySelector("input")!
-		let guess = input.value.trim()
+			// Requires that each form has a label and an input child
+			//let label = this.querySelector("label")!
+			let button = this.querySelector("button")!
+			let input = this.querySelector("input")!
+			let guess = input.value.trim()
 
-		input.value = ""
-		button.disabled = true
+			input.value = ""
+			button.disabled = true
 
-		let matches = fuzzy.search(guess, Object.keys(key.COUNTRY_MAP))
+			let matches = fuzzy.search(guess, Object.keys(key.COUNTRY_MAP))
 
-		let chips = this.nextElementSibling!
+			let chips = this.nextElementSibling!
 
-		function getPointsPerOrb(): number {
-			return Math.floor(purpleAnswers.length / 3)
-		}
-
-		let chip = document.createElement("span")
-		chip.classList.add("chip")
-
-		let match = matches.at(0)
-		// A defined match means the guess is a valid country
-		if (match) {
-			let idx = key.COUNTRY_MAP[match]
-			let country = key.COUNTRIES[idx]
-
-			let displayText = `${country.emoji} ${country.name}`
-
-			for (let child of chips.children) {
-				if (child.textContent.startsWith(displayText)) {
-					// Ignore repeat guesses
-					return
-				}
+			function getPointsPerOrb(): number {
+				return Math.floor(purpleAnswers.length / 3)
 			}
 
-			chip.textContent = displayText + ` (${country.coverage}% red)`
+			let chip = document.createElement("span")
+			chip.classList.add("chip")
 
-			// If it's in the top 10, it's a winning answer
-			if (idx < 10) {
-				chip.textContent += " ✓"
-				chip.classList.add("correct")
+			let match = matches.at(0)
+			// A defined match means the guess is a valid country
+			if (match) {
+				let idx = key.COUNTRY_MAP[match]
+				let country = key.COUNTRIES[idx]
 
-				let answerLine = purpleAnswers[idx]
+				let displayText = `${country.emoji} ${country.name}`
 
-				answerLine.classList.remove("underlined")
-				answerLine.textContent = country.name
-
-				let unansweredLines = document.querySelectorAll(
-					".purple .answer.underlined",
-				)
-
-				// All questions answered correctly
-				if (unansweredLines.length === 0) {
-					input.hidden = true
-					this.querySelector(".submit-button")!.classList.add("hidden")
-					greyOutHearts(purpleHearts, true)
-				}
-
-				input.placeholder = `${unansweredLines.length} countries remaining...`
-
-				// The player can't win more orbs after losing all lives
-				// Also, check if the answer has already been guessed
-				if (purpleLives > 0) {
-					++purplePoints
-
-					if (purplePoints % getPointsPerOrb() === 0) {
-						addScoreOrb("purple")
-					}
-
-					for (
-						let points = purplePoints, i = 0;
-						points > 0 && i < 3;
-						points -= 3, ++i
-					) {
-						purpleOrbs[i].style.background = getBackground(
-							resolveCategoryColor("purple"),
-							String(360 * Math.min(points / 3, 1)),
-						)
+				for (let child of chips.children) {
+					if (child.textContent.startsWith(displayText)) {
+						// Ignore repeat guesses
+						return
 					}
 				}
+
+				chip.textContent = displayText + ` (${country.coverage}% red)`
+
+				// If it's in the top 10, it's a winning answer
+				if (idx < 10) {
+					chip.textContent += " ✓"
+					chip.classList.add("correct")
+
+					let answerLine = purpleAnswers[idx]
+
+					answerLine.classList.remove("underlined")
+					answerLine.textContent = country.name
+
+					let unansweredLines = document.querySelectorAll(
+						".purple .answer.underlined",
+					)
+
+					// All questions answered correctly
+					if (unansweredLines.length === 0) {
+						input.hidden = true
+						this.querySelector(".submit-button")!.classList.add("hidden")
+						greyOutHearts(purpleHearts, true)
+					}
+
+					input.placeholder = `${unansweredLines.length} countries remaining...`
+
+					// The player can't win more orbs after losing all lives
+					// Also, check if the answer has already been guessed
+					if (purpleLives > 0) {
+						++purplePoints
+
+						if (purplePoints % getPointsPerOrb() === 0) {
+							addScoreOrb("purple")
+						}
+
+						for (
+							let points = purplePoints, i = 0;
+							points > 0 && i < 3;
+							points -= 3, ++i
+						) {
+							purpleOrbs[i].style.background = getBackground(
+								resolveCategoryColor("purple"),
+								String(360 * Math.min(points / 3, 1)),
+							)
+						}
+					}
+				}
+				// If it's in the top 20, it's a neutral answer
+				else if (country.coverage > 66) {
+					// noop
+					chip.textContent += " ~"
+				}
+				// Otherwise it's a losing answer
+				else {
+					chip.textContent += " 𐄂"
+					chip.classList.add("incorrect")
+				}
 			}
-			// If it's in the top 20, it's a neutral answer
-			else if (country.coverage > 66) {
-				// noop
-				chip.textContent += " ~"
-			}
-			// Otherwise it's a losing answer
+			// An undefined match means the guess isn't a valid country
 			else {
-				chip.textContent += " 𐄂"
-				chip.classList.add("incorrect")
-			}
-		}
-		// An undefined match means the guess isn't a valid country
-		else {
-			for (let child of chips.children) {
-				if (child.textContent.toLowerCase().endsWith(guess.toLowerCase())) {
-					// Ignore repeat guesses
-					return
-				}
-			}
-
-			chip.classList.add("incorrect")
-			chip.textContent = `${guess} 𐄂`
-		}
-
-		if (chip.classList.contains("incorrect")) {
-			// The player can't lose all lives after collection all orbs
-			if (purplePoints < getPointsPerOrb() * 3) {
-				purpleLives = Math.max(0, purpleLives - 1)
-			}
-
-			// still kickin'!
-			if (purpleLives > 0 && purplePoints < getPointsPerOrb() * 3) {
-				purpleHearts[purpleLives].style.fill = "none"
-			}
-			// game over
-			else if (purpleLives < 1) {
-				greyOutHearts(purpleHearts)
-
-				let points = purplePoints
-				for (let orb of purpleOrbs) {
-					if (points < getPointsPerOrb()) {
-						// hack to get the degrees
-						let angle = orb.style.background
-							.split(" ")
-							.slice(-1)[0]
-							.split("deg")[0]
-						orb.style.background = getBackground(GREY_FILL_COLOR, angle)
-						orb.style.borderColor = GREY_FILL_COLOR
+				for (let child of chips.children) {
+					if (child.textContent.toLowerCase().endsWith(guess.toLowerCase())) {
+						// Ignore repeat guesses
+						return
 					}
-					points -= 3
+				}
+
+				chip.classList.add("incorrect")
+				chip.textContent = `${guess} 𐄂`
+			}
+
+			if (chip.classList.contains("incorrect")) {
+				// The player can't lose all lives after collection all orbs
+				if (purplePoints < getPointsPerOrb() * 3) {
+					purpleLives = Math.max(0, purpleLives - 1)
+				}
+
+				// still kickin'!
+				if (purpleLives > 0 && purplePoints < getPointsPerOrb() * 3) {
+					purpleHearts[purpleLives].style.fill = "none"
+				}
+				// game over
+				else if (purpleLives < 1) {
+					greyOutHearts(purpleHearts)
+
+					let points = purplePoints
+					for (let orb of purpleOrbs) {
+						if (points < getPointsPerOrb()) {
+							// hack to get the degrees
+							let angle = orb.style.background
+								.split(" ")
+								.slice(-1)[0]
+								.split("deg")[0]
+							orb.style.background = getBackground(GREY_FILL_COLOR, angle)
+							orb.style.borderColor = GREY_FILL_COLOR
+						}
+						points -= 3
+					}
 				}
 			}
-		}
 
-		chips.prepend(chip)
-	})
+			chips.prepend(chip)
+		},
+		{ signal: abortController.signal },
+	)
 
 	// For testing, automatically toggles a specific puzzle
 	document.querySelector<HTMLElement>("#TESTING")!.click()
