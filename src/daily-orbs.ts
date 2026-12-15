@@ -145,9 +145,18 @@ function start() {
 
 	const GREY_FILL_COLOR = "rgb(176, 176, 176)"
 
-	function greyOutHearts(hearts: Iterable<HTMLElement>) {
+	/**
+	 * @param preserveFill set to `true` if you want filled hearts to stay filled,
+	 * otherwise they will all be set to empty
+	 */
+	function greyOutHearts(hearts: Iterable<HTMLElement>, preserveFill = false) {
 		for (let heart of hearts) {
-			heart.style.fill = heart.style.fill === "none" ? "none" : GREY_FILL_COLOR
+			if (preserveFill) {
+				heart.style.fill =
+					heart.style.fill === "none" ? "none" : GREY_FILL_COLOR
+			} else {
+				heart.style.fill = "none"
+			}
 			heart.style.stroke = GREY_FILL_COLOR
 		}
 	}
@@ -193,7 +202,7 @@ function start() {
 					if (
 						document.querySelectorAll(".green input:not([hidden])").length === 0
 					) {
-						greyOutHearts(greenHearts)
+						greyOutHearts(greenHearts, true)
 					}
 
 					// The player can't win more orbs after losing all lives
@@ -316,7 +325,7 @@ function start() {
 				if (unansweredLines.length === 0) {
 					input.hidden = true
 					this.querySelector(".submit-button")!.classList.add("hidden")
-					greyOutHearts(purpleHearts)
+					greyOutHearts(purpleHearts, true)
 				}
 
 				input.placeholder = `${unansweredLines.length} countries remaining...`
