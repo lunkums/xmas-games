@@ -30,6 +30,23 @@ let greenOrbs = document.querySelectorAll<HTMLElement>(".green .puzzle-orb")
 let greenPoints = 0
 
 /**
+ * Blue puzzle
+ */
+
+let puzzle3 = document.querySelector<HTMLDivElement>("#puzzle-3")!
+let blueTopButtons =
+	puzzle3.querySelectorAll<HTMLButtonElement>(".top .match-button")
+let blueBottomButtons = puzzle3.querySelectorAll<HTMLButtonElement>(
+	".bottom .match-button",
+)
+let blueLeftSpan = puzzle3.querySelector<HTMLSpanElement>("#puzzle-3-left")!
+let blueRightSpan = puzzle3.querySelector<HTMLSpanElement>("#puzzle-3-right")!
+let blueHearts = puzzle3.querySelectorAll<HTMLElement>(".heart-icon path")
+let blueLives = blueHearts.length
+let blueOrbs = puzzle3.querySelectorAll<HTMLElement>(".puzzle-orb")
+let bluePoints = 0
+
+/**
  * Purple puzzle
  */
 
@@ -261,6 +278,48 @@ function start() {
 			},
 			{ signal: abortController.signal },
 		)
+	}
+
+	/**
+	 * Blue puzzle
+	 */
+
+	blueLeftSpan.addEventListener("click", function (this) {
+		this.innerHTML = "Character"
+
+		for (let button of blueTopButtons) {
+			button.hidden = false
+		}
+	})
+
+	for (let button of blueTopButtons) {
+		button.addEventListener("click", function (this) {
+			for (let button of blueTopButtons) {
+				button.hidden = false
+			}
+
+			blueLeftSpan.innerHTML = this.outerHTML
+			this.hidden = true
+		})
+	}
+
+	blueRightSpan.addEventListener("click", function (this) {
+		this.innerHTML = "Episode"
+
+		for (let button of blueBottomButtons) {
+			button.hidden = false
+		}
+	})
+
+	for (let button of blueBottomButtons) {
+		button.addEventListener("click", function (this) {
+			for (let button of blueBottomButtons) {
+				button.hidden = false
+			}
+
+			blueRightSpan.innerHTML = this.outerHTML
+			this.hidden = true
+		})
 	}
 
 	/**

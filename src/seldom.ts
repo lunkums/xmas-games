@@ -147,7 +147,9 @@ function start() {
 			let matchingSongIdx = songIndexes[searchResult]
 			let fullSongTitle = sortedSongs[matchingSongIdx].title
 
-			let leftSpans = document.querySelectorAll(".left")
+			let leftSpans = document.querySelectorAll(".seldom .left")
+
+			console.log(leftSpans)
 
 			for (let leftSpan of leftSpans) {
 				if (
