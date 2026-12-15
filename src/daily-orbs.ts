@@ -284,6 +284,13 @@ function start() {
 	 * Blue puzzle
 	 */
 
+	// Replace children of a container without shifting elements on the page
+	function replaceChildrenSmoothly(container: HTMLElement, html: string) {
+		let template = document.createElement("template")
+		template.innerHTML = html
+		container.replaceChildren(template.content)
+	}
+
 	blueLeftSpan.addEventListener("click", function (this) {
 		this.innerHTML = "Character"
 
@@ -298,7 +305,7 @@ function start() {
 				button.hidden = false
 			}
 
-			blueLeftSpan.innerHTML = this.outerHTML
+			replaceChildrenSmoothly(blueLeftSpan, this.outerHTML)
 			this.hidden = true
 		})
 	}
@@ -317,7 +324,7 @@ function start() {
 				button.hidden = false
 			}
 
-			blueRightSpan.innerHTML = this.outerHTML
+			replaceChildrenSmoothly(blueRightSpan, this.outerHTML)
 			this.hidden = true
 		})
 	}
