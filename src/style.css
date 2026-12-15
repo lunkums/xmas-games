@@ -758,6 +758,11 @@ button.orbs {
 	visibility: hidden;
 }
 
+.orbs .match-button[disabled] {
+	visibility: hidden;
+	display: none;
+}
+
 #puzzle-3-left button {
 	height: 128px;
 }

@@ -882,4 +882,24 @@ const COUNTRIES: { name: string; emoji: string; coverage: number }[] = [
 	{ name: "Uruguay", emoji: "🇺🇾", coverage: 0.0 },
 ]
 
-export { CATEGORIES, COUNTRIES, COUNTRY_MAP, NAME_GAME, SONGS }
+const FIRST_IMPRESSIONS: Record<string, string> = {
+	"Banan_Guard.webp": "Titlecard_S1E7_ricardiotheheartguy.webp",
+	"BMO.webp": "Titlecard_S1E8_businesstime.webp",
+	"Cosmic_Owl.webp": "Titlecard_S1E3_prisonersoflove.webp",
+	"DrIce.webp": "Titlecard_S1E19_theduke.webp",
+	"Gunter.webp": "Titlecard_S1E15_whatislife.webp",
+	"Hot_Dog_Princess.webp": "Titlecard_S1E2_troubleinlumpyspace.webp",
+	"Lady_Rainicorn.webp": "Titlecard_S1E1_slumberpartypanic.webp",
+	"Magic_Man.webp": "Titlecard_S1E20_freakcity.webp",
+	"Margaret.webp": "Titlecard_S1E10_memoriesofboomboommountain.webp",
+	"Shelby.webp": "Titlecard_S1E9_mytwofavoritepeople.webp",
+}
+
+export {
+	CATEGORIES,
+	COUNTRIES,
+	COUNTRY_MAP,
+	FIRST_IMPRESSIONS,
+	NAME_GAME,
+	SONGS,
+}

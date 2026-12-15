@@ -38,3 +38,13 @@ test.describe("key.COUNTRY_MAP", () => {
 		}
 	})
 })
+
+test.describe("key.FIRST_IMPRESSIONS", () => {
+	test.it("should only reference images found on the web page", () => {
+		let file = fs.readFileSync("index.html").toString()
+		for (let [k, value] of Object.entries(key.FIRST_IMPRESSIONS)) {
+			assert.ok(file.includes(k))
+			assert.ok(file.includes(value))
+		}
+	})
+})
