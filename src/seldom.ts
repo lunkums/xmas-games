@@ -111,6 +111,15 @@ function start() {
 		{ signal: abortController.signal },
 	)
 
+	guessInput.addEventListener(
+		"submit",
+		(ev) => {
+			ev.preventDefault()
+			goButton.click()
+		},
+		{ signal: abortController.signal },
+	)
+
 	goButton.addEventListener(
 		"click",
 		() => {
