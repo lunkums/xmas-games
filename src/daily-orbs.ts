@@ -320,21 +320,16 @@ function start() {
 
 	function checkWin() {
 		// Check for match
-		let characterImage = blueLeftSpan.querySelector("img")
-		let episodeImage = blueRightSpan.querySelector("img")
-		if (characterImage !== null && episodeImage !== null) {
-			function getFileName(path: string): string {
-				return path.split("/").reverse()[0]
-			}
-
+		let character = blueLeftSpan.querySelector("img")?.getAttribute("data-key")
+		let episode = blueRightSpan.querySelector("img")?.getAttribute("data-value")
+		if (character && episode) {
 			function getPointsPerOrb(): number {
 				return Math.floor(blueTopButtons.length / 3)
 			}
 
-			let character = getFileName(characterImage.src)
 			let answer = key.FIRST_IMPRESSIONS[character]
+			let guess = episode
 
-			let guess = getFileName(episodeImage.src)
 			if (guess == answer) {
 				// chip.classList.add("correct")
 				// chip.textContent = puzzle.answer + " " + CHECK_MARK
@@ -350,7 +345,8 @@ function start() {
 
 				// Can't lose hearts after all questions have been answered
 				if (
-					puzzle3.querySelectorAll(".match-button:not([disabled])").length === 0
+					puzzle3.querySelectorAll(".top .match-button:not([disabled])")
+						.length === 0
 				) {
 					greyOutHearts(blueHearts, true)
 				}
