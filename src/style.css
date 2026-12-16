@@ -811,6 +811,10 @@ button.orbs {
 	display: none;
 }
 
+.orbs .splitter {
+	font-size: 1em;
+}
+
 /*
  Seldom
  */
