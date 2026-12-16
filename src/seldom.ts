@@ -159,8 +159,6 @@ function start() {
 
 			let leftSpans = document.querySelectorAll(".seldom .left")
 
-			console.log(leftSpans)
-
 			for (let leftSpan of leftSpans) {
 				if (
 					fullSongTitle ===
@@ -170,6 +168,10 @@ function start() {
 					return
 				}
 			}
+
+			// The player made a correct guess
+
+			guessInput.blur()
 
 			let guessRow = guessRows[guessesMade]
 			guessRow.classList.remove("inactive-guess")

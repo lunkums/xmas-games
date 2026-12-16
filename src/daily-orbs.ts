@@ -37,7 +37,6 @@ let blueHearts = document.querySelectorAll<HTMLElement>(
 	".blue .heart-icon path",
 )
 let blueLives = blueHearts.length
-console.log(blueLives)
 let blueOrbs = document.querySelectorAll<HTMLElement>(".blue .puzzle-orb")
 let bluePoints = 0
 
