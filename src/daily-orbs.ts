@@ -1,6 +1,9 @@
 import * as fuzzy from "./fuzzy"
 import * as key from "./key"
 
+// Example puzzle where you match two pictures:
+// https://dailyorbs.com/climate-twins
+
 let abortController = new AbortController()
 
 let puzzleHeaders = document.querySelectorAll<HTMLButtonElement>(
@@ -46,8 +49,11 @@ let blueTopButtons =
 let blueBottomButtons = puzzle3.querySelectorAll<HTMLButtonElement>(
 	".bottom .match-button",
 )
+let blueMiddle = puzzle3.querySelector<HTMLDivElement>(".middle")!
 let blueLeftSpan = puzzle3.querySelector<HTMLSpanElement>("#puzzle-3-left")!
 let blueRightSpan = puzzle3.querySelector<HTMLSpanElement>("#puzzle-3-right")!
+let blueChipTemplate = puzzle3.querySelector<HTMLTemplateElement>("template")!
+let blueChips = puzzle3.querySelector<HTMLDivElement>(".chips")!
 
 /**
  * Purple puzzle
@@ -318,83 +324,107 @@ function start() {
 	}
 
 	function checkWin() {
-		// Check for match
-		let character = blueLeftSpan.querySelector("img")?.getAttribute("data-key")
-		let episode = blueRightSpan.querySelector("img")?.getAttribute("data-value")
-		if (character && episode) {
-			function getPointsPerOrb(): number {
-				return Math.floor(blueTopButtons.length / 3)
-			}
+		let characterImg = blueLeftSpan.querySelector("img")
+		let episodeImg = blueRightSpan.querySelector("img")
 
-			let answer = key.FIRST_IMPRESSIONS[character]
-			let guess = episode
-
-			if (guess == answer) {
-				// chip.classList.add("correct")
-				// chip.textContent = puzzle.answer + " " + CHECK_MARK
-
-				let selectedTopButton = puzzle3.querySelector<HTMLButtonElement>(
-					".top .match-button[hidden]",
-				)!
-				selectedTopButton.disabled = true
-				let selectedBottomButton = puzzle3.querySelector<HTMLButtonElement>(
-					".bottom .match-button[hidden]",
-				)!
-				selectedBottomButton.disabled = true
-
-				// Can't lose hearts after all questions have been answered
-				if (
-					puzzle3.querySelectorAll(".top .match-button:not([disabled])")
-						.length === 0
-				) {
-					greyOutHearts(blueHearts, true)
-				}
-
-				// The player can't win more orbs after losing all lives
-				if (blueLives > 0) {
-					++bluePoints
-
-					if (bluePoints % getPointsPerOrb() === 0) {
-						addScoreOrb("blue")
-					}
-
-					for (
-						let points = bluePoints, i = 0;
-						points > 0 && i < 3;
-						points -= 3, ++i
-					) {
-						blueOrbs[i].style.background = getBackground(
-							resolveCategoryColor("blue"),
-							String(360 * Math.min(points / 3, 1)),
-						)
-					}
-				}
-			} else {
-				// chip.classList.add("incorrect")
-				// chip.textContent = guess + " " + CROSS_MARK
-
-				// The player can't lose all lives after collection all orbs
-				if (bluePoints < getPointsPerOrb() * 3) {
-					blueLives = Math.max(0, blueLives - 1)
-				}
-
-				// still kickin'!
-				if (blueLives > 0 && bluePoints < getPointsPerOrb() * 3) {
-					blueHearts[blueLives].style.fill = "none"
-				}
-				// game over
-				else if (blueLives < 1) {
-					greyOutHearts(blueHearts)
-					greyOutPartialOrbs(bluePoints, getPointsPerOrb(), blueOrbs)
-				}
-			}
-
-			showAll(blueTopButtons)
-			showAll(blueBottomButtons)
-
-			blueLeftSpan.textContent = "Character"
-			blueRightSpan.textContent = "Episode"
+		// Requires a selected character and episode
+		if (characterImg === null || episodeImg === null) {
+			return
 		}
+
+		// These images should have the right attributes
+		let character = characterImg.getAttribute("data-key")!
+		let episode = episodeImg.getAttribute("data-value")!
+
+		function getPointsPerOrb(): number {
+			return Math.floor(blueTopButtons.length / 3)
+		}
+
+		let chip = blueChipTemplate.content.cloneNode(true) as HTMLDivElement
+		let pictureSelect = chip.querySelector(".picture-select")! as HTMLElement
+		let result = chip.querySelector(".result")! as HTMLSpanElement
+		let leftImg = chip.querySelector(".left img")! as HTMLImageElement
+		let rightImg = chip.querySelector(".right img")! as HTMLImageElement
+		let subText = chip.querySelector(".sub-text")! as HTMLParagraphElement
+
+		leftImg.src = characterImg.src
+		rightImg.src = episodeImg.src
+
+		let answer = key.FIRST_IMPRESSIONS[character]
+		let guess = episode
+
+		// TODO: Add subtext for correct answers
+		subText.textContent = ""
+		subText.classList = ""
+
+		if (guess == answer) {
+			result.textContent = CHECK_MARK
+			pictureSelect.classList.add("color-green")
+
+			let selectedTopButton = puzzle3.querySelector<HTMLButtonElement>(
+				".top .match-button[hidden]",
+			)!
+			selectedTopButton.disabled = true
+			let selectedBottomButton = puzzle3.querySelector<HTMLButtonElement>(
+				".bottom .match-button[hidden]",
+			)!
+			selectedBottomButton.disabled = true
+
+			// Can't lose hearts after all questions have been answered
+			if (
+				puzzle3.querySelectorAll(".top .match-button:not([disabled])")
+					.length === 0
+			) {
+				blueMiddle.hidden = true
+				greyOutHearts(blueHearts, true)
+			}
+
+			// The player can't win more orbs after losing all lives
+			if (blueLives > 0) {
+				++bluePoints
+
+				if (bluePoints % getPointsPerOrb() === 0) {
+					addScoreOrb("blue")
+				}
+
+				for (
+					let points = bluePoints, i = 0;
+					points > 0 && i < 3;
+					points -= 3, ++i
+				) {
+					blueOrbs[i].style.background = getBackground(
+						resolveCategoryColor("blue"),
+						String(360 * Math.min(points / 3, 1)),
+					)
+				}
+			}
+		} else {
+			result.textContent = CROSS_MARK
+			pictureSelect.classList.add("color-red")
+
+			// The player can't lose all lives after collection all orbs
+			if (bluePoints < getPointsPerOrb() * 3) {
+				blueLives = Math.max(0, blueLives - 1)
+			}
+
+			// still kickin'!
+			if (blueLives > 0 && bluePoints < getPointsPerOrb() * 3) {
+				blueHearts[blueLives].style.fill = "none"
+			}
+			// game over
+			else if (blueLives < 1) {
+				greyOutHearts(blueHearts)
+				greyOutPartialOrbs(bluePoints, getPointsPerOrb(), blueOrbs)
+			}
+		}
+
+		showAll(blueTopButtons)
+		showAll(blueBottomButtons)
+
+		blueLeftSpan.textContent = "Character"
+		blueRightSpan.textContent = "Episode"
+
+		blueChips.prepend(chip)
 	}
 
 	blueLeftSpan.addEventListener(

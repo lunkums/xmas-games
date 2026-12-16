@@ -638,7 +638,7 @@ button.orbs {
 		inset;
 }
 
-.orbs.chips {
+.orbs .chips {
 	margin-top: 0.2em;
 	display: flex;
 	flex-direction: row;
@@ -771,6 +771,45 @@ button.orbs {
 	max-height: 128px;
 }
 
+.orbs .border {
+	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border-radius: 0.5em;
+}
+
+#puzzle-3 .color-green {
+	color: green;
+}
+
+#puzzle-3 .color-red {
+	color: red;
+}
+
+#puzzle-3 .chips {
+	display: flex;
+	flex-direction: column;
+	align-self: center;
+	width: 80%;
+}
+
+#puzzle-3 .chips .image {
+	max-height: 128px;
+}
+
+.orbs .result {
+	font-size: 2em;
+	width: 1em;
+	text-align: center;
+}
+
+.orbs .sub-text {
+	color: color(srgb 0.0588235 0.0784314 0.0980392 / 0.5);
+	padding: 0.8em;
+}
+
+.orbs .middle[hidden] {
+	display: none;
+}
+
 /*
  Seldom
  */
@@ -868,7 +907,7 @@ button.orbs {
 	font-size: 0.9em;
 }
 
-.right {
+.sledom .right {
 	font-size: 0.8em;
 	display: flex;
 	align-items: center;

@@ -176,11 +176,8 @@
 							<hr />
 							<div class="display-flex space-between double-gap">
 								<div>
-									<h2 class="orbs">Broad Strokes</h2>
-									<p>
-										Match each art term to a picture demonstrating the
-										technique.
-									</p>
+									<h2 class="orbs">Cell Division</h2>
+									<p>Match each cell type to a picture of one.</p>
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
@@ -558,6 +555,21 @@
 						</div>
 					</div>
 					<div id="puzzle-3" class="orbs puzzle blue disabled">
+						<template id="puzzle-3-chip">
+							<div class="border">
+								<div class="picture-select">
+									<span class="left center-text fill">
+										<img class="orbs image" src="/src/images/missing.png" />
+									</span>
+									<span class="splitter center-text">⟷</span>
+									<span class="right center-text fill">
+										<img class="orbs image" src="/src/images/missing.png" />
+									</span>
+									<span class="result"></span>
+								</div>
+								<p class="sub-text">Wrong guess...</p>
+							</div>
+						</template>
 						<div class="orbs top buttons">
 							<button class="orbs match-button">
 								<span>
@@ -650,7 +662,7 @@
 								</span>
 							</button>
 						</div>
-						<div class="picture-select">
+						<div class="middle picture-select">
 							<span id="puzzle-3-left" class="center-text fill">Character</span>
 							<span class="center-text">⟷</span>
 							<span id="puzzle-3-right" class="center-text fill">Episode</span>
@@ -747,6 +759,7 @@
 								</span>
 							</button>
 						</div>
+						<div class="chips"></div>
 					</div>
 					<div id="puzzle-4" class="orbs puzzle purple disabled">
 						<p class="orbs subtle">
