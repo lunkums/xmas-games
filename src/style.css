@@ -788,7 +788,8 @@ button.orbs {
 	display: flex;
 	flex-direction: column;
 	align-self: center;
-	width: 80%;
+	width: 100%;
+	max-width: 576px;
 }
 
 #puzzle-3 .chips .image {
