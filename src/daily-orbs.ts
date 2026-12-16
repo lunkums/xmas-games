@@ -221,8 +221,8 @@ function start() {
 	}
 
 	const CHECK_MARK = "✓"
-	const CROSS_MARK = "𐄂"
-	const NEUTR_MARK = "~"
+	const CROSS_MARK = "✗"
+	const NEUTR_MARK = "○"
 
 	/**
 	 * Green puzzle
