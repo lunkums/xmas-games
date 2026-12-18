@@ -138,6 +138,16 @@ main {
 	max-width: 1024px;
 }
 
+dialog::backdrop {
+	background: transparent;
+	backdrop-filter: none;
+}
+
+dialog:focus,
+dialog:focus-visible {
+	outline: none;
+}
+
 /*
  Wordle
  */
@@ -258,18 +268,6 @@ main {
 	position: fixed;
 	inset: 0 auto auto 50%;
 	transform: translate(-50%, -50%);
-}
-
-.wordle dialog::backdrop {
-	background: transparent;
-	backdrop-filter: none;
-}
-
-.wordle {
-	dialog:focus,
-	dialog:focus-visible {
-		outline: none;
-	}
 }
 
 /*
