@@ -1,6 +1,7 @@
 import words from "./words.json"
 
-const THE_WORD = "happy"
+let theWord = "happy"
+
 const WORD_SET = new Set(words)
 
 let guessRows = document.getElementsByClassName("guess-row")
@@ -12,8 +13,7 @@ let dialogs: HTMLDialogElement[] = []
 let guessesMade = 0
 let abortController = new AbortController()
 let winMessage = ""
-
-let gameOverTimeout = 0
+let isRound2 = false
 
 function start() {
 	abortController = new AbortController()
@@ -75,6 +75,72 @@ function start() {
 		setGuessRowLetter(guessRow.children[i], "")
 	}
 
+	function displayPopup(message: string, onPopupClose = function () {}) {
+		let clone = dialogTemplate.content.cloneNode(true) as HTMLElement
+
+		type Popup = HTMLDialogElement & {
+			onPopupClose: () => void
+			timeoutId: number
+		}
+		let dialog = clone.querySelector("dialog")! as Popup
+
+		function closeOldestDialog() {
+			let dialog = dialogs.pop()!
+			dialog.close()
+		}
+
+		dialog.timeoutId = window.setTimeout(closeOldestDialog, 3000)
+		dialog.textContent = message
+		dialog.onPopupClose = onPopupClose
+
+		dialog.addEventListener("close", function (this: Popup) {
+			window.clearTimeout(this.timeoutId)
+			this.remove()
+
+			// Reposition remaining dialogs
+			for (let i = 0; i < dialogs.length; ++i) {
+				dialogs[i].style.top = `${4.5 + i * 3}em`
+			}
+
+			this.onPopupClose()
+		})
+		dialog.addEventListener("click", function (this) {
+			let index = dialogs.indexOf(this)
+
+			if (index >= 0) {
+				dialogs.splice(index, 1)
+			}
+
+			this.close()
+		})
+
+		wordleDiv.append(dialog)
+
+		if (dialogs.length === 3) {
+			closeOldestDialog()
+		}
+		dialogs.unshift(dialog)
+		dialog.style.top = `${4.5 + (dialogs.length - 1) * 3}em`
+
+		dialog.show()
+	}
+
+	function startRound2() {
+		for (let letter of wordleDiv.querySelectorAll(".guess-letter")) {
+			letter.classList.remove("absent", "present", "correct", "filled")
+			letter.textContent = ""
+		}
+
+		for (let button of wordleDiv.querySelectorAll(".keyboard-button")) {
+			button.classList.remove("absent", "present", "correct")
+		}
+
+		guessesMade = 0
+		theWord = "twain"
+
+		isRound2 = true
+	}
+
 	function handleEnterPressed() {
 		if (isGameOver()) {
 			console.warn("Can't make any more guesses")
@@ -95,59 +161,17 @@ function start() {
 		guessLower = guessLower.substring(0, 5)
 
 		if (guessLower.length < 5) {
-			//window.alert("Not enough letters")
-			let clone = dialogTemplate.content.cloneNode(true) as HTMLElement
-			let dialog = clone.querySelector("dialog")!
-
-			function closeOldestDialog() {
-				let dialog = dialogs.shift()!
-				dialog.close()
-			}
-
-			dialog.dataset.timeoutId = window
-				.setTimeout(closeOldestDialog, 3000)
-				.toString()
-			dialog.textContent = "Not enough letters" + dialog.dataset.timeoutId
-
-			dialog.addEventListener("close", function (this) {
-				window.clearTimeout(Number(this.dataset.timeoutId))
-				this.remove()
-
-				// Reposition remaining dialogs
-				for (let i = 0; i < dialogs.length; ++i) {
-					dialogs[i].style.top = `${4.5 + i * 3}em`
-				}
-			})
-			dialog.addEventListener("click", function (this) {
-				let index = dialogs.indexOf(this)
-
-				if (index >= 0) {
-					dialogs.splice(index, 1)
-				}
-
-				this.close()
-			})
-
-			wordleDiv.append(dialog)
-
-			if (dialogs.length === 3) {
-				closeOldestDialog()
-			}
-			dialogs.push(dialog)
-			dialog.style.top = `${4.5 + (dialogs.length - 1) * 3}em`
-
-			dialog.show()
-
+			displayPopup("Not enough letters")
 			return
 		}
 
 		if (!WORD_SET.has(guessLower)) {
-			window.alert("Not in word list")
+			displayPopup("Not in word list")
 			return
 		}
 
 		let i = 0
-		let letters = THE_WORD
+		let letters = theWord
 
 		for (let child of guessRow.children) {
 			// Set the letter
@@ -155,7 +179,7 @@ function start() {
 
 			// Set the clue for the letter
 			let className = "absent"
-			if (THE_WORD[i] === letter) {
+			if (theWord[i] === letter) {
 				className = "correct"
 				letters = letters.replace(letter, "")
 			} else if (letters.includes(letter)) {
@@ -195,7 +219,7 @@ function start() {
 		guessesMade += 1
 
 		// Check for and announce a correct guess
-		if (guessLower === THE_WORD) {
+		if (guessLower === theWord) {
 			const WIN_MESSAGES = [
 				"Genius",
 				"Magnificent",
@@ -208,18 +232,21 @@ function start() {
 				Math.min(Math.max(1, guessesMade), WIN_MESSAGES.length) - 1
 
 			winMessage = WIN_MESSAGES[messageIdx]
-
-			gameOverTimeout = window.setTimeout(() => {
-				window.alert(winMessage)
-			}, 100)
-
 			guessesMade = guessRows.length
+
+			displayPopup(winMessage, function () {
+				if (!isRound2) {
+					displayPopup("Ready for round 2?", startRound2)
+				}
+			})
 		}
 		// Reveal the word if the player runs out of guesses
 		else if (isGameOver()) {
-			gameOverTimeout = window.setTimeout(() => {
-				window.alert(THE_WORD.toUpperCase())
-			}, 100)
+			displayPopup(theWord.toUpperCase(), function () {
+				if (!isRound2) {
+					displayPopup("Ready for round 2?", startRound2)
+				}
+			})
 		}
 	}
 
@@ -333,7 +360,6 @@ function start() {
 
 function pause() {
 	abortController.abort()
-	window.clearTimeout(gameOverTimeout)
 }
 
 export { pause, start }
