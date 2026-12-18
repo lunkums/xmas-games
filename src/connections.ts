@@ -223,6 +223,8 @@ function start() {
 
 				if (categoriesGuessed === 4) {
 					displayPopup("You win!")
+				} else {
+					popup.close()
 				}
 
 				return
