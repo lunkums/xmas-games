@@ -265,6 +265,13 @@ main {
 	backdrop-filter: none;
 }
 
+.wordle {
+	dialog:focus,
+	dialog:focus-visible {
+		outline: none;
+	}
+}
+
 /*
  Connections
  */
