@@ -247,6 +247,24 @@ main {
 	border-color: #6aaa64;
 }
 
+.wordle dialog {
+	font-family: "Libre Franklin", sans-serif;
+	color: white;
+	background-color: black;
+	border: none;
+	border-radius: 0.3em;
+	padding: 0.5em;
+	font-weight: bold;
+	position: fixed;
+	inset: 0 auto auto 50%;
+	transform: translate(-50%, -50%);
+}
+
+.wordle dialog::backdrop {
+	background: transparent;
+	backdrop-filter: none;
+}
+
 /*
  Connections
  */

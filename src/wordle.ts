@@ -5,6 +5,10 @@ const WORD_SET = new Set(words)
 
 let guessRows = document.getElementsByClassName("guess-row")
 let keyboardButtons = document.getElementsByClassName("keyboard-button")
+let wordleDiv = document.querySelector<HTMLDivElement>("#wordle")!
+let dialogTemplate =
+	wordleDiv.querySelector<HTMLTemplateElement>("#dialog-prefab")!
+let dialogs: HTMLDialogElement[] = []
 let guessesMade = 0
 let abortController = new AbortController()
 let winMessage = ""
@@ -91,7 +95,49 @@ function start() {
 		guessLower = guessLower.substring(0, 5)
 
 		if (guessLower.length < 5) {
-			window.alert("Not enough letters")
+			//window.alert("Not enough letters")
+			let clone = dialogTemplate.content.cloneNode(true) as HTMLElement
+			let dialog = clone.querySelector("dialog")!
+
+			function closeOldestDialog() {
+				let dialog = dialogs.shift()!
+				dialog.close()
+			}
+
+			dialog.dataset.timeoutId = window
+				.setTimeout(closeOldestDialog, 3000)
+				.toString()
+			dialog.textContent = "Not enough letters" + dialog.dataset.timeoutId
+
+			dialog.addEventListener("close", function (this) {
+				window.clearTimeout(Number(this.dataset.timeoutId))
+				this.remove()
+
+				// Reposition remaining dialogs
+				for (let i = 0; i < dialogs.length; ++i) {
+					dialogs[i].style.top = `${4.5 + i * 3}em`
+				}
+			})
+			dialog.addEventListener("click", function (this) {
+				let index = dialogs.indexOf(this)
+
+				if (index >= 0) {
+					dialogs.splice(index, 1)
+				}
+
+				this.close()
+			})
+
+			wordleDiv.append(dialog)
+
+			if (dialogs.length === 3) {
+				closeOldestDialog()
+			}
+			dialogs.push(dialog)
+			dialog.style.top = `${4.5 + (dialogs.length - 1) * 3}em`
+
+			dialog.show()
+
 			return
 		}
 
