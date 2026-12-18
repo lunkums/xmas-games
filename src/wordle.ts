@@ -76,53 +76,52 @@ function start() {
 	}
 
 	function displayPopup(message: string, onPopupClose = function () {}) {
-		let clone = dialogTemplate.content.cloneNode(true) as HTMLElement
+		let clone = dialogTemplate.content.cloneNode(true) as DocumentFragment
 
 		type Popup = HTMLDialogElement & {
 			onPopupClose: () => void
 			timeoutId: number
 		}
+
 		let dialog = clone.querySelector("dialog")! as Popup
 
-		function closeOldestDialog() {
-			let dialog = dialogs.pop()!
-			dialog.close()
+		function repositionDialogs() {
+			for (let i = 0; i < dialogs.length; ++i) {
+				dialogs[i].style.top = `${4.5 + i * 3}em`
+			}
 		}
 
-		dialog.timeoutId = window.setTimeout(closeOldestDialog, 3000)
 		dialog.textContent = message
 		dialog.onPopupClose = onPopupClose
 
 		dialog.addEventListener("close", function (this: Popup) {
 			window.clearTimeout(this.timeoutId)
-			this.remove()
 
-			// Reposition remaining dialogs
-			for (let i = 0; i < dialogs.length; ++i) {
-				dialogs[i].style.top = `${4.5 + i * 3}em`
-			}
-
-			this.onPopupClose()
-		})
-		dialog.addEventListener("click", function (this) {
 			let index = dialogs.indexOf(this)
-
-			if (index >= 0) {
+			if (index !== -1) {
 				dialogs.splice(index, 1)
 			}
 
+			this.remove()
+			repositionDialogs()
+			this.onPopupClose()
+		})
+		dialog.addEventListener("click", function (this) {
 			this.close()
 		})
 
-		wordleDiv.append(dialog)
-
-		if (dialogs.length === 3) {
-			closeOldestDialog()
+		if (dialogs.length >= 3) {
+			dialogs[dialogs.length - 1].close()
 		}
+
+		wordleDiv.append(dialog)
 		dialogs.unshift(dialog)
-		dialog.style.top = `${4.5 + (dialogs.length - 1) * 3}em`
+		repositionDialogs()
 
 		dialog.show()
+		dialog.timeoutId = window.setTimeout(() => {
+			if (dialog.open) dialog.close()
+		}, 3000)
 	}
 
 	function startRound2() {
