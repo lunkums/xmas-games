@@ -7,6 +7,9 @@ let deselectAllButton = document.querySelector<HTMLButtonElement>(
 )!
 let shuffleButton = document.getElementById("shuffle-button")
 let mistakes = document.getElementsByClassName("mistake")
+let popup = document.querySelector<HTMLDialogElement>(
+	"#connections dialog",
+)! as HTMLDialogElement & { timeoutId: number | undefined }
 
 let mistakesMade = 0
 let categoriesGuessed = 0
@@ -133,11 +136,30 @@ function start() {
 		return mistakesMade >= mistakes.length
 	}
 
+	function displayPopup(message: string) {
+		window.clearTimeout(popup.timeoutId)
+
+		popup.textContent = message
+		popup.show()
+
+		popup.timeoutId = window.setTimeout(function () {
+			popup.click()
+		}, 3000)
+	}
+
+	popup.addEventListener(
+		"click",
+		function (this) {
+			this.close()
+		},
+		{ signal: abortController.signal },
+	)
+
 	submitButton.addEventListener(
 		"click",
 		() => {
 			if (isGameOver()) {
-				window.alert("Can't make any more guesses")
+				displayPopup("Can't make any more guesses")
 				return
 			}
 
@@ -147,7 +169,7 @@ function start() {
 				console.error(
 					"Submit button shouldn't be clickable when fewer than 4 tiles are selected",
 				)
-				window.alert("Please select 4 tiles")
+				displayPopup("Please select 4 tiles")
 				return
 			}
 
@@ -155,7 +177,7 @@ function start() {
 			let guessStr = guess.join()
 
 			if (guesses.includes(guessStr)) {
-				window.alert("Already made this guess...")
+				displayPopup("Already guessed!")
 				return
 			}
 			guesses.push(guessStr)
@@ -200,9 +222,7 @@ function start() {
 				reenableRemainingTiles()
 
 				if (categoriesGuessed === 4) {
-					window.alert("You win!")
-				} else {
-					window.alert("Good guess!")
+					displayPopup("You win!")
 				}
 
 				return
@@ -214,11 +234,11 @@ function start() {
 			submitButton.disabled = true
 
 			if (isGameOver()) {
-				window.alert("You lose!")
+				displayPopup("Next time")
 			} else if (isOneAway) {
-				window.alert("Close! You're one away...")
+				displayPopup("One away...")
 			} else {
-				window.alert("Wrong guess...")
+				displayPopup("Not quite...")
 			}
 		},
 		{ signal: abortController.signal },

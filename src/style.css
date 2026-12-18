@@ -401,6 +401,19 @@ button.conn {
 	background-color: rgb(186, 129, 197);
 }
 
+.conn dialog {
+	font-family: "Libre Franklin", sans-serif;
+	color: white;
+	background-color: black;
+	border: none;
+	border-radius: 0.3em;
+	padding: 0.5em;
+	font-weight: bold;
+	position: fixed;
+	inset: 50% auto auto 50%;
+	transform: translate(-50%, -50%);
+}
+
 /*
  Daily Orbs
  */
