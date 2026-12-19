@@ -1006,7 +1006,10 @@ button.orbs {
 	position: fixed;
 	inset: 50% auto auto 50%;
 	transform: translate(-50%, -50%);
-	font-size: 4em;
+	font-size: 8em;
+
+	width: max-content;
+	overflow: visible;
 }
 
 #seldom .pulse {
