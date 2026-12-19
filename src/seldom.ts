@@ -142,7 +142,9 @@ function start() {
 
 	goButton.addEventListener(
 		"click",
-		() => {
+		(ev) => {
+			ev.preventDefault()
+
 			if (isGameOver()) {
 				console.warn("Can't make any more guesses")
 				return
