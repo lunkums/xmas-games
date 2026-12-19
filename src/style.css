@@ -830,7 +830,7 @@ button.orbs {
 }
 
 #puzzle-3 .chips .picture-select {
-	max-height: 128px;
+	height: 128px;
 }
 
 .orbs .result {
@@ -911,7 +911,7 @@ button.orbs {
 
 	.border {
 		.picture-select {
-			max-height: 128px;
+			height: 128px;
 		}
 	}
 }
