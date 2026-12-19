@@ -197,11 +197,14 @@ function start() {
 
 			if (matchingCatIdx >= 0) {
 				let offsetIdx = categoriesGuessed * 4
+				let { clazz, title, items } = key.CATEGORIES[matchingCatIdx]
+				let gridRow = tiles[offsetIdx].parentElement!
+
 				for (let tile of selectedTiles) {
 					// Convert the tile into a matched tile
 					tile.classList.remove("selected")
 					tile.classList.add("matched")
-					tile.classList.add(key.CATEGORIES[matchingCatIdx].class)
+					tile.classList.add(clazz)
 					tile.disabled = true
 
 					// Swap the matched tile with the corresponding tile in the last
@@ -216,6 +219,12 @@ function start() {
 
 					++offsetIdx
 				}
+
+				gridRow.classList.add(clazz)
+
+				gridRow.querySelector<HTMLSpanElement>(".top")!.textContent = title
+				gridRow.querySelector<HTMLSpanElement>(".bottom")!.textContent =
+					items.join(", ")
 
 				++categoriesGuessed
 

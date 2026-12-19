@@ -326,6 +326,10 @@ button.conn {
 	overflow: hidden;
 }
 
+.conn.tile.matched {
+	color: transparent;
+}
+
 .deselected {
 	background-color: #efefe6;
 	color: black;
@@ -383,33 +387,67 @@ button.conn {
 	border: 1px solid #979797;
 }
 
-.conn.yellow {
-	background-color: rgb(249, 223, 109);
-}
+.conn {
+	.yellow {
+		background-color: rgb(249, 223, 109);
+	}
 
-.conn.green {
-	background-color: rgb(160, 195, 90);
-}
+	.green {
+		background-color: rgb(160, 195, 90);
+	}
 
-.conn.blue {
-	background-color: rgb(176, 196, 239);
-}
+	.blue {
+		background-color: rgb(176, 196, 239);
+	}
 
-.conn.purple {
-	background-color: rgb(186, 129, 197);
-}
+	.purple {
+		background-color: rgb(186, 129, 197);
+	}
 
-.conn dialog {
-	font-family: "Libre Franklin", sans-serif;
-	color: white;
-	background-color: black;
-	border: none;
-	border-radius: 0.3em;
-	padding: 0.5em;
-	font-weight: bold;
-	position: fixed;
-	inset: 50% auto auto 50%;
-	transform: translate(-50%, -50%);
+	.grid-row {
+		border-radius: 2em;
+
+		position: relative;
+
+		p {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+
+			width: 100%;
+
+			font-size: 3.6cqw;
+			font-family: "Libre Franklin", sans-serif;
+
+			text-align: center;
+
+			pointer-events: none;
+
+			.top {
+				font-weight: bold;
+				text-transform: uppercase;
+			}
+
+			.bottom {
+				text-transform: uppercase;
+			}
+		}
+	}
+
+	dialog {
+		font-family: "Libre Franklin", sans-serif;
+		color: white;
+		background-color: black;
+		border: none;
+		border-radius: 0.3em;
+		padding: 0.5em;
+		font-weight: bold;
+		position: fixed;
+		inset: 50% auto auto 50%;
+		transform: translate(-50%, -50%);
+		z-index: 9999;
+	}
 }
 
 /*

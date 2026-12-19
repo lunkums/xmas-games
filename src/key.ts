@@ -4,23 +4,23 @@
 
 const CATEGORIES = [
 	{
-		class: "yellow",
+		clazz: "yellow",
 		title: "OLI'S FRAGRANT INTERESTS",
 		items: ["INCENSE", "LAVENDER", "LUSH", "TEA"],
 	},
 	{
-		class: "green",
+		clazz: "green",
 		title: "STOPS BETWEEN CBUS AND CHICAGO",
 		items: ["BUC-EE'S", "LAFAYETTE", "LUKE", "SUBWAY"],
 	},
 	{
-		class: "blue",
-		title: "MICHAEL ___",
+		clazz: "blue",
+		title: "MICHAEL ____",
 		items: ["CENTER", "JACKSON", "PLASTIC", "WAVE"],
 	},
 	{
-		class: "purple",
-		title: "START WITH NAMES OF OLI'S FRIENDS",
+		clazz: "purple",
+		title: "STARTING WITH NAMES OF OLI'S FRIENDS",
 		items: ["BASELESS", "BLUE LINE", "DANCING", "K-POP"],
 	},
 ] as const
