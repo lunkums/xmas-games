@@ -3,6 +3,8 @@ import * as key from "./key"
 
 let sortedSongs = key.SONGS.toSorted((a, b) => b.plays - a.plays)
 
+console.log(sortedSongs)
+
 let songTitles = sortedSongs.flatMap((song) => [
 	song.title,
 	...(song.alias ?? []),
@@ -23,7 +25,16 @@ let errorText = document.getElementById("error-text")
 let indicators = document.getElementsByClassName("indicator")
 
 let scorePopup = document.querySelector(
-	"#seldom dialog",
+	"#seldom #score-popup",
+)! as HTMLDialogElement & {
+	startTime: number
+	score: number
+	targetSpan: HTMLSpanElement
+	guessIdx: number
+}
+
+let seldomPopup = document.querySelector(
+	"#seldom #seldom-popup",
 )! as HTMLDialogElement & {
 	startTime: number
 	score: number
@@ -205,30 +216,6 @@ function start() {
 				)
 			}
 
-			function getDescriptorFromScore(score: number) {
-				if (score < 1) {
-					return "SELDOM!"
-				}
-				if (score <= 5) {
-					return "Ultra rare"
-				}
-				if (score <= 15) {
-					return "Very rare"
-				}
-				if (score <= 30) {
-					return "Rare"
-				}
-				if (score <= 50) {
-					return "Uncommon"
-				}
-				if (score <= 75) {
-					return "Common"
-				}
-				return "Obvious"
-			}
-
-			let scoreDescriptor = getDescriptorFromScore(score)
-
 			scorePopup.textContent = "100"
 			scorePopup.startTime = performance.now()
 			scorePopup.score = score
@@ -244,25 +231,18 @@ function start() {
 				let tSec = tMilsec / 1000
 				let t = Math.min(1, tSec / ANIM_DURATION_SEC)
 				let score = scorePopup.score
-				let displayedScore =
-					100 + (score - 100) * (10 * t ** 3 - 15 * t ** 4 + 6 * t ** 5)
 				const P = 2
 				const Q = 3
-				displayedScore = Math.round(
-					100 + (score - 100) * (t ** P / (t ** P + (1 - t) ** Q)),
-				)
+				let displayScore =
+					100 + (score - 100) * (t ** P / (t ** P + (1 - t) ** Q))
 
-				let lerpT = 1 - displayedScore / 100
+				let lerpT = 1 - displayScore / 100
 
-				if (displayedScore === 0) {
-					scorePopup.textContent = "SELDOM!"
-				} else {
-					scorePopup.textContent = displayedScore.toString()
-				}
+				scorePopup.textContent = Math.round(displayScore).toString()
 				scorePopup.style.color = lerpColor(lerpT, [44, 40, 37])
 
 				let indicator = indicators[scorePopup.guessIdx] as HTMLElement
-				indicator.style.bottom = `${Math.min(99, displayedScore)}%`
+				indicator.style.bottom = `${Math.min(99, displayScore)}%`
 				indicator.style.backgroundColor = lerpColor(lerpT, [161, 161, 161])
 				indicator.hidden = false
 
@@ -272,6 +252,15 @@ function start() {
 
 					scorePopup.classList.remove("pulse")
 					scorePopup.close()
+
+					if (score === 0) {
+						seldomPopup.showModal()
+						seldomPopup.classList.add("flair")
+						setTimeout(function () {
+							seldomPopup.classList.remove("flair")
+							seldomPopup.close()
+						}, 1000)
+					}
 					return
 				}
 
@@ -285,31 +274,25 @@ function start() {
 			}
 			requestAnimationFrame(animateFrame)
 
-			if (score < 1) {
-				//window.alert("SELDOM!")
-			}
-
-			let leftSpan = guessRow.querySelector(".left")
-			if (leftSpan) {
-				leftSpan.textContent = `${guessesMade + 1}. ${fullSongTitle}`
-			}
+			let leftSpan = guessRow.querySelector<HTMLSpanElement>(".left")!
+			leftSpan.textContent = `${guessesMade + 1}. ${fullSongTitle}`
 			guessRow.querySelector<HTMLSpanElement>(".right")!.textContent = "?"
 
 			++guessesMade
 			totalScore += score
 
 			if (isGameOver()) {
-				guessInput.placeholder = "Game over..."
+				guessInput.placeholder = "Total score: " + totalScore
 				guessInput.disabled = true
 				goButton.disabled = true
 
 				gameOverTimeout = window.setTimeout(() => {
-					window.alert(
-						"Name a song that has appeared on a mixtape from " +
-							"Oli or Luke (excluding songs they've " +
-							"personally written or covered)\n\n" +
-							totalScore,
-					)
+					// window.alert(
+					// 	"Name a song that has appeared on a mixtape from " +
+					// 		"Oli or Luke (excluding songs they've " +
+					// 		"personally written or covered)\n\n" +
+					// 		totalScore,
+					// )
 				}, 100)
 			} else {
 				guessInput.placeholder = `Guess ${guessesMade + 1} of ${guessRows.length}`

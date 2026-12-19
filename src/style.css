@@ -1010,6 +1010,8 @@ button.orbs {
 
 	width: max-content;
 	overflow: visible;
+	text-align: center;
+	max-width: fit-content;
 }
 
 #seldom .pulse {
@@ -1025,5 +1027,44 @@ button.orbs {
 	}
 	100% {
 		transform: translate(-50%, -50%) scale(0);
+	}
+}
+
+#seldom #seldom-popup {
+	font-size: 5em;
+	color: rgb(232, 169, 18);
+}
+
+#seldom-popup.flair {
+	animation: dialog-pop 1s linear both;
+}
+
+@keyframes dialog-pop {
+	0% {
+		transform: translate(-50%, -50%) scale(0) rotate(0deg);
+	}
+	8% {
+		transform: translate(-50%, -50%) scale(0.55) rotate(-2deg);
+	}
+	16% {
+		transform: translate(-50%, -50%) scale(1) rotate(2deg);
+	}
+	22% {
+		transform: translate(-50%, -50%) scale(1) rotate(-1.5deg);
+	}
+	28% {
+		transform: translate(-50%, -50%) scale(1) rotate(1deg);
+	}
+	34% {
+		transform: translate(-50%, -50%) scale(1) rotate(-0.5deg);
+	}
+	40% {
+		transform: translate(-50%, -50%) scale(1) rotate(0deg);
+	}
+	84% {
+		transform: translate(-50%, -50%) scale(1) rotate(0deg);
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(0) rotate(0deg);
 	}
 }
