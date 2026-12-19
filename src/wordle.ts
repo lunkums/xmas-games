@@ -233,19 +233,22 @@ function start() {
 			winMessage = WIN_MESSAGES[messageIdx]
 			guessesMade = guessRows.length
 
-			displayPopup(winMessage, function () {
-				if (!isRound2) {
-					displayPopup("Ready for round 2?", startRound2)
-				}
-			})
+			if (!isRound2) {
+				displayPopup(winMessage + "... Ready for round 2?", startRound2)
+			} else {
+				displayPopup(winMessage)
+			}
 		}
 		// Reveal the word if the player runs out of guesses
 		else if (isGameOver()) {
-			displayPopup(theWord.toUpperCase(), function () {
-				if (!isRound2) {
-					displayPopup("Ready for round 2?", startRound2)
-				}
-			})
+			if (!isRound2) {
+				displayPopup(
+					theWord.toUpperCase() + "... Ready for round 2?",
+					startRound2,
+				)
+			} else {
+				displayPopup(theWord.toUpperCase())
+			}
 		}
 	}
 
