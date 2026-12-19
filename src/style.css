@@ -1006,7 +1006,7 @@ button.orbs {
 	position: fixed;
 	inset: 50% auto auto 50%;
 	transform: translate(-50%, -50%);
-	font-size: 2em;
+	font-size: 4em;
 }
 
 #seldom .pulse {
