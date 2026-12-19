@@ -188,5 +188,5 @@ function start() {
 	setGameMode(GameMode.Wordle)
 
 	// Debug set mode
-	setGameMode(GameMode.Connections)
+	setGameMode(GameMode.Seldom)
 }

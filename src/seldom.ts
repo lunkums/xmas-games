@@ -15,12 +15,20 @@ let songIndexes: Record<string, number> = Object.fromEntries(
 	]),
 )
 
-let guessInput = document.getElementById("guess-input")
-let goButton = document.getElementById("go-button")
+let guessInput = document.querySelector<HTMLInputElement>("#guess-input")!
+let goButton = document.querySelector<HTMLButtonElement>("#go-button")!
 let abortController = new AbortController()
 let guessRows = document.getElementsByClassName("seldom-guess")
 let errorText = document.getElementById("error-text")
 let indicators = document.getElementsByClassName("indicator")
+
+let scorePopup = document.querySelector(
+	"#seldom dialog",
+)! as HTMLDialogElement & {
+	startTime: number
+	score: number
+	targetElement: HTMLSpanElement
+}
 
 let errorTextTimeout = 0
 let gameOverTimeout = 0
@@ -186,6 +194,22 @@ function start() {
 				indicator.hidden = false
 			}
 
+			function lerpColor(t: number, a: [number, number, number]) {
+				// from https://en.wikipedia.org/wiki/Linear_interpolation
+				function lerp(a: number, b: number, t: number) {
+					return a * (1 - t) + b * t
+				}
+
+				//color: rgb(212, 204, 192)
+				//color: rgb(232, 169, 18)
+				return (
+					"#" +
+					Math.round(lerp(a[0], 232, t)).toString(16) +
+					Math.round(lerp(a[1], 169, t)).toString(16) +
+					Math.round(lerp(a[2], 18, t)).toString(16)
+				)
+			}
+
 			function getDescriptorFromScore(score: number) {
 				if (score < 1) {
 					return "SELDOM!"
@@ -210,33 +234,58 @@ function start() {
 
 			let scoreDescriptor = getDescriptorFromScore(score)
 
+			scorePopup.textContent = "100"
+			scorePopup.startTime = performance.now()
+			scorePopup.score = score
+			scorePopup.targetElement =
+				guessRow.querySelector<HTMLSpanElement>(".right")!
+
+			scorePopup.showModal()
+
+			function animateFrame(now: number) {
+				const ANIM_DURATION_SEC = 3
+
+				let tMilsec = now - scorePopup.startTime
+				let tSec = tMilsec / 1000
+				let t = Math.min(1, tSec / ANIM_DURATION_SEC)
+				let score = scorePopup.score
+				let displayedScore =
+					100 + (score - 100) * (10 * t ** 3 - 15 * t ** 4 + 6 * t ** 5)
+
+				scorePopup.textContent = Math.round(displayedScore).toString()
+				scorePopup.style.color = lerpColor(
+					1 - displayedScore / 100,
+					[44, 40, 37],
+				)
+
+				if (tMilsec > (ANIM_DURATION_SEC + 1) * 1000) {
+					scorePopup.targetElement.style.color = lerpColor(t, [212, 204, 192])
+					scorePopup.targetElement.textContent = score.toString()
+
+					scorePopup.classList.remove("pulse")
+					scorePopup.close()
+					return
+				}
+
+				if (tMilsec > ANIM_DURATION_SEC * 1000) {
+					if (!scorePopup.classList.contains("pulse")) {
+						scorePopup.classList.add("pulse")
+					}
+				}
+
+				requestAnimationFrame(animateFrame)
+			}
+			requestAnimationFrame(animateFrame)
+
 			if (score < 1) {
-				window.alert("SELDOM!")
+				//window.alert("SELDOM!")
 			}
 
 			let leftSpan = guessRow.querySelector(".left")
 			if (leftSpan) {
 				leftSpan.textContent = `${guessesMade + 1}. ${fullSongTitle}`
 			}
-			let rightSpan = guessRow.querySelector<HTMLSpanElement>(".right")
-			if (rightSpan) {
-				//rightSpan.textContent = `${score} ${scoreDescriptor}`
-
-				// from https://en.wikipedia.org/wiki/Linear_interpolation
-				function lerp(a: number, b: number, t: number) {
-					return a * (1 - t) + b * t
-				}
-
-				//color: rgb(212, 204, 192)
-				//color: rgb(232, 169, 18)
-				let color =
-					"#" +
-					Math.round(lerp(212, 232, t)).toString(16) +
-					Math.round(lerp(204, 169, t)).toString(16) +
-					Math.round(lerp(192, 18, t)).toString(16)
-				rightSpan.style.color = color
-				rightSpan.textContent = score.toString()
-			}
+			guessRow.querySelector<HTMLSpanElement>(".right")!.textContent = "?"
 
 			++guessesMade
 			totalScore += score
