@@ -675,11 +675,11 @@ button.orbs {
 }
 
 .orbs .chips {
-	margin-top: 0.2em;
+	margin-top: 0.3em;
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
-	gap: 0.2em;
+	gap: 0.3em;
 }
 
 .chip {
@@ -689,7 +689,7 @@ button.orbs {
 
 	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
 	border-radius: 0.5em;
-	padding: 0.2em;
+	padding: 0.3em;
 }
 
 .chip.correct {
@@ -812,11 +812,11 @@ button.orbs {
 	border-radius: 0.5em;
 }
 
-#puzzle-3 .color-green {
+.orbs .color-green {
 	color: green;
 }
 
-#puzzle-3 .color-red {
+.orbs .color-red {
 	color: red;
 }
 
@@ -849,6 +849,29 @@ button.orbs {
 
 .orbs .splitter {
 	font-size: 1em;
+}
+
+.orbs #puzzle-1 {
+	.buttons,
+	.top {
+		all: unset;
+	}
+
+	.top,
+	#puzzle-1-left {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 0.3em;
+
+		.match-button {
+			border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+			border-radius: 0.5em;
+			padding: 0.3em;
+
+			aspect-ratio: unset;
+		}
+	}
 }
 
 /*

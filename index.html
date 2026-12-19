@@ -176,12 +176,13 @@
 							type="button"
 							class="orbs puzzle-header orange"
 							aria-controls="puzzle-1"
+							id="TESTING"
 						>
 							<hr />
 							<div class="display-flex space-between double-gap">
 								<div>
-									<h2 class="orbs">Cell Division</h2>
-									<p>Match each cell type to a picture of one.</p>
+									<h2 class="orbs">Taste of Ireland</h2>
+									<p>Match the name of an Irish dish to a picture of it.</p>
 								</div>
 								<div class="hearts-and-orbs">
 									<div class="display-flex gap">
@@ -264,7 +265,6 @@
 						<button
 							type="button"
 							class="orbs puzzle-header blue"
-							id="TESTING"
 							aria-controls="puzzle-3"
 						>
 							<hr />
@@ -355,8 +355,152 @@
 							</div>
 						</button>
 					</div>
-					<div id="puzzle-1" class="orbs puzzle orange disabled">
-						<p>TODO</p>
+					<div id="puzzle-1" class="orbs puzzle blue disabled">
+						<template id="puzzle-1-chip">
+							<div class="border">
+								<div class="picture-select">
+									<span style="width: 2em"></span>
+									<span class="left center-text fill">
+										<p></p>
+									</span>
+									<span class="splitter center-text">⟷</span>
+									<span class="right center-text fill">
+										<img class="orbs image" src="/src/images/missing.png" />
+									</span>
+									<span class="result"></span>
+								</div>
+								<p class="sub-text">Wrong guess...</p>
+							</div>
+						</template>
+						<div class="orbs top buttons">
+							<button class="orbs match-button">
+								Barmbrack
+							</button>
+							<button class="orbs match-button">
+								Boxty
+							</button>
+							<button class="orbs match-button">
+								Champ
+							</button>
+							<button class="orbs match-button">
+								Coddle
+							</button>
+							<button class="orbs match-button">
+								Colcannon
+							</button>
+							<button class="orbs match-button">
+								Crubeens
+							</button>
+							<button class="orbs match-button">
+								Soda farl
+							</button>
+							<button class="orbs match-button">
+								Drisheen
+							</button>
+							<button class="orbs match-button">
+								Goody
+							<button class="orbs match-button">
+								Jambon
+							</button>
+						</div>
+						<div class="middle picture-select">
+							<span id="puzzle-1-left" class="center-text fill">Name</span>
+							<span class="center-text splitter">⟷</span>
+							<span id="puzzle-1-right" class="center-text fill">Picture</span>
+						</div>
+						<div class="orbs bottom buttons wide">
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Barmbrack.jpg"
+										data-value="Barmbrack"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Boxty.jpg"
+										data-value="Boxty"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Champ.jpg"
+										data-value="Champ"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Coddle.jpg"
+										data-value="Coddle"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Colcannon.jpg"
+										data-value="Colcannon"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Crubeens.jpg"
+										data-value="Crubeens"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Farl.jpg"
+										data-value="Soda farl"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Drisheen.jpg"
+										data-value="Drisheen"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Goody.jpg"
+										data-value="Goody"
+									/>
+								</span>
+							</button>
+							<button class="orbs match-button wide">
+								<span>
+									<img
+										class="orbs image"
+										src="/src/images/taste-of-ireland/Jambon.jpg"
+										data-value="Jambon"
+									/>
+								</span>
+							</button>
+						</div>
+						<div class="chips"></div>
 					</div>
 					<div id="puzzle-2" class="orbs puzzle green disabled">
 						<p class="orbs subtle">
@@ -564,11 +708,11 @@
 								<div class="picture-select">
 									<span style="width: 2em"></span>
 									<span class="left center-text fill">
-										<img class="orbs image" src="/src/images/missing.png" />
+										<img class="orbs image" src="/src/images/first-impressions/missing.png" />
 									</span>
 									<span class="splitter center-text">⟷</span>
 									<span class="right center-text fill">
-										<img class="orbs image" src="/src/images/missing.png" />
+										<img class="orbs image" src="/src/images/first-impressions/missing.png" />
 									</span>
 									<span class="result"></span>
 								</div>
@@ -580,7 +724,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Banan_Guard.webp"
+										src="/src/images/first-impressions/Banan_Guard.webp"
 										data-key="banana"
 									/>
 								</span>
@@ -589,7 +733,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/BMO.webp"
+										src="/src/images/first-impressions/BMO.webp"
 										data-key="bmo"
 									/>
 								</span>
@@ -598,7 +742,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/DrIce.webp"
+										src="/src/images/first-impressions/DrIce.webp"
 										data-key="icecream"
 									/>
 								</span>
@@ -607,7 +751,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Gunter.webp"
+										src="/src/images/first-impressions/Gunter.webp"
 										data-key="gunter"
 									/>
 								</span>
@@ -616,7 +760,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Lady_Rainicorn.webp"
+										src="/src/images/first-impressions/Lady_Rainicorn.webp"
 										data-key="lady"
 									/>
 								</span>
@@ -625,7 +769,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Hot_Dog_Princess.webp"
+										src="/src/images/first-impressions/Hot_Dog_Princess.webp"
 										data-key="hotdog"
 									/>
 								</span>
@@ -634,7 +778,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Magic_Man.webp"
+										src="/src/images/first-impressions/Magic_Man.webp"
 										data-key="magic"
 									/>
 								</span>
@@ -643,7 +787,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Margaret.webp"
+										src="/src/images/first-impressions/Margaret.webp"
 										data-key="margaret"
 									/>
 								</span>
@@ -652,7 +796,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Cosmic_Owl.webp"
+										src="/src/images/first-impressions/Cosmic_Owl.webp"
 										data-key="owl"
 									/>
 								</span>
@@ -661,7 +805,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Shelby.webp"
+										src="/src/images/first-impressions/Shelby.webp"
 										data-key="shelby"
 									/>
 								</span>
@@ -677,7 +821,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E1_slumberpartypanic.webp"
+										src="/src/images/first-impressions/Titlecard_S1E1_slumberpartypanic.webp"
 										data-value="S1E1"
 									/>
 								</span>
@@ -686,7 +830,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E2_troubleinlumpyspace.webp"
+										src="/src/images/first-impressions/Titlecard_S1E2_troubleinlumpyspace.webp"
 										data-value="S1E2"
 									/>
 								</span>
@@ -695,7 +839,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E3_prisonersoflove.webp"
+										src="/src/images/first-impressions/Titlecard_S1E3_prisonersoflove.webp"
 										data-value="S1E3"
 									/>
 								</span>
@@ -704,7 +848,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E7_ricardiotheheartguy.webp"
+										src="/src/images/first-impressions/Titlecard_S1E7_ricardiotheheartguy.webp"
 										data-value="S1E7"
 									/>
 								</span>
@@ -713,7 +857,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E8_businesstime.webp"
+										src="/src/images/first-impressions/Titlecard_S1E8_businesstime.webp"
 										data-value="S1E8"
 									/>
 								</span>
@@ -722,7 +866,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E9_mytwofavoritepeople.webp"
+										src="/src/images/first-impressions/Titlecard_S1E9_mytwofavoritepeople.webp"
 										data-value="S1E9"
 									/>
 								</span>
@@ -731,7 +875,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E10_memoriesofboomboommountain.webp"
+										src="/src/images/first-impressions/Titlecard_S1E10_memoriesofboomboommountain.webp"
 										data-value="S1E10"
 									/>
 								</span>
@@ -740,7 +884,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E15_whatislife.webp"
+										src="/src/images/first-impressions/Titlecard_S1E15_whatislife.webp"
 										data-value="S1E15"
 									/>
 								</span>
@@ -749,7 +893,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E19_theduke.webp"
+										src="/src/images/first-impressions/Titlecard_S1E19_theduke.webp"
 										data-value="S1E19"
 									/>
 								</span>
@@ -758,7 +902,7 @@
 								<span>
 									<img
 										class="orbs image"
-										src="/src/images/Titlecard_S1E20_freakcity.webp"
+										src="/src/images/first-impressions/Titlecard_S1E20_freakcity.webp"
 										data-value="S1E20"
 									/>
 								</span>

@@ -21,6 +21,29 @@ let forms = document.querySelectorAll<HTMLFormElement>(".orbs form")
 let totalOrbs = 0
 
 /**
+ * Orange puzzle
+ */
+
+let orangeHearts = document.querySelectorAll<HTMLElement>(
+	".orange .heart-icon path",
+)
+let orangeLives = orangeHearts.length
+let orangeOrbs = document.querySelectorAll<HTMLElement>(".orange .puzzle-orb")
+let orangePoints = 0
+
+let puzzle1 = document.querySelector<HTMLDivElement>("#puzzle-1")!
+let orangeTopButtons =
+	puzzle1.querySelectorAll<HTMLButtonElement>(".top .match-button")
+let orangeBottomButtons = puzzle1.querySelectorAll<HTMLButtonElement>(
+	".bottom .match-button",
+)
+let orangeMiddle = puzzle1.querySelector<HTMLDivElement>(".middle")!
+let orangeLeftSpan = puzzle1.querySelector<HTMLSpanElement>("#puzzle-1-left")!
+let orangeRightSpan = puzzle1.querySelector<HTMLSpanElement>("#puzzle-1-right")!
+let orangeChipTemplate = puzzle1.querySelector<HTMLTemplateElement>("template")!
+let orangeChips = puzzle1.querySelector<HTMLDivElement>(".chips")!
+
+/**
  * Green puzzle
  */
 
@@ -132,7 +155,7 @@ function start() {
 		)
 	}
 
-	type Category = "green" | "blue" | "purple"
+	type Category = "orange" | "green" | "blue" | "purple"
 
 	function resolveCategoryColor(category: Category): string {
 		return getComputedStyle(document.querySelector(`.${category}`)!)
@@ -220,9 +243,187 @@ function start() {
 		}
 	}
 
+	function onPointWon(
+		numPoints: number,
+		pointsPerOrb: number,
+		orbs: NodeListOf<HTMLElement>,
+		cat: Category,
+	) {
+		if (numPoints % pointsPerOrb === 0) {
+			addScoreOrb(cat)
+		}
+
+		for (let points = numPoints, i = 0; points > 0 && i < 3; points -= 3, ++i) {
+			orbs[i].style.background = getBackground(
+				resolveCategoryColor(cat),
+				String(360 * Math.min(points / 3, 1)),
+			)
+		}
+	}
+
+	function onLifeLost(
+		lives: number,
+		points: number,
+		pointsPerOrb: number,
+		hearts: NodeListOf<HTMLElement>,
+		orbs: NodeListOf<HTMLElement>,
+	) {
+		// still kickin'!
+		if (lives > 0 && points < pointsPerOrb * 3) {
+			hearts[lives].style.fill = "none"
+		}
+		// game over
+		else if (lives < 1) {
+			greyOutHearts(hearts)
+			greyOutPartialOrbs(points, pointsPerOrb, orbs)
+		}
+	}
+
 	const CHECK_MARK = "✓"
 	const CROSS_MARK = "✗"
 	const NEUTR_MARK = "○"
+
+	/**
+	 * Orange puzzle
+	 */
+
+	function checkOrangeWin() {
+		let nameButton = orangeLeftSpan.querySelector("button")
+		let pictureSpan = orangeRightSpan.querySelector("img")
+
+		// Requires a selected character and episode
+		if (nameButton === null || pictureSpan === null) {
+			return
+		}
+
+		// These images should have the right attributes
+		let name = nameButton.textContent.trim()
+		let picture = pictureSpan.getAttribute("data-value")!
+
+		function getPointsPerOrb(): number {
+			return Math.floor(orangeTopButtons.length / 3)
+		}
+
+		let chip = orangeChipTemplate.content.cloneNode(true) as HTMLDivElement
+		let pictureSelect = chip.querySelector(".picture-select")! as HTMLElement
+		let result = chip.querySelector(".result")! as HTMLSpanElement
+		let leftPara = chip.querySelector(".left p")! as HTMLParagraphElement
+		let rightImg = chip.querySelector(".right img")! as HTMLImageElement
+		let subText = chip.querySelector(".sub-text")! as HTMLParagraphElement
+
+		leftPara.textContent = name
+		rightImg.src = pictureSpan.src
+
+		let answer = name
+		let guess = picture
+
+		// TODO: Add subtext for correct answers
+		subText.textContent = ""
+		subText.classList = ""
+
+		if (guess == answer) {
+			result.textContent = CHECK_MARK
+			pictureSelect.classList.add("color-green")
+
+			let selectedTopButton = puzzle1.querySelector<HTMLButtonElement>(
+				".top .match-button[hidden]",
+			)!
+			selectedTopButton.disabled = true
+			let selectedBottomButton = puzzle1.querySelector<HTMLButtonElement>(
+				".bottom .match-button[hidden]",
+			)!
+			selectedBottomButton.disabled = true
+
+			// Can't lose hearts after all questions have been answered
+			if (
+				puzzle1.querySelectorAll(".top .match-button:not([disabled])")
+					.length === 0
+			) {
+				orangeMiddle.hidden = true
+				greyOutHearts(orangeHearts, true)
+			}
+
+			// The player can't win more orbs after losing all lives
+			if (orangeLives > 0) {
+				++orangePoints
+
+				onPointWon(orangePoints, getPointsPerOrb(), orangeOrbs, "orange")
+			}
+		} else {
+			result.textContent = CROSS_MARK
+			pictureSelect.classList.add("color-red")
+
+			// The player can't lose all lives after collection all orbs
+			if (orangePoints < getPointsPerOrb() * 3) {
+				orangeLives = Math.max(0, orangeLives - 1)
+			}
+
+			onLifeLost(
+				orangeLives,
+				orangePoints,
+				getPointsPerOrb(),
+				orangeHearts,
+				orangeOrbs,
+			)
+		}
+
+		showAll(orangeTopButtons)
+		showAll(orangeBottomButtons)
+
+		orangeLeftSpan.textContent = "Name"
+		orangeRightSpan.textContent = "Picture"
+
+		orangeChips.prepend(chip)
+	}
+
+	orangeLeftSpan.addEventListener(
+		"click",
+		function (this) {
+			this.textContent = "Name"
+			showAll(orangeTopButtons)
+		},
+		{ signal: abortController.signal },
+	)
+
+	for (let button of orangeTopButtons) {
+		button.addEventListener(
+			"click",
+			function (this) {
+				showAll(orangeTopButtons)
+
+				orangeLeftSpan.replaceChildren(this.cloneNode(true))
+				this.hidden = true
+
+				checkOrangeWin()
+			},
+			{ signal: abortController.signal },
+		)
+	}
+
+	orangeRightSpan.addEventListener(
+		"click",
+		function (this) {
+			this.textContent = "Picture"
+
+			showAll(orangeBottomButtons)
+		},
+		{ signal: abortController.signal },
+	)
+
+	for (let button of orangeBottomButtons) {
+		button.addEventListener(
+			"click",
+			function (this) {
+				showAll(orangeBottomButtons)
+
+				orangeRightSpan.replaceChildren(this.cloneNode(true))
+				this.hidden = true
+
+				checkOrangeWin()
+			},
+			{ signal: abortController.signal },
+		)
+	}
 
 	/**
 	 * Green puzzle
@@ -272,20 +473,7 @@ function start() {
 					if (greenLives > 0) {
 						++greenPoints
 
-						if (greenPoints % getPointsPerOrb() === 0) {
-							addScoreOrb("green")
-						}
-
-						for (
-							let points = greenPoints, i = 0;
-							points > 0 && i < 3;
-							points -= 3, ++i
-						) {
-							greenOrbs[i].style.background = getBackground(
-								resolveCategoryColor("green"),
-								String(360 * Math.min(points / 3, 1)),
-							)
-						}
+						onPointWon(greenPoints, getPointsPerOrb(), greenOrbs, "green")
 					}
 				} else {
 					chip.classList.add("incorrect")
@@ -296,15 +484,13 @@ function start() {
 						greenLives = Math.max(0, greenLives - 1)
 					}
 
-					// still kickin'!
-					if (greenLives > 0 && greenPoints < getPointsPerOrb() * 3) {
-						greenHearts[greenLives].style.fill = "none"
-					}
-					// game over
-					else if (greenLives < 1) {
-						greyOutHearts(greenHearts)
-						greyOutPartialOrbs(greenPoints, getPointsPerOrb(), greenOrbs)
-					}
+					onLifeLost(
+						greenLives,
+						greenPoints,
+						getPointsPerOrb(),
+						greenHearts,
+						greenOrbs,
+					)
 				}
 
 				chips.prepend(chip)
@@ -383,20 +569,7 @@ function start() {
 			if (blueLives > 0) {
 				++bluePoints
 
-				if (bluePoints % getPointsPerOrb() === 0) {
-					addScoreOrb("blue")
-				}
-
-				for (
-					let points = bluePoints, i = 0;
-					points > 0 && i < 3;
-					points -= 3, ++i
-				) {
-					blueOrbs[i].style.background = getBackground(
-						resolveCategoryColor("blue"),
-						String(360 * Math.min(points / 3, 1)),
-					)
-				}
+				onPointWon(bluePoints, getPointsPerOrb(), blueOrbs, "blue")
 			}
 		} else {
 			result.textContent = CROSS_MARK
@@ -407,15 +580,7 @@ function start() {
 				blueLives = Math.max(0, blueLives - 1)
 			}
 
-			// still kickin'!
-			if (blueLives > 0 && bluePoints < getPointsPerOrb() * 3) {
-				blueHearts[blueLives].style.fill = "none"
-			}
-			// game over
-			else if (blueLives < 1) {
-				greyOutHearts(blueHearts)
-				greyOutPartialOrbs(bluePoints, getPointsPerOrb(), blueOrbs)
-			}
+			onLifeLost(blueLives, bluePoints, getPointsPerOrb(), blueHearts, blueOrbs)
 		}
 
 		showAll(blueTopButtons)
@@ -550,20 +715,7 @@ function start() {
 					if (purpleLives > 0) {
 						++purplePoints
 
-						if (purplePoints % getPointsPerOrb() === 0) {
-							addScoreOrb("purple")
-						}
-
-						for (
-							let points = purplePoints, i = 0;
-							points > 0 && i < 3;
-							points -= 3, ++i
-						) {
-							purpleOrbs[i].style.background = getBackground(
-								resolveCategoryColor("purple"),
-								String(360 * Math.min(points / 3, 1)),
-							)
-						}
+						onPointWon(purplePoints, getPointsPerOrb(), purpleOrbs, "purple")
 					}
 				}
 				// If it's in the top 20, it's a neutral answer
@@ -596,15 +748,13 @@ function start() {
 					purpleLives = Math.max(0, purpleLives - 1)
 				}
 
-				// still kickin'!
-				if (purpleLives > 0 && purplePoints < getPointsPerOrb() * 3) {
-					purpleHearts[purpleLives].style.fill = "none"
-				}
-				// game over
-				else if (purpleLives < 1) {
-					greyOutHearts(purpleHearts)
-					greyOutPartialOrbs(purplePoints, getPointsPerOrb(), purpleOrbs)
-				}
+				onLifeLost(
+					purpleLives,
+					purplePoints,
+					getPointsPerOrb(),
+					purpleHearts,
+					purpleOrbs,
+				)
 			}
 
 			chips.prepend(chip)
