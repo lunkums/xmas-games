@@ -27,7 +27,8 @@ let scorePopup = document.querySelector(
 )! as HTMLDialogElement & {
 	startTime: number
 	score: number
-	targetElement: HTMLSpanElement
+	targetSpan: HTMLSpanElement
+	guessIdx: number
 }
 
 let errorTextTimeout = 0
@@ -188,12 +189,6 @@ function start() {
 			let t = (matchingSongIdx + 1) / sortedSongs.length
 			let score = getScore(t)
 
-			if (guessesMade < indicators.length) {
-				let indicator = indicators[guessesMade] as HTMLElement
-				indicator.style.bottom = `${Math.min(99, score)}%`
-				indicator.hidden = false
-			}
-
 			function lerpColor(t: number, a: [number, number, number]) {
 				// from https://en.wikipedia.org/wiki/Linear_interpolation
 				function lerp(a: number, b: number, t: number) {
@@ -237,13 +232,13 @@ function start() {
 			scorePopup.textContent = "100"
 			scorePopup.startTime = performance.now()
 			scorePopup.score = score
-			scorePopup.targetElement =
-				guessRow.querySelector<HTMLSpanElement>(".right")!
+			scorePopup.targetSpan = guessRow.querySelector<HTMLSpanElement>(".right")!
+			scorePopup.guessIdx = guessesMade
 
 			scorePopup.showModal()
 
 			function animateFrame(now: number) {
-				const ANIM_DURATION_SEC = 3
+				const ANIM_DURATION_SEC = 5
 
 				let tMilsec = now - scorePopup.startTime
 				let tSec = tMilsec / 1000
@@ -251,23 +246,36 @@ function start() {
 				let score = scorePopup.score
 				let displayedScore =
 					100 + (score - 100) * (10 * t ** 3 - 15 * t ** 4 + 6 * t ** 5)
-
-				scorePopup.textContent = Math.round(displayedScore).toString()
-				scorePopup.style.color = lerpColor(
-					1 - displayedScore / 100,
-					[44, 40, 37],
+				const P = 2
+				const Q = 3
+				displayedScore = Math.round(
+					100 + (score - 100) * (t ** P / (t ** P + (1 - t) ** Q)),
 				)
 
-				if (tMilsec > (ANIM_DURATION_SEC + 1) * 1000) {
-					scorePopup.targetElement.style.color = lerpColor(t, [212, 204, 192])
-					scorePopup.targetElement.textContent = score.toString()
+				let lerpT = 1 - displayedScore / 100
+
+				if (displayedScore === 0) {
+					scorePopup.textContent = "SELDOM!"
+				} else {
+					scorePopup.textContent = displayedScore.toString()
+				}
+				scorePopup.style.color = lerpColor(lerpT, [44, 40, 37])
+
+				let indicator = indicators[scorePopup.guessIdx] as HTMLElement
+				indicator.style.bottom = `${Math.min(99, displayedScore)}%`
+				indicator.style.backgroundColor = lerpColor(lerpT, [161, 161, 161])
+				indicator.hidden = false
+
+				if (tMilsec > (ANIM_DURATION_SEC + 0.5) * 1000) {
+					scorePopup.targetSpan.style.color = lerpColor(lerpT, [212, 204, 192])
+					scorePopup.targetSpan.textContent = score.toString()
 
 					scorePopup.classList.remove("pulse")
 					scorePopup.close()
 					return
 				}
 
-				if (tMilsec > ANIM_DURATION_SEC * 1000) {
+				if (tMilsec > (ANIM_DURATION_SEC - 0.5) * 1000) {
 					if (!scorePopup.classList.contains("pulse")) {
 						scorePopup.classList.add("pulse")
 					}
