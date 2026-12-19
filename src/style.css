@@ -820,7 +820,8 @@ button.orbs {
 	color: red;
 }
 
-#puzzle-3 .chips {
+#puzzle-3 .chips,
+#puzzle-1 .chips {
 	display: flex;
 	flex-direction: column;
 	align-self: center;
@@ -828,7 +829,7 @@ button.orbs {
 	max-width: 576px;
 }
 
-#puzzle-3 .chips .image {
+#puzzle-3 .chips .picture-select {
 	max-height: 128px;
 }
 
@@ -883,7 +884,7 @@ button.orbs {
 	.bottom .match-button {
 		border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
 		border-radius: 0.5em;
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 3 / 2;
 		overflow: hidden;
 		cursor: pointer;
 	}
@@ -906,6 +907,12 @@ button.orbs {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
+	}
+
+	.border {
+		.picture-select {
+			max-height: 128px;
+		}
 	}
 }
 

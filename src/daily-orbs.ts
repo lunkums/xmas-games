@@ -763,7 +763,7 @@ function start() {
 	)
 
 	// For testing, automatically toggles a specific puzzle
-	document.querySelector<HTMLElement>("#TESTING")!.click()
+	//document.querySelector<HTMLElement>("#TESTING")!.click()
 }
 
 function pause() {
