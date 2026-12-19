@@ -900,15 +900,16 @@ button.orbs {
 		all: unset;
 	}
 
-	.top .match-button {
-		appearance: none;
-	}
-
 	.bottom .buttons {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, 64px);
 		justify-content: center;
 		gap: 0.3em;
+	}
+
+	.match-button {
+		border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+		border-radius: 0.5em;
 	}
 
 	.top,
@@ -919,8 +920,6 @@ button.orbs {
 		gap: 0.3em;
 
 		.match-button {
-			border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
-			border-radius: 0.5em;
 			padding: 0.3em;
 
 			aspect-ratio: unset;
@@ -928,8 +927,6 @@ button.orbs {
 	}
 
 	.bottom .match-button {
-		border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
-		border-radius: 0.5em;
 		aspect-ratio: 3 / 2;
 		overflow: hidden;
 		cursor: pointer;
