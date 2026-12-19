@@ -900,6 +900,10 @@ button.orbs {
 		all: unset;
 	}
 
+	.top .match-button {
+		appearance: none;
+	}
+
 	.bottom .buttons {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, 64px);
