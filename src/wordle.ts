@@ -1,6 +1,6 @@
 import words from "./words.json"
 
-let theWord = "happy"
+let theWord = "twain"
 
 const WORD_SET = new Set(words)
 
@@ -135,7 +135,7 @@ function start() {
 		}
 
 		guessesMade = 0
-		theWord = "twain"
+		theWord = "happy"
 
 		isRound2 = true
 	}
