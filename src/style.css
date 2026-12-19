@@ -857,6 +857,13 @@ button.orbs {
 		all: unset;
 	}
 
+	.bottom .buttons {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, 64px);
+		justify-content: center;
+		gap: 0.3em;
+	}
+
 	.top,
 	#puzzle-1-left {
 		display: flex;
@@ -871,6 +878,34 @@ button.orbs {
 
 			aspect-ratio: unset;
 		}
+	}
+
+	.bottom .match-button {
+		border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+		border-radius: 0.5em;
+		aspect-ratio: 1 / 1;
+		overflow: hidden;
+		cursor: pointer;
+	}
+
+	.bottom.buttons {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, 160px);
+		justify-content: center;
+		gap: 0.3em;
+	}
+
+	.match-button span {
+		display: block;
+		width: 100%;
+		height: 100%;
+		padding: 0.2em;
+	}
+
+	.image {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 	}
 }
 
