@@ -709,7 +709,7 @@ button.orbs {
 	padding: 0.5em 1.5em 0.5em 0.5em;
 	margin-top: 0.5em;
 
-	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border: 1px solid rgba(15, 20, 25, 0.1);
 	border-radius: 0.5em;
 
 	box-shadow: color(srgb 0.0588235 0.0784314 0.0980392 / 0.15) 0px 2px 4px 0px
@@ -729,7 +729,7 @@ button.orbs {
 	justify-content: center;
 	align-items: center;
 
-	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border: 1px solid rgba(15, 20, 25, 0.1);
 	border-radius: 0.5em;
 	padding: 0.3em;
 }
@@ -792,7 +792,7 @@ button.orbs {
 }
 
 .orbs .match-button {
-	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border: 1px solid rgba(15, 20, 25, 0.1);
 	border-radius: 0.5em;
 	aspect-ratio: 1 / 1;
 	overflow: hidden;
@@ -850,7 +850,7 @@ button.orbs {
 }
 
 .orbs .border {
-	border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+	border: 1px solid rgba(15, 20, 25, 0.1);
 	border-radius: 0.5em;
 }
 
@@ -908,7 +908,7 @@ button.orbs {
 	}
 
 	.match-button {
-		border: 1px solid color(srgb 0.0588235 0.0784314 0.0980392 / 0.1);
+		border: 1px solid rgba(15, 20, 25, 0.1);
 		border-radius: 0.5em;
 	}
 
